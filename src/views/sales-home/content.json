@@ -1,0 +1,640 @@
+{
+ "ar": {
+  "nav1": "وين تتسرب الإيرادات",
+  "nav3": "خريطة البايبلاين",
+  "nav4": "الأسئلة",
+  "nav5": "الحاسبة",
+  "langBtn": "English",
+  "cta": "احجز ديمو",
+  "h1": "مبيعات أكثر، بنفس الفريق ونفس الليدات",
+  "sub": "نرتب ديلز الـCRM حسب الأولوية، نحلل كل ديل، ونجهز لفريقك الفولو أب الجاي",
+  "heroNote": "نوريك ريلود على الديلز حقتك، ونطلع لك اللي تقدر تقفلها",
+  "statsH": "البايبلاين اللي ما هو مرتب يكلّفك فلوس",
+  "statsLead": "أرقام من دراسات عالمية عن بيانات الـCRM وإدارة البايبلاين",
+  "stats": [
+   [
+    "37",
+    "%",
+    "من الشركات تخسر إيرادات بشكل مباشر بسبب بيانات CRM ناقصة أو غير مرتبة",
+    "Validity، دراسة على 602 مستخدم CRM، 2025",
+    "https://validity.com/resource-center/the-state-of-crm-data-management-in-2025"
+   ],
+   [
+    "18",
+    "%",
+    "فرق في نمو الإيرادات بين الشركات اللي عندها عملية مبيعات واضحة ومنظمة، واللي ما عندها",
+    "Harvard Business Review، 2015",
+    "https://hbr.org/2015/01/companies-with-a-formal-sales-process-generate-more-revenue"
+   ]
+  ],
+  "statsCac": "وفوق هذا، كل ليد دفعت عليه من ميزانية الإعلانات. الليد اللي يضيع في الـCRM يعني إن الكاك (تكلفة استحواذ العميل) اللي صرفته راح بدون مقابل",
+  "ourH": "بنينا ريلود من داخل فرق المبيعات",
+  "ourLead": "اشتغلنا في المبيعات وإدارة الـCRM في أكثر من ستارت أب سعودية، وساهمنا في نموها. واليوم نجمع هالخبرة مع الذكاء الاصطناعي",
+  "our": [
+   [
+    "اللي عشناه",
+    "ليدات مؤهلة ومبيعات ما تتحرك. البايبلاين بدون ترتيب، والفولو أب يتأخر وقت الضغط، وما أحد يعرف بالضبط وين تضيع الديلز"
+   ],
+   [
+    "كيف حليناه",
+    "رتبنا البايبلاين بمراحل واضحة، وحددنا لكل مرحلة وقت ومسؤول، وصرنا نقيس الكونفيرجن مرحلة مرحلة. وصار واضح وين تضيع الديلز ووش نسوي فيها"
+   ],
+   [
+    "وش نسوي لك",
+    "نطبق نفس الطريقة على البايبلاين حقك، ونضيف لها الذكاء الاصطناعي عشان التحليل والفولو أب يصيرون أسرع وأدق"
+   ]
+  ],
+  "foundersH": "المؤسسين",
+  "founders": [
+   [
+    "/team/yazid.jpg",
+    "يزيد السميري",
+    "المؤسس والرئيس التنفيذي",
+    "يبني منظومات مبيعات تحقق نموًا قابلًا للقياس",
+    "أسّس فرق مبيعات وقادها في شركات تقنية سعودية رائدة، وأغلق صفقات تجاوزت 30 مليون ريال"
+   ],
+   [
+    "/team/abdulaziz.jpg",
+    "عبدالعزيز الحمدان",
+    "شريك مؤسس ومدير النمو",
+    "يحوّل أنظمة CRM من قواعد بيانات إلى محرّكات للإيرادات",
+    "أسّس أنظمة المبيعات وفعّلها في عدد من الشركات، وأسهم في توليد مسار مبيعات محتمل تجاوز 50 مليون ريال"
+   ]
+  ],
+  "toolsLabel": "نشتغل على تصدير من أدواتك الحالية",
+  "moneyH": "فيه فلوس واقفة في الـCRM عندك",
+  "moneySub": "وممكن تكون هي، بعد توفيق الله، اللي تقفل فيها التارقت",
+  "moneyIn": "ليدز وديلز داخلة البايبلاين",
+  "moneyTarget": "التارقت",
+  "moneyTargetSub": "وقليل اللي يوصله",
+  "moneyLeak": "هنا تتسرّب الفلوس",
+  "moneyLeakSub": "ليدز ما انرد عليها، وديلز بدون فولو أب، وعروض ما وصلت لصاحب القرار",
+  "leaksH": "وين تتسرب الإيرادات؟",
+  "leaksLead": "أربع نقاط نشوفها في أغلب البايبلاينات، ونشتغل عليها مع فريقك",
+  "leaks": [
+   [
+    "أول رد متأخر",
+    "الليد يجي من الحملة، والرد يتأخر ساعات، فيكلم منافس قبلك",
+    "نقيس وقت أول رد لكل حملة، ونحدد وين يتأخر وليش"
+   ],
+   [
+    "سؤال ما انجاوب",
+    "العميل يسأل عن تفصيل، والسؤال يضيع بين المحادثات والمهام",
+    "نحدد الديلز اللي وقفت بعد سؤال، ونرجعها لأولويات الفريق"
+   ],
+   [
+    "العرض ما وصل لصاحب القرار",
+    "العرض يروح للشخص اللي يتواصل معك، والقرار عند شخص ثاني",
+    "نحدد الديلز اللي ما فيها صاحب قرار واضح، ونرتب خطوة الوصول له"
+   ],
+   [
+    "فولو أب ما صار بعد عرض السعر",
+    "أرسلت العرض، وبعدها مرت أيام بدون أي تواصل",
+    "نحدد الديلز الواقفة بعد العرض، ونرتب فولو أب في وقته مع فريقك"
+   ]
+  ],
+  "doLbl": "وش نسوي",
+  "findH": "أرقام ما تطلع في تقارير الـCRM العادية",
+  "spikeH": "سرعة الرد على العملاء المحتملين تنهار وقت الحملات",
+  "spikeP": "نقيس كم ينتظر العميل أول رد في كل ساعة، ونوريك متى بالضبط تبدأ الليدات تبرد",
+  "lgLeads": "الليدات بالساعة",
+  "lgReply": "وقت أول رد",
+  "peak": "أول رد بعد 6 ساعات",
+  "ax1": "9 ص",
+  "ax2": "3 م",
+  "ax3": "9 م",
+  "ax4": "12 ص",
+  "fuH": "الفولو أب مع العملاء بعد عرض السعر",
+  "fuP": "كم يوم مرّ بين عرض السعر وأول فولو أب، في كل ديل",
+  "fu": [
+   [
+    "خلال يومين",
+    "22%"
+   ],
+   [
+    "من 3 إلى 7 أيام",
+    "37%"
+   ],
+   [
+    "ما صار فولو أب",
+    "41%"
+   ]
+  ],
+  "fuN1": "مثال: نسبة الإقفال لما الفولو أب خلال يومين",
+  "fuN2": "، وبدون فولو أب",
+  "demo": "مثال توضيحي",
+  "calcToolH": "كم ريال يضيع بين الليد والإقفال؟",
+  "calcToolLead": "حط أرقامك التقريبية، وشوف وش يعني تحسين بسيط في نسبة الإقفال",
+  "cL0": "كم تصرف على الإعلانات بالشهر (ر.س)",
+  "cL1": "الليدات بالشهر",
+  "cL2": "متوسط قيمة الديل (ر.س)",
+  "cL3": "نسبة الإقفال الحالية",
+  "cL4": "لو رفعت نسبة الإقفال بـ",
+  "ptsW": "نقطة",
+  "cNow": "إيرادك الشهري الحالي من الليدات",
+  "sar": "ر.س",
+  "dealsW": "ديل مقفل بالشهر",
+  "fromW": "لو رفعت الإقفال من",
+  "toW": "إلى",
+  "cExtra": "زيادة شهرية",
+  "yearW": "بالسنة",
+  "cacNow": "الكاك الحالي: تكلفة كل عميل جديد",
+  "cacNew": "الكاك بعد التحسين",
+  "cCta": "شوف أرقامك الحقيقية",
+  "cNote": "حسبة تقديرية للتوضيح. أرقامك الحقيقية لكل مرحلة تطلع في خريطة البايبلاين",
+  "dxH": "كيف نبدأ",
+  "dxLead": "أول خطوة خريطة البايبلاين: تقرير يوضح لك وين تطيح الديلز في كل مرحلة وليش. نحتاج منك تصدير الـCRM وساعة مع مدير المبيعات، والباقي علينا",
+  "dx": [
+   [
+    "البداية",
+    "نستلم بياناتك",
+    [
+     "تصدير الـCRM · وصل",
+     "ملف الليدات · وصل",
+     "سجل النشاط والملاحظات · وصل",
+     "جلسة مع المدير · ساعة"
+    ]
+   ],
+   [
+    "التحليل",
+    "نتتبع كل ليد",
+    [
+     "09:00 دخل من إعلان",
+     "15:10 أول رد بعد 6 ساعات",
+     "اليوم 3 أرسلنا عرض السعر",
+     "اليوم 12 الفولو أب ما صار"
+    ]
+   ],
+   [
+    "النتيجة",
+    "تستلم الخريطة والخطة",
+    [
+     "الكونفيرجن لكل مرحلة",
+     "أسباب الخسارة الحقيقية",
+     "الإيرادات المعرضة للخطر",
+     "خطة نمو واضحة"
+    ]
+   ]
+  ],
+  "afterH": "وبعد الخريطة؟",
+  "afterP": "إذا ناسبتك النتائج، نشغّل ريلود مع فريقك ضمن برنامج الشركاء الأوائل: رد أول سريع، رسائل فولو أب يعتمدها موظف المبيعات، ومراجعة شهرية للأرقام. نبنيه ونضبطه معكم على طريقة بيعكم",
+  "faqH": "أسئلة قبل ما تبدأ",
+  "faqMore": "ما لقيت سؤالك؟",
+  "faqLink": "كلمنا على واتساب",
+  "faqTabs": [
+   "عن ريلود",
+   "أسئلة المبيعات والـCRM"
+  ],
+  "faqs": [
+   [
+    "وش هو ريلود؟",
+    "ريلود (Reload) شركة سعودية تساعد الشركات ترفع مبيعاتها من نفس الليدات. نجمع الذكاء الاصطناعي مع خبرة مبيعات حقيقية: نحلل البايبلاين (مسار المبيعات) من بيانات الـCRM، نلقى وين تضيع الديلز، ونشغّل الفولو أب مع فريقك عشان يقفل أكثر"
+   ],
+   [
+    "هل الخريطة تقيّم موظفين المبيعات؟",
+    "لا. الأرقام على مستوى المراحل والفريق، بدون ترتيب لموظفين المبيعات. الهدف نعرف وين يطيح الديل عشان الفريق يعالجه"
+   ],
+   [
+    "هل تحللون الواتساب أو المكالمات؟",
+    "لا. التحليل من بيانات الـCRM أو ملف الإكسل بس: المراحل، والتواريخ، وسجل النشاط والملاحظات"
+   ],
+   [
+    "لازم نغير الـCRM حقنا؟",
+    "لا. نشتغل على تصدير من HubSpot أو Zoho أو Salesforce، أو من ملفات الإكسل لو ما عندك CRM"
+   ],
+   [
+    "وش أستلم من خريطة البايبلاين؟",
+    "تستلم الكونفيرجن لكل مرحلة، أسباب خسارة الديلز، الإيرادات المعرضة للخطر، وخطة نمو واضحة تشتغل عليها مع فريقك"
+   ],
+   [
+    "وش يصير بعد الخريطة؟",
+    "نعرض عليك النتائج والخطة. وإذا ناسبك، نشغّل ريلود مع فريقك ضمن برنامج الشركاء الأوائل"
+   ]
+  ],
+  "faqs2": [
+   [
+    "وش هو تسرب الإيرادات؟",
+    "تسرب الإيرادات هو الفلوس اللي تضيع بين أول تواصل مع العميل والإقفال: ليدات ما انرد عليها بسرعة، وعروض أسعار بدون فولو أب، وديلز ما وصلت لصاحب القرار. الشركة دفعت على هالفرص، بس ما تحولت لمبيعات"
+   ],
+   [
+    "وش هو البايبلاين (مسار المبيعات)؟",
+    "البايبلاين هو مراحل البيع اللي يمر فيها كل عميل محتمل، من أول ما يصير ليد لين يشتري أو ينسحب، مع عدد الديلز وقيمتها في كل مرحلة. لما يكون مرتب ومحدّث، تعرف كم إيراد متوقع ووين تحتاج تتدخل"
+   ],
+   [
+    "وش الفرق بين البايبلاين وقمع المبيعات؟",
+    "البايبلاين يركز على الديلز نفسها وين واصلة وش الخطوة الجاية، ويستخدمه الفريق يوميا. قمع المبيعات يركز على الأرقام: كم دخل كل مرحلة وكم طلع منها، ويستخدم لقياس الكونفيرجن"
+   ],
+   [
+    "كيف أحسب الكونفيرجن (نسبة التحويل) في المبيعات؟",
+    "نسبة التحويل = عدد الديلز المقفلة ÷ عدد الليدات × 100. مثال: 300 ليد و15 ديل يعني 5%. الأهم تحسبها لكل مرحلة، من ليد إلى تواصل، ومن تواصل إلى مؤهل، ومن مؤهل إلى عرض سعر، ومن عرض سعر إلى إقفال، عشان تعرف وين يتسرب البايبلاين"
+   ],
+   [
+    "وش هي دورة المبيعات (Sales Cycle) وكيف أحسبها؟",
+    "دورة المبيعات هي المدة من أول تواصل مع الليد لين يتقفل الديل. تحسبها بمتوسط عدد الأيام بين تاريخ إنشاء الليد وتاريخ الإقفال للديلز اللي تقفلت. ولما تحسبها لكل مرحلة، تعرف وين الديلز توقف أكثر"
+   ],
+   [
+    "كيف أقصّر دورة المبيعات؟",
+    "ابدأ بالمراحل اللي تطول فيها الديلز أكثر. أغلب التأخير يكون في الرد الأول، وفي الفولو أب بعد عرض السعر، وفي وصول العرض لصاحب القرار. حدد لكل مرحلة مدة ومسؤول، وقِس الالتزام فيها أسبوعيا"
+   ],
+   [
+    "وش هو الكاك (CAC) وكيف أحسبه؟",
+    "الكاك هو تكلفة استحواذ العميل: كل اللي تصرفه على التسويق والمبيعات ÷ عدد العملاء الجدد في نفس الفترة. لما الليدات تضيع في البايبلاين، الكاك يرتفع لأنك دفعت على فرص ما تحولت لعملاء"
+   ],
+   [
+    "ليش الـCRM ما يعطيني أرقام دقيقة؟",
+    "غالبا لأن البيانات ناقصة: ليدات بدون حالة، ومراحل ما تتحدث، ونشاط ما يتسجل، وأسباب خسارة مكتوبة بشكل عام مثل «السعر عالي». الحل يبدأ بتعريف واضح لكل مرحلة، وحقول إلزامية قليلة، ومراجعة دورية للبيانات"
+   ],
+   [
+    "كيف أخلي فريق المبيعات يحدّث الـCRM؟",
+    "خل التحديث سهل وقليل: حقول إلزامية محدودة، ومراحل واضحة، ولوحة يشوف فيها الفريق فايدة البيانات لهم مثل قائمة الأولويات اليومية. لما الـCRM يساعد موظف المبيعات يقفل أكثر، يحدّثه بدون ضغط"
+   ],
+   [
+    "كم لازم تكون سرعة الرد على الليد؟",
+    "أسرع ما يمكن، ويفضل خلال دقائق. كل ما تأخر الرد زادت فرصة إن العميل يكلم منافس أو يبرد. ابدأ بقياس متوسط أول رد عندك، خصوصا وقت الحملات"
+   ],
+   [
+    "ليش الديلز تضيع بعد عرض السعر؟",
+    "أشهر الأسباب: فولو أب متأخر أو ما صار، وعرض ما وصل لصاحب القرار، وسؤال من العميل ما انجاوب، ومقارنة مع منافس بدون ما توضح القيمة. والسعر أحيانا يكون السبب الحقيقي، بس مو دايم"
+   ],
+   [
+    "وش أفضل طريقة للفولو أب بعد عرض السعر؟",
+    "حدد موعد الفولو أب لحظة ما ترسل العرض، وتابع خلال يومين إلى ثلاثة برسالة قصيرة عن نقطة محددة في العرض، وتأكد إن العرض وصل لصاحب القرار"
+   ],
+   [
+    "كيف أعرف الأسباب الحقيقية لخسارة الديلز؟",
+    "لا تعتمد على خانة سبب الخسارة بس. راجع سجل النشاط لكل ديل خسران: متى كان آخر تواصل، وكم يوم مر بعد عرض السعر، ومين استلم العرض. الأنماط اللي تتكرر هي أسبابك الحقيقية"
+   ],
+   [
+    "كيف أرفع معدل الإقفال بدون ما أوظف؟",
+    "ابدأ من الفرص اللي عندك: سرّع الرد الأول، وحدد فولو أب واضح بعد كل عرض سعر، ورتب أولويات الفريق على الديلز الأقرب للإقفال. أغلب الشركات عندها إيرادات واقفة في البايبلاين قبل ما تحتاج موظفين جدد"
+   ]
+  ],
+  "bookH": "شوف ريلود على الديلز حقتك",
+  "bookLead": "نبدأ من بيانات الـCRM حقك، مع الشركاء الأوائل. اترك معلوماتك ونرجع لك خلال يوم عمل",
+  "waPrefer": "تفضّل واتساب؟",
+  "waLink": "كلمنا مباشرة",
+  "bookEb": "احجز ديمو",
+  "fName": "الاسم",
+  "fRole": "المسمى الوظيفي",
+  "fCo": "اسم الشركة",
+  "fPhone": "رقم الجوال",
+  "fReps": "كم عدد موظفين مبيعاتك",
+  "fLeads": "كم ليد يجيكم بالشهر",
+  "fCrm": "وش تستخدمون حاليا",
+  "repsOpts": [
+   "من 1 إلى 2",
+   "من 3 إلى 10",
+   "من 11 إلى 20",
+   "أكثر من 20"
+  ],
+  "leadsOpts": [
+   "أقل من 100",
+   "من 100 إلى 500",
+   "من 500 إلى 2,000",
+   "أكثر من 2,000"
+  ],
+  "crmOpts": [
+   "HubSpot",
+   "Zoho",
+   "Salesforce",
+   "إكسل",
+   "ولا شي"
+  ],
+  "yourNum": "رقمك من الحاسبة:",
+  "bandPer": "بالشهر",
+  "submit": "احجز الديمو",
+  "privacy": "نستخدم معلوماتك للتواصل معك بخصوص ريلود فقط",
+  "footDesc": "ريلود شركة سعودية تساعد الشركات ترفع مبيعاتها، بالذكاء الاصطناعي وخبرة مبيعات حقيقية",
+  "fc1": "الحلول",
+  "fl1": "خريطة البايبلاين",
+  "fl2": "وين تتسرب الإيرادات",
+  "fc2": "أدلة",
+  "fl3": "كيف تحسب نسبة التحويل",
+  "fl4": "سرعة الرد على العميل المحتمل",
+  "fl5": "أسباب خسارة الديلز",
+  "fc3": "الشركة",
+  "fl6": "ريلود للمتاجر",
+  "fl7": "الخصوصية",
+  "rights": "جميع الحقوق محفوظة لريلود © 2026",
+  "made": "صُنع في السعودية"
+ },
+ "en": {
+  "nav1": "Where revenue leaks",
+  "nav3": "Diagnosis",
+  "nav4": "FAQ",
+  "nav5": "Calculator",
+  "langBtn": "عربي",
+  "cta": "Book a demo",
+  "h1": "More sales, with the same team and the same leads",
+  "sub": "We prioritize the deals in your CRM, analyze each one, and prepare your team's next follow-up",
+  "heroNote": "We'll show you Reload on your own deals and find the ones you can close",
+  "statsH": "A messy pipeline costs real money",
+  "statsLead": "Numbers from global studies on CRM data and pipeline management",
+  "stats": [
+   [
+    "37",
+    "%",
+    "of companies lose revenue as a direct result of poor CRM data quality",
+    "Validity, survey of 602 CRM users, 2025",
+    "https://validity.com/resource-center/the-state-of-crm-data-management-in-2025"
+   ],
+   [
+    "18",
+    "%",
+    "difference in revenue growth between companies with a defined, formal sales process and those without one",
+    "Harvard Business Review, 2015",
+    "https://hbr.org/2015/01/companies-with-a-formal-sales-process-generate-more-revenue"
+   ]
+  ],
+  "statsCac": "And every lead was paid for out of your ad budget. A lead lost in the CRM means the CAC you spent on it is gone, with nothing to show for it",
+  "ourH": "We built Reload from inside sales teams",
+  "ourLead": "We've worked in sales and CRM at several Saudi startups and helped them grow. Now we combine that experience with AI",
+  "our": [
+   [
+    "What we lived through",
+    "Qualified leads and sales that wouldn't move. A messy pipeline, follow-up that slipped under pressure, and nobody knew exactly where deals were lost"
+   ],
+   [
+    "How we fixed it",
+    "We gave the pipeline clear stages, set a time and an owner for each, and measured conversion stage by stage. It became clear where deals were slipping and what to do about it"
+   ],
+   [
+    "What we do for you",
+    "We apply the same method to your pipeline, and add AI so the analysis and follow-up get faster and sharper"
+   ]
+  ],
+  "foundersH": "The founders",
+  "founders": [
+   [
+    "/team/yazid.jpg",
+    "Yazid Alsumairi",
+    "Founder & CEO",
+    "Builds sales engines that deliver measurable growth",
+    "Built and led sales teams at leading Saudi tech companies, and closed deals worth 30M+ SAR"
+   ],
+   [
+    "/team/abdulaziz.jpg",
+    "Abdulaziz Alhamdan",
+    "Co-founder & Head of Growth",
+    "Turns CRM systems from databases into revenue engines",
+    "Built and implemented sales systems across multiple companies, and contributed to generating 50M+ SAR in potential pipeline"
+   ]
+  ],
+  "toolsLabel": "We work from exports of the tools you already use",
+  "moneyH": "There’s money sitting in your CRM",
+  "moneySub": "and it could be what closes your target",
+  "moneyIn": "Leads and deals entering your pipeline",
+  "moneyTarget": "Target",
+  "moneyTargetSub": "only a little gets there",
+  "moneyLeak": "This is where the money leaks",
+  "moneyLeakSub": "Unanswered leads, deals with no follow-up, and quotes that never reached the decision-maker",
+  "leaksH": "Where does revenue leak?",
+  "leaksLead": "Four points we see in most pipelines, and work on with your team",
+  "leaks": [
+   [
+    "Slow first reply",
+    "A lead comes in from a campaign, the reply takes hours, and they talk to a competitor first",
+    "We measure first-reply time per campaign and pinpoint where and why it slips"
+   ],
+   [
+    "Unanswered question",
+    "The customer asks about a detail, and the question gets lost between chats and tasks",
+    "We flag deals that stalled after a question and put them back on the team's priority list"
+   ],
+   [
+    "Missed the decision-maker",
+    "The quote goes to your contact, but the decision sits with someone else",
+    "We flag deals with no clear decision-maker and plan the step to reach them"
+   ],
+   [
+    "No follow-up after the quote",
+    "The quote goes out, then days pass with no contact",
+    "We flag deals stuck after the quote and set timely follow-up with your team"
+   ]
+  ],
+  "doLbl": "What we do",
+  "findH": "Numbers your usual CRM reports don't show",
+  "spikeH": "Speed to lead collapses during campaigns",
+  "spikeP": "We measure how long customers wait for a first reply, hour by hour, and show you exactly when leads start going cold",
+  "lgLeads": "Leads per hour",
+  "lgReply": "Time to first reply",
+  "peak": "6h to first reply",
+  "ax1": "9 AM",
+  "ax2": "3 PM",
+  "ax3": "9 PM",
+  "ax4": "12 AM",
+  "fuH": "Follow-up after the quote",
+  "fuP": "Days between the quote and the first follow-up, for every deal",
+  "fu": [
+   [
+    "Within 2 days",
+    "22%"
+   ],
+   [
+    "3 to 7 days",
+    "37%"
+   ],
+   [
+    "No follow-up",
+    "41%"
+   ]
+  ],
+  "fuN1": "Example: close rate with follow-up within 2 days:",
+  "fuN2": ". With no follow-up:",
+  "demo": "Illustrative example",
+  "calcToolH": "How much revenue slips between lead and close?",
+  "calcToolLead": "Plug in rough numbers for your team and see what a small lift in close rate is worth",
+  "cL0": "Monthly ad spend (SAR)",
+  "cL1": "Leads per month",
+  "cL2": "Average deal value (SAR)",
+  "cL3": "Current close rate",
+  "cL4": "Raise close rate by",
+  "ptsW": "pts",
+  "cNow": "Your current monthly revenue from leads",
+  "sar": "SAR",
+  "dealsW": "deals closed per month",
+  "fromW": "Raising close rate from",
+  "toW": "to",
+  "cExtra": "Extra per month",
+  "yearW": "per year",
+  "cacNow": "Current CAC: cost per new customer",
+  "cacNew": "CAC after the lift",
+  "cCta": "See your real numbers",
+  "cNote": "An illustrative estimate. Your real stage-by-stage numbers come out of the pipeline map",
+  "dxH": "How we start",
+  "dxLead": "First comes your pipeline map: a report that shows where deals drop at every stage, and why. We need a CRM export and one hour with your sales manager. We handle the rest",
+  "dx": [
+   [
+    "Start",
+    "We receive your data",
+    [
+     "CRM export · received",
+     "Lead file · received",
+     "Activity log and notes · received",
+     "Session with the manager · 1 hour"
+    ]
+   ],
+   [
+    "Analysis",
+    "We trace every lead",
+    [
+     "09:00 came in from an ad",
+     "15:10 first reply after 6 hours",
+     "Day 3 quote sent",
+     "Day 12 nobody followed up"
+    ]
+   ],
+   [
+    "Result",
+    "You get the map and the plan",
+    [
+     "Conversion at every stage",
+     "Real loss reasons",
+     "Revenue at risk",
+     "A clear growth plan"
+    ]
+   ]
+  ],
+  "afterH": "And after the pipeline map?",
+  "afterP": "If the results make sense for you, we run Reload with your team as part of the early partner program: fast first replies, follow-ups your reps approve, and a monthly review of the numbers. We build and tune it with you, around how you sell",
+  "faqH": "Questions before you start",
+  "faqMore": "Didn't find your question?",
+  "faqLink": "Message us on WhatsApp",
+  "faqTabs": [
+   "About Reload",
+   "Sales & CRM questions"
+  ],
+  "faqs": [
+   [
+    "What is Reload?",
+    "Reload (ريلود) is a Saudi company that helps businesses grow sales from the leads they already have. We combine AI with real sales expertise: we analyze your pipeline from CRM data, find where deals slip away, and run follow-up with your team so it closes more"
+   ],
+   [
+    "Does the pipeline map rate individual reps?",
+    "No. Numbers are at stage and team level, with no rep rankings. The goal is to find where deals are lost so the team can fix it"
+   ],
+   [
+    "Do you analyze WhatsApp or calls?",
+    "No. The analysis uses CRM or Excel data only: stages, dates, activity log and notes"
+   ],
+   [
+    "Do we need to change our CRM?",
+    "No. We work from exports of HubSpot, Zoho or Salesforce, or from Excel files if you don't have a CRM"
+   ],
+   [
+    "What do I get from the pipeline map?",
+    "Stage-by-stage conversion, the real reasons deals are lost, revenue at risk, and a clear growth plan to work on with your team"
+   ],
+   [
+    "What happens after the pipeline map?",
+    "We walk you through the results and plan. If it's a fit, we run Reload with your team as part of the early partner program"
+   ]
+  ],
+  "faqs2": [
+   [
+    "What is revenue leakage?",
+    "Revenue leakage is the money lost between first contact and closing: leads that aren't answered quickly, quotes with no follow-up, and deals that never reach the decision-maker. The company paid for these opportunities, but they never turned into sales"
+   ],
+   [
+    "What is a sales pipeline?",
+    "A sales pipeline is the set of stages every potential customer moves through, from lead to purchase or drop-off, with the number and value of deals at each stage. When it's organized and up to date, you know expected revenue and where to step in"
+   ],
+   [
+    "What's the difference between a pipeline and a sales funnel?",
+    "A pipeline focuses on the deals themselves, where each one stands and what's next, and the team uses it daily. A funnel focuses on the numbers: how many entered and left each stage, and it's used to measure conversion"
+   ],
+   [
+    "How do I calculate sales conversion rate?",
+    "Conversion rate = closed deals ÷ leads × 100. For example, 300 leads and 15 deals is 5%. What matters most is calculating it for each stage, so you can see where the pipeline leaks"
+   ],
+   [
+    "What is a sales cycle and how do I measure it?",
+    "The sales cycle is the time from first contact with a lead to a closed deal. Measure it as the average number of days between lead creation and close date for won deals. Measuring it per stage shows where deals stall most"
+   ],
+   [
+    "How do I shorten the sales cycle?",
+    "Start with the stages where deals stall longest. Most delay sits in the first reply, follow-up after the quote, and getting the quote to the decision-maker. Give each stage a time limit and an owner, and track it weekly"
+   ],
+   [
+    "What is CAC and how do I calculate it?",
+    "CAC is customer acquisition cost: everything you spend on marketing and sales ÷ new customers in the same period. When leads get lost in the pipeline, CAC rises because you paid for opportunities that never became customers"
+   ],
+   [
+    "Why doesn't my CRM give accurate numbers?",
+    "Usually because the data is incomplete: leads with no status, stages that aren't updated, activity that isn't logged, and vague loss reasons like 'price too high'. The fix starts with clear stage definitions, a few required fields, and regular data reviews"
+   ],
+   [
+    "How do I get my sales team to update the CRM?",
+    "Make updating easy and minimal: few required fields, clear stages, and a view that shows reps what's in it for them, like a daily priority list. When the CRM helps reps close more, they update it without pressure"
+   ],
+   [
+    "How fast should we respond to a new lead?",
+    "As fast as possible, ideally within minutes. The longer the wait, the more likely the customer talks to a competitor or goes cold. Start by measuring your average first-response time, especially during campaigns"
+   ],
+   [
+    "Why are deals lost after the quote?",
+    "The most common reasons: late or missing follow-up, a quote that never reached the decision-maker, an unanswered customer question, and comparisons with competitors without a clear value case. Price is sometimes the real reason, but not always"
+   ],
+   [
+    "What's the best way to follow up after sending a quote?",
+    "Set the follow-up date the moment you send the quote, follow up within two to three days with a short message about one specific point, and make sure the quote reached the decision-maker"
+   ],
+   [
+    "How do I find the real reasons deals are lost?",
+    "Don't rely only on the loss-reason field. Review the activity log of each lost deal: the last contact, days passed after the quote, and who received it. The patterns that repeat are your real reasons"
+   ],
+   [
+    "How do I raise the close rate without hiring?",
+    "Start with the opportunities you already have: speed up the first reply, set a clear follow-up after every quote, and focus the team on the deals closest to closing. Most companies have revenue stuck in the pipeline before they need more reps"
+   ]
+  ],
+  "bookH": "See Reload on your own deals",
+  "bookLead": "We start from your CRM data, with our early partners. Leave your details and we'll get back to you within one business day",
+  "waPrefer": "Prefer WhatsApp?",
+  "waLink": "Message us directly",
+  "bookEb": "Book a demo",
+  "fName": "Name",
+  "fRole": "Job title",
+  "fCo": "Company",
+  "fPhone": "Mobile number",
+  "fReps": "Number of reps",
+  "fLeads": "Leads per month, roughly",
+  "fCrm": "What do you use today",
+  "repsOpts": [
+   "1 to 2",
+   "3 to 10",
+   "11 to 20",
+   "More than 20"
+  ],
+  "leadsOpts": [
+   "Under 100",
+   "100 to 500",
+   "500 to 2,000",
+   "Over 2,000"
+  ],
+  "crmOpts": [
+   "HubSpot",
+   "Zoho",
+   "Salesforce",
+   "Excel",
+   "Nothing yet"
+  ],
+  "yourNum": "Your calculator estimate:",
+  "bandPer": "per month",
+  "submit": "Book the demo",
+  "privacy": "We only use your details to contact you about Reload",
+  "footDesc": "Reload is a Saudi company that helps businesses grow their sales, combining AI with real sales expertise",
+  "fc1": "Solutions",
+  "fl1": "Pipeline map",
+  "fl2": "Where revenue leaks",
+  "fc2": "Guides",
+  "fl3": "How to calculate conversion rate",
+  "fl4": "Speed to lead",
+  "fl5": "Why deals are lost",
+  "fc3": "Company",
+  "fl6": "Reload for online stores",
+  "fl7": "Privacy",
+  "rights": "© 2026 Reload. All rights reserved.",
+  "made": "Made in Saudi Arabia"
+ }
+}

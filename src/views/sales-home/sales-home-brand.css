@@ -1,0 +1,66 @@
+/*
+ * Hero per Aziz's STYLE.md and the 2026 company profile (Mirza, 2026-12-10):
+ * blue gradient card (#5466E2 to #3646C4) with soft lighter blooms, white
+ * headline and button, and a large faint Reload icon cropped at the corner.
+ * The live reference used a dark 3D photo here (.hero-photo, still in
+ * sales-home.css); the owner found it awkward, so it's replaced.
+ */
+.rl-home .hero-card.hero-blue {
+  background: linear-gradient(135deg, #5466e2 0%, #4b5cd8 48%, #3646c4 100%);
+}
+.rl-home .hero-blue .hero-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 65% at 88% -5%, rgba(174, 184, 245, 0.55), transparent 62%),
+    radial-gradient(45% 55% at -5% 105%, rgba(238, 241, 254, 0.22), transparent 66%),
+    radial-gradient(38% 48% at 100% 100%, rgba(54, 70, 196, 0.55), transparent 70%);
+}
+.rl-home[dir="rtl"] .hero-blue .hero-bloom {
+  transform: scaleX(-1);
+}
+.rl-home .hero-blue > .hero-mark {
+  opacity: 0.12;
+}
+/* Second headline line in a lighter tint, as on the profile cover. */
+.rl-home .hero-blue h1 > span + span,
+.rl-home .hero-blue h1 > span + span * {
+  color: rgba(226, 230, 253, 0.82);
+}
+.rl-home .hero-blue h1 {
+  text-shadow: 0 2px 30px rgba(18, 26, 110, 0.22);
+}
+
+/* Mark sits higher so it isn't hidden behind the stats card. */
+.rl-home .hero-blue > .hero-mark {
+  width: 620px;
+  bottom: -60px;
+  inset-inline-end: -170px;
+}
+@media (max-width: 980px) {
+  .rl-home .hero-blue > .hero-mark { width: 300px; bottom: -10px; inset-inline-end: -90px; }
+}
+
+/* Dark card per STYLE.md: navy-to-black gradient with a soft blue glow in one corner. */
+.rl-home .fold-stage .stats-card {
+  background:
+    radial-gradient(60% 75% at 100% 0%, rgba(86, 105, 224, 0.34) 0%, rgba(86, 105, 224, 0) 62%),
+    linear-gradient(160deg, #1a1f45 0%, #11131f 45%, #0b0b0e 100%) !important;
+}
+.rl-home[dir="rtl"] .fold-stage .stats-card {
+  background:
+    radial-gradient(60% 75% at 0% 0%, rgba(86, 105, 224, 0.34) 0%, rgba(86, 105, 224, 0) 62%),
+    linear-gradient(200deg, #1a1f45 0%, #11131f 45%, #0b0b0e 100%) !important;
+}
+
+/* The reference's .ring class collides with Tailwind's `ring` utility (box-shadow outline). */
+.rl-home svg.ring {
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+  outline: none;
+}
+
+/* Bar labels touched each other at desktop width. */
+.rl-home .stats-card .gbars { gap: 40px; }

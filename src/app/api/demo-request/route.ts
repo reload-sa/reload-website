@@ -1,0 +1,140 @@
+import { createClient as createAdmin } from "@supabase/supabase-js";
+import nodemailer from "nodemailer";
+
+export const runtime = "nodejs";
+
+/*
+ * Homepage "Book a demo" form (sales pipeline homepage, 2026-12-10).
+ * Saves the request as a lead (visible in the team desk) and emails it through
+ * Zoho Mail SMTP to DEMO_TO_EMAIL (default info@reload.sa). Same-site posts
+ * only. The lead is retained if email delivery fails, but the request returns
+ * an error so the browser does not claim that the email was delivered.
+ */
+
+const text = (value: unknown, max: number) =>
+  typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, max) : "";
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  try {
+    if (origin && new URL(origin).origin !== new URL(request.url).origin)
+      return Response.json({ error: "forbidden" }, { status: 403 });
+  } catch {
+    return Response.json({ error: "forbidden" }, { status: 403 });
+  }
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > 8192)
+    return Response.json({ error: "invalid" }, { status: 413 });
+
+  let body: Record<string, unknown>;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return Response.json({ error: "invalid" }, { status: 400 });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return Response.json({ error: "invalid" }, { status: 400 });
+
+  // Honeypot: a hidden field people never fill in.
+  if (text(body.website, 200)) return Response.json({ ok: true });
+
+  const name = text(body.name, 120);
+  const company = text(body.company, 120);
+  const phone = text(body.phone, 25);
+  const role = text(body.role, 80);
+  const reps = text(body.reps, 40);
+  const leads = text(body.leads, 40);
+  const crm = text(body.crm, 40);
+  const estimate = text(body.calc_estimate, 20);
+  const lang = body.lang === "en" ? "en" : "ar";
+  const digits = phone.replace(/\D/g, "");
+  if (!name || !company || !/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15)
+    return Response.json({ error: "invalid" }, { status: 400 });
+
+  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!secret || !url) return Response.json({ error: "unavailable" }, { status: 503 });
+
+  // source_label is limited to 120 characters; it carries the qualifying answers.
+  const label = ["Demo request", reps && `reps ${reps}`, leads && `leads ${leads}`, role]
+    .filter(Boolean)
+    .join(" · ")
+    .slice(0, 120);
+
+  const db = createAdmin(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { error } = await db.from("leads").insert({
+    store_name: company,
+    contact_name: name,
+    phone,
+    store_platform: crm || null,
+    preferred_contact: "call",
+    source_type: "website",
+    source_label: label,
+    contact_consent: true,
+    marketing_consent: false,
+    partner_sharing_consent: false,
+  });
+  if (error) return Response.json({ error: "save_failed" }, { status: 500 });
+
+  const smtpUser = process.env.ZOHO_SMTP_USER?.trim();
+  const smtpPass = process.env.ZOHO_SMTP_PASS?.trim();
+  const smtpHost = process.env.ZOHO_SMTP_HOST?.trim() || "smtppro.zoho.com";
+  const smtpPort = Number(process.env.ZOHO_SMTP_PORT?.trim() || "465");
+  const smtpSecure =
+    process.env.ZOHO_SMTP_SECURE !== undefined
+      ? process.env.ZOHO_SMTP_SECURE === "true"
+      : smtpPort === 465;
+  const to = process.env.DEMO_TO_EMAIL?.trim() || "info@reload.sa";
+  const from =
+    process.env.DEMO_FROM_EMAIL?.trim() ||
+    (smtpUser ? `Reload Website <${smtpUser}>` : "");
+
+  if (!smtpUser || !smtpPass || !from) {
+    console.error("[/api/demo-request] Zoho SMTP is not configured.");
+    return Response.json({ error: "email_unavailable", saved: true }, { status: 503 });
+  }
+
+  const rows: [string, string][] = [
+    ["Name", name], ["Job title", role], ["Company", company], ["Mobile", phone],
+    ["Sales reps", reps], ["Leads per month", leads], ["CRM", crm],
+    ["Calculator estimate (SAR / month)", estimate ? `+${estimate}` : ""], ["Page language", lang],
+  ];
+  const textBody = rows
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n");
+  const html = `<h2>New Reload demo request</h2><table cellpadding="6">${rows
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<tr><td><b>${esc(label)}</b></td><td>${esc(value)}</td></tr>`)
+    .join("")}</table>`;
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: Number.isFinite(smtpPort) ? smtpPort : 465,
+      secure: smtpSecure,
+      auth: { user: smtpUser, pass: smtpPass },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+    const info = await transporter.sendMail({
+      from,
+      to,
+      subject: `Reload demo request: ${company}`,
+      text: textBody,
+      html,
+    });
+    if (!Array.isArray(info.accepted) || info.accepted.length === 0) {
+      return Response.json({ error: "email_delivery_failed", saved: true }, { status: 502 });
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown SMTP error";
+    console.error("[/api/demo-request] Zoho SMTP delivery failed:", message);
+    return Response.json({ error: "email_delivery_failed", saved: true }, { status: 502 });
+  }
+  return Response.json({ ok: true });
+}

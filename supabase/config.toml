@@ -1,0 +1,91 @@
+project_id = "clwczcvxosudfevjznmk"
+
+[functions.streampay-webhook]
+verify_jwt = false
+
+[functions.salla-oauth-start]
+verify_jwt = true
+
+[functions.salla-oauth-callback]
+verify_jwt = false
+
+[functions.salla-webhook]
+verify_jwt = false
+
+[functions.salla-connection]
+verify_jwt = true
+
+[functions.policy-extract]
+verify_jwt = true
+
+[functions.salla-order-lookup]
+verify_jwt = false
+
+[functions.return-decide]
+verify_jwt = false
+
+[functions.financing-alert]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false
+
+[functions.whatsapp-connection]
+verify_jwt = true
+
+[functions.whatsapp-case-update]
+verify_jwt = false
+
+[functions.whatsapp-photo-analysis]
+verify_jwt = false
+
+[functions.whatsapp-onboarding]
+verify_jwt = true
+
+[functions.policy-source]
+verify_jwt = true
+
+[functions.product-report-update]
+verify_jwt = true
+
+[functions.zid-connection]
+verify_jwt = true
+
+[functions.zoho-oauth-start]
+verify_jwt = true
+
+[functions.zoho-oauth-callback]
+verify_jwt = false
+
+[functions.zoho-connection]
+verify_jwt = true
+
+[functions.zid-catalog]
+verify_jwt = false
+
+[functions.whatsapp-inbox]
+verify_jwt = false
+
+[functions.whatsapp-identity-review]
+verify_jwt = true
+
+[functions.customer-service]
+verify_jwt = true
+
+[functions.salla-maintenance]
+verify_jwt = false
+
+[functions.streampay-sandbox-webhook]
+verify_jwt = false
+
+[functions.billing-reconcile]
+verify_jwt = false
+
+[functions.billing-verify]
+verify_jwt = false
+
+[functions.whatsapp-campaigns]
+verify_jwt = false
+
+[functions.whatsapp-campaign-worker]
+verify_jwt = false

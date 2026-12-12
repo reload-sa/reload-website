@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+out
+build
+.env
+.env.*
+!.env.example
+*.log
