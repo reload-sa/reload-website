@@ -67,7 +67,7 @@ export async function POST(request: Request) {
 
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!secret || !url) return Response.json({ error: "unavailable" }, { status: 503 });
+  let saved = false;
 
   // source_label is limited to 120 characters; it carries the qualifying answers.
   const label = ["Demo request", reps && `reps ${reps}`, leads && `leads ${leads}`, role]
@@ -75,24 +75,28 @@ export async function POST(request: Request) {
     .join(" · ")
     .slice(0, 120);
 
-  const db = createAdmin(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { error } = await db.from("leads").insert({
-    store_name: company,
-    contact_name: name,
-    phone,
-    store_platform: crm || null,
-    preferred_contact: "call",
-    source_type: "website",
-    source_label: label,
-    contact_consent: true,
-    marketing_consent: false,
-    partner_sharing_consent: false,
-  });
-  if (error) {
-    // Keep the client response generic; the safe database error helps diagnose
-    // schema/configuration issues without ever logging credentials or payloads.
-    console.error("[/api/demo-request] Supabase lead insert failed:", error.message);
-    return Response.json({ error: "save_failed" }, { status: 500 });
+  if (secret && url) {
+    const db = createAdmin(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { error } = await db.from("leads").insert({
+      store_name: company,
+      contact_name: name,
+      phone,
+      store_platform: crm || null,
+      preferred_contact: "call",
+      source_type: "website",
+      source_label: label,
+      contact_consent: true,
+      marketing_consent: false,
+      partner_sharing_consent: false,
+    });
+    if (error) {
+      // Keep email delivery independent from an optional lead-table permission issue.
+      console.error("[/api/demo-request] Supabase lead insert failed:", error.message);
+    } else {
+      saved = true;
+    }
+  } else {
+    console.error("[/api/demo-request] Supabase lead storage is not configured.");
   }
 
   const smtpUser = process.env.ZOHO_SMTP_USER?.trim();
@@ -110,7 +114,7 @@ export async function POST(request: Request) {
 
   if (!smtpUser || !smtpPass || !from) {
     console.error("[/api/demo-request] Zoho SMTP is not configured.");
-    return Response.json({ error: "email_unavailable", saved: true }, { status: 503 });
+    return Response.json({ error: "email_unavailable", saved }, { status: 503 });
   }
 
   const rows: [string, string][] = [
@@ -145,12 +149,12 @@ export async function POST(request: Request) {
       html,
     });
     if (!Array.isArray(info.accepted) || info.accepted.length === 0) {
-      return Response.json({ error: "email_delivery_failed", saved: true }, { status: 502 });
+      return Response.json({ error: "email_delivery_failed", saved }, { status: 502 });
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown SMTP error";
     console.error("[/api/demo-request] Zoho SMTP delivery failed:", message);
-    return Response.json({ error: "email_delivery_failed", saved: true }, { status: 502 });
+    return Response.json({ error: "email_delivery_failed", saved }, { status: 502 });
   }
-  return Response.json({ ok: true });
+  return Response.json({ ok: true, saved });
 }
