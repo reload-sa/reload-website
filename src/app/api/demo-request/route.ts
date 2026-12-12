@@ -20,8 +20,19 @@ const esc = (s: string) =>
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   try {
-    if (origin && new URL(origin).origin !== new URL(request.url).origin)
-      return Response.json({ error: "forbidden" }, { status: 403 });
+    if (origin) {
+      const originUrl = new URL(origin);
+      const requestUrl = new URL(request.url);
+      const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+      const requestHost = forwardedHost || request.headers.get("host") || requestUrl.host;
+      const sameHost = originUrl.host === requestHost || originUrl.host === requestUrl.host;
+      const knownPublicSite =
+        originUrl.hostname === "reload.sa" ||
+        originUrl.hostname === "www.reload.sa" ||
+        originUrl.hostname === "reload-marketing-preview-ydd73v.cranl.net";
+      if (!sameHost && !knownPublicSite)
+        return Response.json({ error: "forbidden" }, { status: 403 });
+    }
   } catch {
     return Response.json({ error: "forbidden" }, { status: 403 });
   }
