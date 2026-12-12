@@ -77,7 +77,12 @@ export async function POST(request: Request) {
     marketing_consent: false,
     partner_sharing_consent: false,
   });
-  if (error) return Response.json({ error: "save_failed" }, { status: 500 });
+  if (error) {
+    // Keep the client response generic; the safe database error helps diagnose
+    // schema/configuration issues without ever logging credentials or payloads.
+    console.error("[/api/demo-request] Supabase lead insert failed:", error.message);
+    return Response.json({ error: "save_failed" }, { status: 500 });
+  }
 
   const smtpUser = process.env.ZOHO_SMTP_USER?.trim();
   const smtpPass = process.env.ZOHO_SMTP_PASS?.trim();
