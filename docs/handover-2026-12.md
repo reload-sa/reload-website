@@ -1,5 +1,7 @@
 # Reload handover — December 2026
 
+> **Update — 15 December 2026 (RLD-INFRA-003):** Founder approved **Cranl** as Reload's hosting and deployment provider and removed Vercel as an approved provider for new Reload work. The Vercel references below are preserved as historical record of the existing deployment until an approved migration; do not treat them as the deployment plan for new work. The new application `reload-sa/reload-app` uses a separate Supabase project in the existing Reload organization; this legacy Supabase project stays as-is and DNS was not changed.
+
 Written by Mirza on 10 December 2026 for whoever continues development. It lists what is built, what is live, what is pending, and where things are. Secret values are not in this repository; ask the owner (Yazeed) for access.
 
 ## 1. Latest work (10 December 2026)
@@ -45,7 +47,7 @@ Saudi Zoho OAuth: database migration (already applied to production), three Edge
 
 ## 2. What is live
 
-- Website at https://www.reload.sa (Vercel, deploys from `main`).
+- Website at https://www.reload.sa (historical Vercel deployment; founder decision 15 December 2026 approves Cranl for new Reload work and removes Vercel for new work).
 - Merchant workspace `/app` and team desk `/admin`.
 - Production WhatsApp number +966 55 236 2631 with returns, order tracking, email OTP, store knowledge, inbox and human takeover.
 - Zid stores through Zid's AI Connector.
@@ -68,7 +70,7 @@ Saudi Zoho OAuth: database migration (already applied to production), three Edge
 | Service | Use | Notes |
 | --- | --- | --- |
 | GitHub `reload-sa/reload` | Source code | Mirror: `MiirzaBaig/re-load` |
-| Vercel | Website hosting | Push to `main` deploys |
+| Vercel | Historical website hosting | No longer approved for new Reload work (founder decision 15 December 2026); Cranl is the approved provider |
 | Supabase `clwczcvxosudfevjznmk` | Database, auth, Edge Functions, cron, secrets | Secrets are in Supabase, not in the repo |
 | Meta Business "Recit" (portfolio 3456078387895255) | WhatsApp | WABA 2165590787358223, phone number ID 1418354908018050, app ID 4582556568654842 |
 | Resend | Email | Domain notify.reload.sa |

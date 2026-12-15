@@ -21,6 +21,8 @@ System values such as SUPABASE_DB_URL, SUPABASE_JWKS, SUPABASE_PUBLISHABLE_KEYS 
 
 ## Deploy destinations
 
+Founder decision (15 December 2026): **Cranl** is the approved hosting and deployment provider for Reload; Vercel is not approved for new Reload work. The Vercel references in this historical inventory are preserved as legacy record only; do not add new Vercel environment or deployment assumptions. Production secrets for new deployments belong in Cranl's encrypted environment store (or Supabase's own secret storage), subject to founder approval.
+
 | Group | Destination |
 | --- | --- |
 | NEXT_PUBLIC_SUPABASE_* / Google UI flag | Local website and Vercel |
