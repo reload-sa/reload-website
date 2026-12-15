@@ -7,6 +7,8 @@ Reload helps Saudi sales teams and online stores stop losing revenue. It has two
 
 Production: https://www.reload.sa · Repository: https://github.com/reload-sa/reload · Mirror: https://github.com/MiirzaBaig/re-load
 
+> **Hosting decision — 15 December 2026 (RLD-INFRA-003):** Cranl is the approved hosting and deployment provider for Reload. Vercel is no longer approved for new Reload work; existing Vercel deployments and references are historical until an approved migration. DNS is unchanged.
+>
 > **Handover.** For what is live, what is pending and where every account and setting lives, read [docs/handover-2026-12.md](docs/handover-2026-12.md) first.
 
 ## Status at a glance (10 December 2026)
@@ -60,7 +62,7 @@ Full history: `git log`. Feature details: [CONTEXT.md](CONTEXT.md) and [docs/](d
 
 ## Architecture
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind. GSAP + Lenis on the sales homepage, Framer Motion elsewhere. Hosted Supabase (Postgres with RLS, Auth, private credential storage, Edge Functions, queues, cron), Meta WhatsApp Cloud API, Ollama Cloud (DeepSeek text, Gemma images), Resend email, Stream Pay, OTO, Vercel hosting.
+Next.js 16 App Router, React 19, TypeScript, Tailwind. GSAP + Lenis on the sales homepage, Framer Motion elsewhere. Hosted Supabase (Postgres with RLS, Auth, private credential storage, Edge Functions, queues, cron), Meta WhatsApp Cloud API, Ollama Cloud (DeepSeek text, Gemma images), Resend email, Stream Pay, OTO. **Approved hosting: Cranl** (founder decision 15 December 2026; see [CRANL_DEPLOYMENT.md](CRANL_DEPLOYMENT.md)); the historical Vercel deployment is not the approved target for new Reload work.
 
 Where the main pieces are:
 
@@ -92,7 +94,7 @@ The demo form needs `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) local
 
 Website, Edge Functions and database are released separately:
 
-- **Website:** a push to `main` deploys on Vercel.
+- **Website:** Cranl is the approved hosting and deployment provider; build with the repository `Dockerfile` and follow [CRANL_DEPLOYMENT.md](CRANL_DEPLOYMENT.md). The historical push-to-main Vercel deployment is preserved as history only and is not approved for new Reload work; do not change DNS without approval.
 - **Edge Functions:** `supabase functions deploy <name>`.
 - **Database:** dry-run, then `supabase db push`. See [supabase/README.md](supabase/README.md).
 

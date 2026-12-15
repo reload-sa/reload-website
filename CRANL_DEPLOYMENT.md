@@ -1,5 +1,7 @@
 # CranL deployment handoff
 
+> **Founder decision — 15 December 2026 (RLD-INFRA-003):** Cranl is the approved hosting and deployment provider for Reload. Vercel is no longer approved for new Reload work; references to Vercel elsewhere are historical only. This document remains the deployment configuration reference.
+
 This patch changes only the marketing demo email route and deployment
 metadata. It does not change merchant workspace code, admin code, Supabase
 functions, migrations, or the SaaS integrations.
