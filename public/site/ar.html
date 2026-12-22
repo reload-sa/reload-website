@@ -932,7 +932,8 @@ form button[aria-busy=true]{opacity:.6;cursor:wait}
    <label>اسم الشركة<input id="fc" name="company" autocomplete="organization" required></label>
    <label>رقم الجوال<input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
    <label>وش تستخدمون الحين؟<select id="fm" name="crm"><option>Zoho</option><option>HubSpot</option><option>Salesforce</option><option>أخرى</option><option>ما عندنا CRM</option></select></label>
-   <button class="btn" type="submit">جرّب ريلود</button>
+   <button class="btn" type="submit" disabled>جرّب ريلود</button>
+   <noscript><p class="fail">الإرسال يحتاج تفعيل JavaScript. راسلنا على <a href="https://wa.me/966552362631">واتساب</a> أو <a href="mailto:info@reload.sa">info@reload.sa</a></p></noscript>
    <p class="note">نستخدم معلوماتك للتواصل معك بخصوص ريلود فقط · <a href="/privacy">سياسة الخصوصية</a></p>
    <p class="done" id="done" role="status" hidden>وصلنا طلبك، وبنتواصل معك قريب</p>
    <p class="fail" id="fail" role="alert" hidden>ما قدرنا نرسل طلبك. جرّب مرة ثانية، أو راسلنا على <a href="https://wa.me/966552362631">واتساب</a> أو <a href="mailto:info@reload.sa">info@reload.sa</a></p>
@@ -969,6 +970,6 @@ form button[aria-busy=true]{opacity:.6;cursor:wait}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js" onerror="document.body.appendChild(Object.assign(document.createElement('script'),{src:'/assets/site.js?retry=1',onerror:function(){document.getElementById('fail').hidden=false}}))"></script>
 </body>
 </html>

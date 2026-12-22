@@ -932,7 +932,8 @@ form button[aria-busy=true]{opacity:.6;cursor:wait}
    <label>Company<input id="fc" name="company" autocomplete="organization" required></label>
    <label>Mobile number<input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
    <label>Current system<select id="fm" name="crm"><option>Zoho</option><option>HubSpot</option><option>Salesforce</option><option>Other</option><option>No CRM</option></select></label>
-   <button class="btn" type="submit">Try Reload</button>
+   <button class="btn" type="submit" disabled>Try Reload</button>
+   <noscript><p class="fail">Sending needs JavaScript. Reach us on <a href="https://wa.me/966552362631">WhatsApp</a> or at <a href="mailto:info@reload.sa">info@reload.sa</a></p></noscript>
    <p class="note">We only use your details to contact you about Reload · <a href="/privacy">Privacy policy</a></p>
    <p class="done" id="done" role="status" hidden>Thanks, we got your request and will be in touch soon</p>
    <p class="fail" id="fail" role="alert" hidden>We couldn't send your request. Try again, or reach us on <a href="https://wa.me/966552362631">WhatsApp</a> or at <a href="mailto:info@reload.sa">info@reload.sa</a></p>
@@ -969,6 +970,6 @@ form button[aria-busy=true]{opacity:.6;cursor:wait}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js" onerror="document.body.appendChild(Object.assign(document.createElement('script'),{src:'/assets/site.js?retry=1',onerror:function(){document.getElementById('fail').hidden=false}}))"></script>
 </body>
 </html>
