@@ -8,16 +8,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Do not fabricate a fresh lastModified timestamp on every request/build.
   return [
     ...(["ar", "en"] as const).flatMap((locale) =>
-      PUBLIC_PAGES.map((page) => ({
-        url: SITE_URL + publicPath(locale, page),
-        alternates: {
-          languages: {
-            ar: SITE_URL + publicPath("ar", page),
-            en: SITE_URL + publicPath("en", page),
-            "x-default": SITE_URL + publicPath("ar", page),
+      PUBLIC_PAGES.map((page) => {
+        // The Arabic homepage is "/" (static page); "/ar" redirects to it.
+        const url = (l: "ar" | "en") =>
+          SITE_URL + (page === "" && l === "ar" ? "/" : publicPath(l, page));
+        return {
+          url: url(locale),
+          alternates: {
+            languages: { ar: url("ar"), en: url("en"), "x-default": url("ar") },
           },
-        },
-      })),
+        };
+      }),
     ),
     // Guides and the free policy tool, in both languages.
     ...[

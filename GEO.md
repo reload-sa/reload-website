@@ -148,3 +148,8 @@ Validation: production build and public SEO assertions passed; browser pricing c
 - FAQPage and Organization JSON-LD match the visible homepage copy. Founders are listed as on the page. No customer counts, reviews or invented claims.
 - The calculator and findings figures are illustrative examples shown as such on the page; they are not presented as measured customer results in schema or llms.txt.
 - Crawler policy unchanged (robots.ts). Recheck AI-bot access after deploy if the Vercel firewall changes.
+
+## Sales app claims (2026-12-22)
+
+- The homepage, its FAQ schema and `/llms.txt` describe only what the sales app does today (Zoho CRM first; voice or text updates with confirmation; follow-up tasks; My Day). Cooling-deal alerts, follow-up drafting and a leadership view are labelled "coming soon". No undo, email or calendar claims.
+- `/llms.txt` sales section is hand-written again (it cannot be generated from the static pages): update it together with them.

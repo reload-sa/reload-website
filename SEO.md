@@ -194,3 +194,10 @@ Validation: production build and public SEO assertions passed; browser pricing c
 - The page renders one H1 in server HTML; all copy, FAQ answers and the form labels are in the initial HTML. Decorative hero mark is `aria-hidden`.
 - Verified: TypeScript and production build (`npm run build -- --webpack`) pass; browser checks in AR/EN at desktop and 390px with no console errors or horizontal overflow; `/commerce` returns 308; `/api/demo-request` rejects invalid input with 400.
 - Remaining external work: run `node scripts/indexnow.mjs` after deploy; refresh share previews (Meta Sharing Debugger, LinkedIn Post Inspector, X); check rich results and Search Console coverage for the new homepage and `/commerce` pages. `scripts/check-public-seo.mjs` still asserts the old homepage copy in places and should be updated to the new homepage.
+
+## Sales app homepage (2026-12-22)
+
+- `/` and `/en` are static pages (`public/site/ar.html`, `public/site/en.html`), served by `beforeFiles` rewrites in `next.config.ts`. `/ar` now redirects (307) to `/`, so the Arabic canonical is `https://www.reload.sa/`.
+- This supersedes the 2026-10-18 decision that `/` was an alias with canonical `/ar`. Sitemap home entries are `/` and `/en`.
+- The old sales homepage code (`src/views/sales-home`) is still in the repo but shadowed; remove the rewrites to restore it.
+- Verified on a local production build: status codes, canonical, hreflang, JSON-LD parse, mobile and desktop layout. Not verified: the published site, Search Console.

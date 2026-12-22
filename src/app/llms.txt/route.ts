@@ -73,9 +73,39 @@ function section(locale: "ar" | "en") {
   ];
 }
 
-// Aziz's llms.txt from the 2026-12-10 website handoff, verbatim. It describes the
-// sales pipeline product; the e-commerce product follows under "Optional".
-const SALES_LLMS = "# Reload (ريلود)\n\n> Reload (ريلود) is a Saudi company that helps businesses grow sales from the leads they already have. It combines AI with real sales expertise: it analyzes the sales pipeline from CRM data, finds where deals are lost, and runs follow-up with the sales team so it closes more. Every engagement starts with a pipeline map: stage-by-stage conversion, real loss reasons, revenue at risk, and a growth plan.\n\n## Who it is for\n- Companies in Saudi Arabia with a sales cycle of one month or less, 3 to 20 sales reps, 100+ leads a month, using a CRM (HubSpot, Zoho, Salesforce) or Excel.\n\n## Pages\n- [Home (Arabic)](https://reload.sa/)\n- [Home (English)](https://reload.sa/en)\n\n## Not this\n- Reload is not a CRM. It works from CRM exports.\n- The e-commerce support and returns product lives at https://reload.sa/commerce\n\n## Contact\n- info@reload.sa";
+// Sales app summary from the 2026-12-22 website package, limited to what the
+// product does today; planned features are marked "coming soon". The e-commerce
+// product follows under "Optional".
+const SALES_LLMS = `# Reload (ريلود)
+
+> Reload is a mobile app for sales reps that works on top of the company's CRM, starting with Zoho CRM. After a meeting the rep says or types one sentence, Reload fills in the deal fields, and the rep confirms before anything is saved. Built for sales teams in Saudi Arabia.
+
+ريلود تطبيق جوال لموظف المبيعات يشتغل فوق الـCRM حق الشركة، ونبدأ بـZoho CRM. جملة بعد الاجتماع تحدّث الديل بعد تأكيده بضغطة.
+
+## Key facts
+- What it is: a mobile app for sales reps on top of the company's CRM. Core benefit: time. Updating the CRM takes one sentence instead of filling in fields.
+- The CRM stays the source of truth. Reload is not a second CRM.
+- For the sales rep: one-sentence deal updates by voice or text (Arabic and English, including Saudi dialect); review and confirm before saving; follow-up tasks; "My Day" with overdue and due-today tasks and open deals.
+- Coming soon (not available yet): alerts for cooling deals or quotes with no reply; ready follow-up messages the rep reviews and sends; a leadership view inside Reload.
+- Data sources: the company's CRM and the sentences the rep sends to Reload.
+- Safeguards: nothing is saved to the CRM without the rep's confirmation; Reload does not send messages to clients; minimal CRM permissions; no training of AI models on customer data.
+- How to start: the "Try Reload" (جرّب ريلود) form on the site. Pricing on request.
+- Audience: CEOs, founders, heads of sales, CROs and CCOs at Saudi companies; daily users are sales reps.
+- Team: Yazid Alsumairi (sales and revenue) and Abdulaziz Alhamdan (growth and CRM).
+
+## What Reload is not
+- Not a new CRM and not a replacement for your existing CRM.
+- Not a monitoring tool: no rep ranking.
+- Does not record calls or meetings, and does not read reps' WhatsApp conversations with clients.
+- Does not send messages to clients.
+- Not a WhatsApp sales bot.
+
+## Pages
+- [Home (Arabic)](https://www.reload.sa/)
+- [Home (English)](https://www.reload.sa/en)
+
+## Contact
+- info@reload.sa`;
 
 export function GET() {
   const body = [

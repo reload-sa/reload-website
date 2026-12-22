@@ -56,13 +56,15 @@ export async function POST(request: Request) {
   const company = text(body.company, 120);
   const phone = text(body.phone, 25);
   const role = text(body.role, 80);
+  const email = text(body.email, 254);
   const reps = text(body.reps, 40);
   const leads = text(body.leads, 40);
   const crm = text(body.crm, 40);
   const estimate = text(body.calc_estimate, 20);
   const lang = body.lang === "en" ? "en" : "ar";
   const digits = phone.replace(/\D/g, "");
-  if (!name || !company || !/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15)
+  if (!name || !company || !/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15 ||
+      (email && !/^\S+@\S+\.\S+$/.test(email)))
     return Response.json({ error: "invalid" }, { status: 400 });
 
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
@@ -81,6 +83,7 @@ export async function POST(request: Request) {
       store_name: company,
       contact_name: name,
       phone,
+      email: email || null,
       store_platform: crm || null,
       preferred_contact: "call",
       source_type: "website",
@@ -118,7 +121,7 @@ export async function POST(request: Request) {
   }
 
   const rows: [string, string][] = [
-    ["Name", name], ["Job title", role], ["Company", company], ["Mobile", phone],
+    ["Name", name], ["Job title", role], ["Company", company], ["Mobile", phone], ["Work email", email],
     ["Sales reps", reps], ["Leads per month", leads], ["CRM", crm],
     ["Calculator estimate (SAR / month)", estimate ? `+${estimate}` : ""], ["Page language", lang],
   ];

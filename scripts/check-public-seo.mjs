@@ -2,9 +2,21 @@
 import assert from "node:assert/strict";
 const origin = process.env.SEO_CHECK_ORIGIN || "http://localhost:3000";
 const canonical = "https://www.reload.sa";
+// Static sales homepage (public/site): "/" Arabic, "/en" English.
+for (const [path, lang, dir] of [["/", "ar-SA", "rtl"], ["/en", "en", "ltr"]]) {
+  const response = await fetch(origin + path, { redirect: "manual" });
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.match(html, new RegExp(`<html[^>]+lang="${lang}"[^>]+dir="${dir}"`), path + " language");
+  assert.ok(html.includes(`rel="canonical" href="${canonical + path}"`), path + " canonical");
+  assert.ok(html.includes('hreflang="x-default"'), path + " default alternate");
+  assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, path + " exactly one H1");
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+}
+const old = await fetch(origin + "/ar", { redirect: "manual" });
+assert.equal(old.status, 307, "/ar redirects to the Arabic homepage");
 for (const locale of ["ar", "en"])
   for (const suffix of [
-    "",
     "/commerce",
     "/solutions/customer-support",
     "/solutions/returns",
@@ -62,8 +74,7 @@ for (const locale of ["ar", "en"])
       path + " English alternate",
     );
     assert.ok(html.includes("x-default"), path + " default alternate");
-    // The sales homepage (2026-12-10) shares its hero image; other pages keep the share card.
-    assert.ok(html.includes(suffix === "" ? `hero-${locale}.jpg` : `reload-share-${locale}.png`), path + " image");
+    assert.ok(html.includes(`reload-share-${locale}.png`), path + " image");
     assert.match(
       html,
       /<meta name="robots" content="index, follow"/,
@@ -96,10 +107,6 @@ for (const locale of ["ar", "en"])
       );
     console.log("PASS", path);
   }
-const root = await fetch(origin + "/");
-const rootHtml = await root.text();
-assert.match(rootHtml, /<html[^>]+lang="ar"/);
-assert.ok(rootHtml.includes('rel="canonical" href="https://www.reload.sa/ar"'));
 const robots = await fetch(origin + "/robots.txt");
 assert.equal(robots.status, 200);
 const rules = await robots.text();
