@@ -1,5 +1,17 @@
 # Reload roadmap
 
+## Since 24 December 2026: CRM for companies
+
+This comes before everything below, which was written for the store product (see docs/crm-for-companies-2026-12.md). Open, each its own decision:
+
+1. The legal review of the privacy policy and the terms (drafts in `src/views/legal-texts.ts`).
+2. The WhatsApp number of the store product, and its answers. The homepage no longer links to it.
+3. A screen for setting up a company and its employees on the product platform. Today Reload's team does it by hand.
+4. Prices for companies.
+5. The backend of the store product: what to switch off, and when.
+6. The product platform's own address and sign-in for companies. A trial version runs today.
+7. The address without www: it does not lead to the site yet, and event codes made before 24 December 2026 have it.
+
 Updated 2026-10-13. WhatsApp, Arabic/RTL, email OTP, knowledge, inbox, multiple-store routing and staff tools are implemented; they are not future-only prototype work.
 
 ## Current priorities

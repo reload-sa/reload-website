@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
-import { preferredWorkspace, workspacePreferenceKey, type Workspace } from "@/lib/workspace-selection";
+import { companyName, preferredWorkspace, workspacePreferenceKey, type Workspace } from "@/lib/workspace-selection";
 
 interface AuthContextValue {
   session: Session | null;
@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
       const available = (data ?? []).map((row: { store_id: string; role: string; stores: unknown }) => {
         const relation = row.stores as unknown as { name?: string } | null;
-        return { storeId: row.store_id as string, storeName: relation?.name ?? "My Store", role: row.role as Workspace["role"] };
+        return { storeId: row.store_id as string, storeName: companyName(relation?.name), role: row.role as Workspace["role"] };
       });
       let preference: string | null = null;
       try { preference = localStorage.getItem(workspacePreferenceKey(userId)); } catch { /* Browser storage can be disabled. */ }
@@ -118,7 +118,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (workspace?.storeId === storeId) return;
       localStorage.setItem(workspacePreferenceKey(session.user.id), storeId);
       // A full reload drops all tenant-bound forms, requests and singleton caches.
-      // Never keep a case/detail route belonging to the previous workspace.
       window.location.assign("/app/integrations");
     },
     loading,

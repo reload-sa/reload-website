@@ -11,7 +11,9 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/components/language-provider";
+import { secondsToWait } from "@/lib/sign-in-wait";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { isGoogleAuthEnabled } from "@/lib/supabase/env";
 
 /*
  * Team sign-in: personal accounts, no authenticator app. Google in one click,
@@ -20,19 +22,20 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
  * The shared password stays available (tucked away) while the team moves over.
  */
 
-const GOOGLE_ENABLED = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
+const GOOGLE_ENABLED = isGoogleAuthEnabled();
 const SHARED_EMAIL = "admin@reload.sa";
 const CALLBACK = "/auth/callback?next=%2Fadmin";
 
 type Step = "choose" | "code" | "password";
 
-export function AdminLogin() {
+export function AdminLogin({ badLink = false }: { badLink?: boolean }) {
   const { t } = useLanguage();
   const [step, setStep] = useState<Step>("choose");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"google" | "email" | "code" | "password" | null>(null);
+  const [refused, setRefused] = useState(badLink);
   const [error, setError] = useState("");
   const [cooldown, setCooldown] = useState(0);
   const codeRef = useRef<HTMLInputElement>(null);
@@ -44,6 +47,9 @@ export function AdminLogin() {
     return () => window.clearTimeout(timer);
   }, [cooldown]);
   useEffect(() => { if (step === "code") window.setTimeout(() => codeRef.current?.focus(), 250); }, [step]);
+
+  // For some links the sign-in service writes its refusal after the "#".
+  useEffect(() => { if (new URLSearchParams(window.location.hash.slice(1)).has("error")) setRefused(true); }, []);
 
   const markWelcome = () => { try { sessionStorage.setItem(ADMIN_WELCOME_KEY, "1"); } catch { /* no welcome */ } };
   // A full load, so the welcome's pre-paint check runs before the desk draws.
@@ -66,11 +72,15 @@ export function AdminLogin() {
     const client = getSupabaseBrowserClient();
     if (!client) return setError(t("Sign-in is unavailable right now.", "تسجيل الدخول غير متاح حاليًا."));
     emailRequestInFlight.current = true;
-    setBusy("email"); setError("");
+    setBusy("email"); setError(""); setRefused(false);
     try {
       const { error: otpError } = await client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: `${window.location.origin}${CALLBACK}`, shouldCreateUser: true } });
       if (otpError) {
-        if (otpError.code === "over_email_send_rate_limit") {
+        const wait = secondsToWait(otpError);
+        if (wait) {
+          setCooldown(wait);
+          setError(t("You asked for an email less than a minute ago. Ask again when the countdown ends.", "طلبت بريد الدخول قبل أقل من دقيقة. اطلبه من جديد عندما ينتهي العد."));
+        } else if (otpError.code === "over_email_send_rate_limit") {
           setCooldown(60);
           setError(t("Sign-in emails have reached our sending limit. Use an existing link if you have one, or contact Reload for help.", "وصلت رسائل الدخول إلى حد الإرسال. استخدم رابطًا وصلك، أو تواصل مع ريلود للمساعدة."));
         } else if (otpError.status === 429) {
@@ -145,6 +155,7 @@ export function AdminLogin() {
               <p className="mt-2 text-xs text-muted-foreground">{t("We'll email you a sign-in link and code. No password needed.", "سنرسل لك رابط ورمز الدخول. لا حاجة لكلمة مرور.")}</p>
             </form>
 
+            {refused && !error && <p role="status" className="mt-4 text-sm leading-6 text-muted-foreground">{t("That sign-in link has expired, has already been used, or was opened in another browser. Ask for a new one here.", "رابط الدخول انتهت صلاحيته، أو استُخدم من قبل، أو فُتح في متصفح آخر. اطلب رابطًا جديدًا من هنا.")}</p>}
             {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
 
             <div className="mt-7 flex items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground">

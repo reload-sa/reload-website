@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { ReloadMark } from "@/components/reload-logo";
 import { PageTransition } from "@/components/page-transition";
@@ -17,7 +17,6 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
@@ -26,130 +25,52 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 import {
-  BookOpen,
-  MessageSquare,
-  Megaphone,
   LayoutDashboard,
-  FileText,
-  Package,
   Plug,
   Settings,
   LogOut,
   ChevronRight,
-  Link2,
   Globe,
-  MessageSquareWarning,
   Ellipsis,
-  CreditCard,
-  Truck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { services } from "@/lib/services";
-import { needsDecision, refreshWorkspace, useWorkspaceData, workspaceKey } from "@/lib/workspace-data";
 import { TWEEN } from "@/components/desk/primitives";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/components/auth-provider";
 import { LanguageToggle } from "@/components/language-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
+import { homePath } from "@/lib/public-site";
 import { WorkspaceSwitcher } from "@/components/workspace-switcher";
 import { MerchantRouteSkeleton, SidebarWorkspaceSkeleton } from "@/components/merchant-skeletons";
 import { Button } from "@/components/ui/button";
 import { CreateWorkspace } from "@/components/create-workspace";
 
-export function MerchantLayout({ children, shippingSettingsEnabled = false }: { children: ReactNode; shippingSettingsEnabled?: boolean }) {
+/** The frame of a company's workspace (/app): navigation, workspace switch, sign-out. */
+export function MerchantLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const auth = useAuth();
-  const { t, isArabic } = useLanguage();
-
-  // Live counts from Supabase (these used to read the browser-only demo store).
-  const live = useWorkspaceData(workspaceKey(auth));
-  const openCaseCount = useMemo(() => needsDecision(live.cases).length, [live.cases]);
-  const draftCount = live.draftCount;
-  const storeName = auth.workspace?.storeName ?? services.getStoreName();
+  const { t, locale, isArabic } = useLanguage();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  // Coming back to the tab picks up returns that arrived meanwhile.
-  useEffect(() => {
-    const onVisible = () => { if (document.visibilityState === "visible") void refreshWorkspace(); };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, []);
-
-  const primaryNav = [
-    {
-      label: t("Overview", "نظرة عامة"),
-      href: "/app",
-      icon: LayoutDashboard,
-      end: true,
-    },
-    {
-      label: t("Policies", "السياسات"),
-      href: "/app/policies",
-      icon: FileText,
-      badge: draftCount > 0 ? draftCount : undefined,
-    },
-    {
-      label: t("Return cases", "طلبات الإرجاع"),
-      href: "/app/cases",
-      icon: Package,
-      badge: openCaseCount > 0 ? openCaseCount : undefined,
-    },
-    {
-      label: t("Feedback", "الملاحظات"),
-      href: "/app/reports",
-      icon: MessageSquareWarning,
-    },
+  const nav = [
+    { label: t("Overview", "نظرة عامة"), href: "/app", icon: LayoutDashboard, end: true },
+    { label: t("CRM connection", "ربط الـCRM"), href: "/app/integrations", icon: Plug },
+    { label: t("Settings", "الإعدادات"), href: "/app/settings", icon: Settings },
   ];
-  primaryNav.push({ label: t("Inbox", "المحادثات"), href: "/app/inbox", icon: MessageSquare });
-  if (auth.workspace?.role === "owner" || auth.workspace?.role === "admin") primaryNav.push({ label: t("Campaigns", "الحملات"), href: "/app/campaigns", icon: Megaphone });
-  const secondaryNav: Array<{
-    label: string;
-    href: string;
-    icon: typeof CreditCard;
-    matchPrefix?: string;
-  }> = [
-    { label: t("Plan & billing", "الاشتراك والفوترة"), href: "/app/billing", icon: CreditCard },
-    { label: t("Store knowledge", "معلومات المتجر"), href: "/app/knowledge", icon: BookOpen },
-    {
-      label: t("Integrations", "التكاملات"),
-      href: "/app/integrations",
-      icon: Plug,
-    },
-    {
-      label: t("Settings", "الإعدادات"),
-      href: "/app/settings",
-      icon: Settings,
-    },
-  ];
-
-  if (shippingSettingsEnabled) {
-    secondaryNav.splice(3, 0, {
-      label: t("Shipping", "الشحن"),
-      href: "/app/shipping/settings",
-      matchPrefix: "/app/shipping",
-      icon: Truck,
-    });
-  }
 
   const handleSignOut = async () => {
     await auth.signOut();
     router.replace("/auth");
   };
 
-  const isActive = (href: string, end?: boolean, matchPrefix?: string) =>
-    end ? pathname === href : pathname.startsWith(matchPrefix ?? href);
+  const isActive = (href: string, end?: boolean) =>
+    end ? pathname === href : pathname.startsWith(href);
 
   const navEnterStyle = (index: number): CSSProperties => ({
     animationDelay: `${60 + index * 45}ms`,
   });
-
-  const tabs = [primaryNav[0], primaryNav[2], primaryNav[1]];
-  const moreItems = [...primaryNav.slice(3), ...secondaryNav];
-  const moreActive = moreItems.some((item) =>
-    isActive(item.href, undefined, "matchPrefix" in item ? item.matchPrefix : undefined),
-  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -177,7 +98,7 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
             {auth.loading && auth.configured ? (
               <SidebarWorkspaceSkeleton />
             ) : (
-              <WorkspaceSwitcher fallbackName={storeName} />
+              <WorkspaceSwitcher fallbackName={t("Your company", "شركتك")} />
             )}
           </div>
         </SidebarHeader>
@@ -191,7 +112,7 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className="gap-0.5">
-                {primaryNav.map((item, index) => (
+                {nav.map((item, index) => (
                   <SidebarMenuItem
                     key={item.href}
                     className="sidebar-nav-enter"
@@ -209,46 +130,12 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
                       <item.icon />
                       <span>{item.label}</span>
                     </SidebarMenuButton>
-                    {item.badge !== undefined && (
-                      <SidebarMenuBadge className="rounded-md bg-sidebar-primary/12 text-[10px] font-semibold tabular-nums text-sidebar-primary peer-data-[active=true]/menu-button:text-sidebar-primary">
-                        {item.badge}
-                      </SidebarMenuBadge>
-                    )}
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
 
-          <SidebarGroup className="px-0">
-            <SidebarGroupLabel className="px-2">
-              {t("Configure", "الإعداد")}
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className="gap-0.5">
-                {secondaryNav.map((item, index) => (
-                  <SidebarMenuItem
-                    key={item.href}
-                    className="sidebar-nav-enter"
-                    style={navEnterStyle(5 + index)}
-                  >
-                    {isActive(item.href, undefined, item.matchPrefix) && (
-                      <motion.span layoutId="merchant-nav" transition={TWEEN} className="pointer-events-none absolute inset-0 rounded-lg bg-sidebar-accent" aria-hidden="true" />
-                    )}
-                    <SidebarMenuButton
-                      isActive={isActive(item.href, undefined, item.matchPrefix)}
-                      onClick={() => router.push(item.href)}
-                      tooltip={item.label}
-                      className="relative h-9 data-[active=true]:bg-transparent"
-                    >
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
         </SidebarContent>
 
         <SidebarFooter className="gap-1 px-2 pb-3">
@@ -256,31 +143,18 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
           <SidebarMenu>
             <SidebarMenuItem
               className="sidebar-nav-enter"
-              style={navEnterStyle(7)}
+              style={navEnterStyle(5)}
             >
-              <SidebarMenuButton
-                onClick={() => router.push("/return")}
-                tooltip={t("Customer return", "إرجاع العميل")}
-              >
-                <Link2 />
-                <span>{t("Customer return", "إرجاع العميل")}</span>
+              <SidebarMenuButton asChild tooltip={t("Public site", "الموقع العام")}>
+                <a href={homePath(locale)}>
+                  <Globe />
+                  <span>{t("Public site", "الموقع العام")}</span>
+                </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem
               className="sidebar-nav-enter"
-              style={navEnterStyle(8)}
-            >
-              <SidebarMenuButton
-                onClick={() => router.push("/")}
-                tooltip={t("Public site", "الموقع العام")}
-              >
-                <Globe />
-                <span>{t("Public site", "الموقع العام")}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem
-              className="sidebar-nav-enter"
-              style={navEnterStyle(9)}
+              style={navEnterStyle(6)}
             >
               <SidebarMenuButton
                 onClick={() => void handleSignOut()}
@@ -329,15 +203,14 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
         {/* Bottom tabs on phones: the sidebar is one tap further away there. */}
         <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden" aria-label={t("Workspace navigation", "التنقل في مساحة العمل")}>
           <ul className="mx-auto grid max-w-lg grid-cols-4">
-            {tabs.map((item) => {
-              const active = isActive(item.href, "end" in item ? item.end : undefined);
+            {nav.map((item) => {
+              const active = isActive(item.href, item.end);
               return (
                 <li key={item.href}>
                   <button type="button" onClick={() => router.push(item.href)} aria-current={active ? "page" : undefined} className={cn("relative flex h-16 w-full flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors duration-200", active ? "text-foreground" : "text-muted-foreground")}>
                     {active && <motion.span layoutId="merchant-tab" transition={TWEEN} className="absolute top-0 h-0.5 w-8 rounded-full bg-foreground" />}
                     <span className="relative">
                       <item.icon className="size-5" />
-                      {item.badge !== undefined && <span className="absolute -end-2.5 -top-1.5 min-w-4 rounded-full bg-foreground px-1 text-center text-[9px] leading-4 tabular-nums text-background">{item.badge}</span>}
                     </span>
                     <span className="max-w-full truncate px-1">{item.label}</span>
                   </button>
@@ -345,8 +218,7 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
               );
             })}
             <li>
-              <button type="button" onClick={() => setMoreOpen(true)} className={cn("relative flex h-16 w-full flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors", moreActive ? "text-foreground" : "text-muted-foreground")}>
-                {moreActive && <motion.span layoutId="merchant-tab" transition={TWEEN} className="absolute top-0 h-0.5 w-8 rounded-full bg-foreground" />}
+              <button type="button" onClick={() => setMoreOpen(true)} className="relative flex h-16 w-full flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground transition-colors">
                 <Ellipsis className="size-5" />{t("More", "المزيد")}
               </button>
             </li>
@@ -355,17 +227,9 @@ export function MerchantLayout({ children, shippingSettingsEnabled = false }: { 
         <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
           <SheetContent side="bottom" className="rounded-t-3xl px-3 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 md:hidden">
             <SheetTitle className="px-3 pt-2 text-sm">{t("More", "المزيد")}</SheetTitle>
-            <SheetDescription className="sr-only">{t("Other pages", "صفحات أخرى")}</SheetDescription>
+            <SheetDescription className="sr-only">{t("Public site and sign-out", "الموقع العام وتسجيل الخروج")}</SheetDescription>
             <ul className="grid gap-1">
-              {moreItems.map((item) => (
-                <li key={item.href}>
-                  <button type="button" onClick={() => { setMoreOpen(false); router.push(item.href); }} className={cn("flex h-12 w-full items-center gap-3 rounded-xl px-3 text-sm transition-colors", isActive(item.href, undefined, "matchPrefix" in item ? item.matchPrefix : undefined) ? "bg-foreground text-background" : "hover:bg-muted")}>
-                    <item.icon className="size-4" />{item.label}
-                  </button>
-                </li>
-              ))}
-              <li><button type="button" onClick={() => { setMoreOpen(false); router.push("/return"); }} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted"><Link2 className="size-4" />{t("Customer return", "إرجاع العميل")}</button></li>
-              <li><button type="button" onClick={() => { setMoreOpen(false); router.push("/"); }} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted"><Globe className="size-4" />{t("Public site", "الموقع العام")}</button></li>
+              <li><a href={homePath(locale)} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted"><Globe className="size-4" />{t("Public site", "الموقع العام")}</a></li>
               <li><button type="button" onClick={() => { setMoreOpen(false); void handleSignOut(); }} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted"><LogOut className="size-4 rtl:-scale-x-100" />{t("Sign out", "تسجيل الخروج")}</button></li>
             </ul>
           </SheetContent>
@@ -382,19 +246,10 @@ function WorkspaceBreadcrumb({ pathname }: { pathname: string }) {
 
   const labels: Record<string, string> = {
     app: t("Overview", "نظرة عامة"),
-    policies: t("Policies", "السياسات"),
-    new: t("New", "جديد"),
-    review: t("Review", "مراجعة"),
-    cases: t("Cases", "الحالات"),
-    reports: t("Feedback", "الملاحظات"),
-    inbox: t("Customer inbox", "محادثات العملاء"),
-    campaigns: t("Campaigns", "الحملات"),
-    knowledge: t("Store knowledge", "معلومات المتجر"),
-    integrations: t("Integrations", "التكاملات"),
-    shipping: t("Shipping", "الشحن"),
-    "return-test": t("Test return", "إرجاع تجريبي"),
+    integrations: t("CRM connection", "ربط الـCRM"),
     settings: t("Settings", "الإعدادات"),
-    billing: t("Plan & billing", "الاشتراك والفوترة"),
+    campaigns: t("Campaigns", "الحملات"),
+    inbox: t("Inbox", "المحادثات"),
   };
 
   const hrefForIndex = (index: number) => {

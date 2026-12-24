@@ -41,7 +41,7 @@ export function OverviewPageSkeleton() {
           <SkeletonBlock className="size-14 shrink-0 rounded-full" />
           <div className="space-y-2"><SkeletonBlock className="h-5 w-52" /><SkeletonBlock className="h-4 w-36" /></div>
         </div>
-        {Array.from({ length: 5 }).map((_, i) => (
+        {Array.from({ length: 2 }).map((_, i) => (
           <div key={i} className="flex items-center gap-4 border-t border-border px-5 py-4 sm:px-7">
             <SkeletonBlock className="size-8 shrink-0 rounded-full" />
             <div className="min-w-0 flex-1 space-y-2"><SkeletonBlock className="h-4 w-44 max-w-[60%]" /><SkeletonBlock className="h-3 w-64 max-w-[85%]" /></div>
@@ -78,14 +78,6 @@ export function IntegrationsPageSkeleton() {
           </div>
           <SkeletonBlock className="h-10 w-36 rounded-md" />
         </div>
-        <div className="grid border-t border-border sm:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-3 p-4">
-              <SkeletonBlock className="size-4 rounded" />
-              <SkeletonBlock className="h-4 flex-1 max-w-[8rem]" />
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
@@ -105,83 +97,6 @@ export function SettingsPageSkeleton() {
           <div className="space-y-4">
             <SkeletonBlock className="h-10 w-full max-w-md rounded-md" />
             <SkeletonBlock className="h-10 w-full max-w-md rounded-md" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function CaseDetailSkeleton() {
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-3">
-        <SkeletonBlock className="size-9 rounded-lg" />
-        <div className="space-y-2">
-          <SkeletonBlock className="h-6 w-48" />
-          <SkeletonBlock className="h-4 w-32" />
-        </div>
-      </div>
-      <div className="grid gap-4 lg:grid-cols-3">
-        <SkeletonBlock className="h-52 rounded-xl lg:col-span-2" />
-        <SkeletonBlock className="h-52 rounded-xl" />
-      </div>
-      <SkeletonBlock className="h-64 w-full rounded-xl" />
-    </div>
-  );
-}
-
-export function PolicyListSkeleton() {
-  return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <SkeletonBlock className="mb-3 h-5 w-24" />
-        <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-          <SkeletonBlock className="size-10 rounded-lg" />
-          <div className="flex-1 space-y-2">
-            <SkeletonBlock className="h-4 w-32" />
-            <SkeletonBlock className="h-3 w-48" />
-          </div>
-        </div>
-      </div>
-      <div>
-        <SkeletonBlock className="mb-3 h-5 w-20" />
-        <div className="flex flex-col gap-2">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-4 rounded-xl border border-border bg-card p-5"
-            >
-              <SkeletonBlock className="size-10 rounded-lg" />
-              <div className="flex-1 space-y-2">
-                <SkeletonBlock className="h-4 w-28" />
-                <SkeletonBlock className="h-3 w-40" />
-              </div>
-              <SkeletonBlock className="h-8 w-20 rounded-md" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function CaseListSkeleton() {
-  return (
-    <div className="flex flex-col gap-2">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <div
-          key={i}
-          className="flex items-center gap-4 rounded-xl border border-border bg-card p-4"
-        >
-          <SkeletonBlock className="size-9 rounded-lg" />
-          <div className="flex-1 space-y-2">
-            <SkeletonBlock className="h-4 w-32" />
-            <SkeletonBlock className="h-3 w-48" />
-          </div>
-          <div className="flex gap-2">
-            <SkeletonBlock className="h-5 w-20 rounded-full" />
-            <SkeletonBlock className="h-5 w-16 rounded-full" />
           </div>
         </div>
       ))}

@@ -1,30 +1,29 @@
 "use client";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, ArrowLeft, BookOpen, Check, CheckCheck, Clock, Headphones, Info, Maximize2, MessageSquare, Minimize2, PanelLeftClose, PanelLeftOpen, Package, RefreshCw, Search, Send, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpen, Check, CheckCheck, Clock, Headphones, Info, Maximize2, MessageSquare, Minimize2, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/auth-provider";
 import { useLanguage } from "@/components/language-provider";
 import { EmptyState, Initial, QUICK, Segmented, TWEEN } from "@/components/desk/primitives";
-import { OutcomeBadge } from "@/components/outcome-badge";
-import { Key, PageHeader } from "@/components/desk/page-header";
+import { PageHeader } from "@/components/desk/page-header";
 import { ReloadMark } from "@/components/reload-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useSidebar } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { createBrandQr } from "@/lib/brand-qr";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { formatDateTimeString } from "@/lib/numerals";
-import { getWhatsAppStartUrl, RELOAD_WHATSAPP_NUMBER } from "@/lib/whatsapp";
-import { useWorkspaceData, workspaceKey } from "@/lib/workspace-data";
 
 /*
  * The customer inbox: every WhatsApp conversation, who is handling it (the
  * assistant or the team), why it needs a person, and how long is left to
- * reply for free. Replies can be started from the store's approved answers.
+ * reply for free. Replies can be started from the company's approved answers.
+ *
+ * Kept for the replies to WhatsApp campaigns (/app/campaigns), off the menu. It
+ * came from the product for online stores; what it showed of returns is in git
+ * (452c2af).
  */
 
 type Conversation = {
@@ -33,14 +32,11 @@ type Conversation = {
   language: string;
   service_window_expires_at: string | null;
   last_message_at: string;
-  return_case_id?: string | null;
   whatsapp_contacts: { display_name: string | null; wa_id: string } | null;
 };
 type Message = { id: string; direction: string; body: string | null; message_type: string; status: string; occurred_at: string };
 type Ticket = { id: string; conversation_id: string; kind: string; message: string; status: string };
 type InboxAnswer = { id: string; title: string; content: string; language: string };
-/** The return case a conversation is about, when there is one. */
-type ReturnContext = { order: string; item: string; outcome: "ELIGIBLE" | "NOT_ELIGIBLE" | "MANUAL_REVIEW"; status: string } | null;
 type Delivery = { external_event_id: string; status: string; last_error: string | null };
 type T = (en: string, ar: string) => string;
 type Filter = "ALL" | "ATTENTION";
@@ -50,10 +46,8 @@ const SEEN_KEY = "reload-inbox-seen";
 const LAYOUT_KEY = "reload-inbox-layout";
 
 export function InboxPage() {
-  const auth = useAuth();
-  const { workspace } = auth;
+  const { workspace } = useAuth();
   const { t, locale, isArabic } = useLanguage();
-  const live = useWorkspaceData(workspaceKey(auth));
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const openedLink = useRef(false);
@@ -64,7 +58,6 @@ export function InboxPage() {
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [answers, setAnswers] = useState<InboxAnswer[]>([]);
-  const [whatsappCode, setWhatsappCode] = useState<string | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const [sendPhase, setSendPhase] = useState<"idle" | "sending" | "sent">("idle");
   const sidebar = useSidebar();
@@ -110,7 +103,7 @@ export function InboxPage() {
       supabase
         .from("whatsapp_conversations")
         .select(
-          "id,state,language,service_window_expires_at,last_message_at,return_case_id,whatsapp_contacts(display_name,wa_id)",
+          "id,state,language,service_window_expires_at,last_message_at,whatsapp_contacts(display_name,wa_id)",
         )
         .eq("store_id", workspace.storeId)
         .order("last_message_at", { ascending: false })
@@ -171,13 +164,11 @@ export function InboxPage() {
     },
     [workspace, t],
   );
-  // Approved answers (for reply suggestions) and the store's WhatsApp code (for the empty state).
+  // Approved answers, for reply suggestions.
   useEffect(() => {
     if (!supabase || !workspace) return;
     void supabase.from("store_knowledge").select("id,title,content,language").eq("store_id", workspace.storeId).eq("published", true).limit(200)
       .then((result: { data: unknown }) => setAnswers((result.data as InboxAnswer[] | null) ?? []));
-    void supabase.from("stores").select("whatsapp_code").eq("id", workspace.storeId).maybeSingle()
-      .then((result: { data: { whatsapp_code?: unknown } | null }) => setWhatsappCode(typeof result.data?.whatsapp_code === "string" ? result.data.whatsapp_code : null));
   }, [workspace]);
   useEffect(() => {
     try { setSeen(JSON.parse(window.localStorage.getItem(SEEN_KEY) ?? "{}")); } catch { /* ignore */ }
@@ -303,9 +294,6 @@ export function InboxPage() {
   const slashMatches = slash === null ? [] : answerPool.filter((a) => !slash || `${a.title} ${a.content}`.toLowerCase().includes(slash)).slice(0, 5);
   const insertAnswer = (answer: InboxAnswer) => { setText(answer.content); window.setTimeout(() => replyRef.current?.focus(), 30); };
 
-  const linked = current?.return_case_id ? live.cases.find((c) => c.id === current.return_case_id) : undefined;
-  const context: ReturnContext = linked ? { order: linked.orderId, item: linked.itemName, outcome: linked.outcome, status: linked.caseStatus } : null;
-
   const remaining = current?.service_window_expires_at ? new Date(current.service_window_expires_at).getTime() - clock : 0;
   const handed = current?.state === "HANDED_TO_HUMAN";
 
@@ -338,7 +326,6 @@ export function InboxPage() {
     return () => { if (wasOpen) sidebar.setOpen(true); };
   }, [wide, isDesktop]); // eslint-disable-line react-hooks/exhaustive-deps
   const chromeFolded = Boolean(selected) && (!isDesktop || layout.focus);
-  const whatsAppLink = live.whatsApp === "CONNECTED" && whatsappCode ? getWhatsAppStartUrl(RELOAD_WHATSAPP_NUMBER, whatsappCode) : null;
   const name = (c: Conversation) => c.whatsapp_contacts?.display_name || t("Customer", "عميل");
 
   return (
@@ -356,8 +343,8 @@ export function InboxPage() {
             <RefreshCw className={cn("size-3.5", refreshing && "animate-spin")} />
           </button>
         }
-        help={t("Every WhatsApp conversation with your customers appears here. The Reload assistant replies using your approved answers and your policy. When someone asks for a person or makes a complaint, the conversation is marked for you, and you can take over and reply yourself.", "تظهر هنا كل محادثة واتساب مع عملائك. يرد مساعد ريلود باستخدام إجاباتك المعتمدة وسياستك. وعندما يطلب أحدهم موظفًا أو يقدّم شكوى، تُعلَّم المحادثة لك لتتولاها وترد بنفسك.")}>
-        {t("Your assistant answers first.", "المساعد يرد أولًا.")} <Key>{t("Step in when a customer needs a person.", "تدخّل عندما يحتاج العميل موظفًا.")}</Key>
+        help={t("Replies to your WhatsApp campaigns appear here. Each person who replies gets one short acknowledgement and your team is alerted. You continue the conversation from here.", "تظهر هنا الردود على حملات واتساب. يصل كل من يرد تأكيد قصير واحد ويُنبَّه فريقك، ثم تكمل المحادثة من هنا.")}>
+        {t("Follow up on campaign replies here.", "تابع الردود على حملاتك من هنا.")}
       </PageHeader>
 
 
@@ -410,7 +397,7 @@ export function InboxPage() {
             {loading ? (
               <div className="space-y-2 p-1">{Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className="h-[68px] rounded-xl" />)}</div>
             ) : !allConversations.length ? (
-              <EmptyInbox link={whatsAppLink} t={t} />
+              <EmptyInbox t={t} />
             ) : !visible.length ? (
               /* Replaced ad-hoc empty filter block with shared EmptyState primitive
               <div className="px-4 py-10 text-center">
@@ -475,7 +462,7 @@ export function InboxPage() {
             <EmptyState
               icon={MessageSquare}
               title={t("Choose a conversation", "اختر محادثة")}
-              text={t("You'll see the whole chat, what the assistant did and what the customer needs.", "سترى المحادثة كاملة، وما فعله المساعد، وما يحتاجه العميل.")}
+              text={t("You'll see the whole chat here and can reply to it.", "سترى المحادثة كاملة هنا وترد عليها.")}
             />
           </div>
         ) : (
@@ -517,7 +504,7 @@ export function InboxPage() {
                         <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-muted-foreground">{t("Customer details", "تفاصيل العميل")}</p>
                         <Button variant="ghost" size="icon" className="size-8" onClick={() => setShowDetails(false)} aria-label={t("Close details", "إغلاق التفاصيل")}><X className="size-4" /></Button>
                       </div>
-                      <div className="min-h-0 flex-1 overflow-y-auto"><Details conversation={current} context={context} tickets={currentTickets} remaining={remaining} busy={busy} onResolve={(id) => void act("ticket_status", { ticketId: id, status: "RESOLVED" })} name={name(current)} t={t} /></div>
+                      <div className="min-h-0 flex-1 overflow-y-auto"><Details conversation={current} tickets={currentTickets} remaining={remaining} busy={busy} onResolve={(id) => void act("ticket_status", { ticketId: id, status: "RESOLVED" })} name={name(current)} t={t} /></div>
                     </motion.div>
                   </>
                 )}
@@ -540,7 +527,7 @@ export function InboxPage() {
                               : <Initial name={name(current)} className="size-8 rounded-full text-xs" />}
                             <div className={cn("min-w-0 max-w-[80%] rounded-2xl px-4 py-2.5 sm:max-w-[min(72%,40rem)]", out ? "rounded-ee-md bg-foreground text-background shadow-[0_1px_2px_rgba(15,15,18,.18)]" : "rounded-es-md border border-border bg-card shadow-[0_1px_2px_rgba(15,15,18,.06)]")}>
                               <p dir="auto" className="whitespace-pre-wrap break-words text-[15px] leading-6">
-                                {m.body || (m.message_type === "IMAGE" ? t("Customer photo · evidence is available in the return case", "صورة العميل · تظهر في تفاصيل طلب الإرجاع") : t("Attachment", "مرفق"))}
+                                {m.body || (m.message_type === "IMAGE" ? t("Customer photo", "صورة من العميل") : t("Attachment", "مرفق"))}
                               </p>
                               <p className="mt-1 flex items-center justify-end gap-1 text-[11px] opacity-60">
                                 {formatDateTimeString(m.occurred_at, { timeStyle: "short" }, locale)}
@@ -600,7 +587,7 @@ export function InboxPage() {
                                 <span className="block truncate text-sm font-medium" dir="auto">{answer.title}</span>
                                 <span className="block truncate text-xs text-muted-foreground" dir="auto">{answer.content}</span>
                               </button></li>
-                            )) : <li className="px-3 py-3 text-xs text-muted-foreground">{answerPool.length ? t("No approved answer matches.", "لا توجد إجابة معتمدة مطابقة.") : t("No approved answers yet. Add them in Store knowledge.", "لا توجد إجابات معتمدة بعد. أضفها من معلومات المتجر.")}</li>}
+                            )) : <li className="px-3 py-3 text-xs text-muted-foreground">{answerPool.length ? t("No approved answer matches.", "لا توجد إجابة معتمدة مطابقة.") : t("No approved answers yet.", "لا توجد إجابات معتمدة بعد.")}</li>}
                           </motion.ul>
                         )}
                       </AnimatePresence>
@@ -631,7 +618,7 @@ export function InboxPage() {
               className={cn("hidden min-h-0 shrink-0 overflow-hidden min-[1400px]:block", layout.details ? "border-s border-border" : "pointer-events-none")}
               aria-label={t("Customer details", "تفاصيل العميل")} aria-hidden={!layout.details}>
               <div className="h-full w-[272px] overflow-y-auto">
-                <Details conversation={current} context={context} tickets={currentTickets} remaining={remaining} busy={busy} onResolve={(id) => void act("ticket_status", { ticketId: id, status: "RESOLVED" })} name={name(current)} t={t} />
+                <Details conversation={current} tickets={currentTickets} remaining={remaining} busy={busy} onResolve={(id) => void act("ticket_status", { ticketId: id, status: "RESOLVED" })} name={name(current)} t={t} />
               </div>
             </motion.aside>
           </>
@@ -750,8 +737,8 @@ function WindowRing({ remaining, t, compact = false }: { remaining: number; t: T
   );
 }
 
-function Details({ conversation, context, tickets, remaining, busy, onResolve, name, t }: {
-  conversation: Conversation; context: ReturnContext; tickets: Ticket[]; remaining: number; busy: boolean; onResolve: (id: string) => void; name: string; t: T;
+function Details({ conversation, tickets, remaining, busy, onResolve, name, t }: {
+  conversation: Conversation; tickets: Ticket[]; remaining: number; busy: boolean; onResolve: (id: string) => void; name: string; t: T;
 }) {
   const kindLabel: Record<string, string> = { HUMAN: t("Asked for a person", "طلب موظفًا"), COMPLAINT: t("Complaint", "شكوى"), QUESTION: t("Question", "سؤال") };
   return (
@@ -781,16 +768,6 @@ function Details({ conversation, context, tickets, remaining, busy, onResolve, n
         </Block>
       )}
 
-      {context && (
-        <Block title={t("Return", "الإرجاع")} icon={Package}>
-          <Row label={t("Order", "الطلب")} value={<bdi>{context.order}</bdi>} />
-          <Row label={t("Item", "المنتج")} value={context.item} />
-          <Row label={t("Decision", "القرار")} value={<OutcomeBadge outcome={context.outcome} size="sm" />} />
-          <Row label={t("Status", "الحالة")} value={context.status} />
-          <Link href="/app/cases" className="mt-1 inline-block text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("Open return cases", "فتح طلبات الإرجاع")}</Link>
-        </Block>
-      )}
-
       <Block title={t("Reply window", "مهلة الرد")} icon={Clock}>
         {remaining > 0
           ? <><WindowRing remaining={remaining} t={t} /><p className="text-xs leading-5 text-muted-foreground">{t("WhatsApp lets you reply freely for 24 hours after the customer's last message.", "يسمح واتساب بالرد بحرية لمدة 24 ساعة بعد آخر رسالة من العميل.")}</p></>
@@ -809,29 +786,14 @@ function Block({ title, icon: Icon, children }: { title: string; icon?: typeof C
   );
 }
 
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return <p className="flex items-start justify-between gap-3 text-[13px]"><span className="shrink-0 text-muted-foreground">{label}</span><span className="min-w-0 text-end font-medium" dir="auto">{value}</span></p>;
-}
-
-/** No conversations yet: the store's own WhatsApp link and QR, so the first chat is one scan away. */
-function EmptyInbox({ link, t }: { link: string | null; t: T }) {
-  const qr = useMemo(() => (link ? createBrandQr(link) : null), [link]);
+function EmptyInbox({ t }: { t: T }) {
   return (
     <div className="px-3 py-6 text-center">
-      {qr ? (
-        <div className="mx-auto w-40 rounded-2xl border border-black/10 bg-[#ffffff] p-3 [&>svg]:block [&>svg]:w-full" role="img" aria-label={t("Your WhatsApp QR code", "رمز واتساب لمتجرك")} dangerouslySetInnerHTML={{ __html: qr.svg("ink", { transparent: true }) }} />
-      ) : (
-        <span className="mx-auto grid size-11 place-items-center rounded-2xl bg-muted text-muted-foreground"><MessageSquare className="size-5" /></span>
-      )}
+      <span className="mx-auto grid size-11 place-items-center rounded-2xl bg-muted text-muted-foreground"><MessageSquare className="size-5" /></span>
       <p className="mt-4 text-sm font-medium">{t("No conversations yet", "لا توجد محادثات بعد")}</p>
       <p className="mx-auto mt-1 max-w-[230px] text-xs leading-5 text-muted-foreground">
-        {link ? t("Scan this with your phone to start the first one, or share your link with customers.", "امسح الرمز بجوالك لبدء أول محادثة، أو شارك الرابط مع عملائك.") : t("Turn on WhatsApp in Integrations to get your store's link and QR code.", "فعّل واتساب من التكاملات للحصول على رابط ورمز متجرك.")}
+        {t("Replies to your WhatsApp campaigns appear here.", "تظهر هنا الردود على حملات واتساب.")}
       </p>
-      <div className="mt-4 flex flex-col gap-2">
-        {link
-          ? <Button asChild size="sm" variant="outline" className="rounded-xl"><a href={link} target="_blank" rel="noopener noreferrer">{t("Open my WhatsApp link", "فتح رابط واتساب")}</a></Button>
-          : <Button asChild size="sm" variant="outline" className="rounded-xl"><Link href="/app/integrations">{t("Go to Integrations", "الذهاب إلى التكاملات")}</Link></Button>}
-      </div>
     </div>
   );
 }

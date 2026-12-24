@@ -1,5 +1,7 @@
 # Reload current context
 
+**CRM for companies, 24 December 2026 (branch `site/crm-for-companies`; the site is published from `site/sales-app-homepage`).** Founder's decision: Reload is a CRM product for companies, not for online stores. The store product's pages and screens are deleted, old addresses lead to the homepage, the workspace is Overview, CRM connection (Zoho) and Settings. The Supabase functions and the database are unchanged. The second decision of that day: www.reload.sa is a marketing website, where a visitor can only request a demo. Sign-in, accounts and `/app` belong to the product platform (`reload-sa/reload`), and the team's desk is closed on the website. Google Tag Manager is removed. This replaces every sentence below that describes stores, Zid, Salla, returns, shipping or plans as the product, or a public sign-in. Details: [docs/crm-for-companies-2026-12.md](docs/crm-for-companies-2026-12.md).
+
 Sales homepage release — 10 December 2026: the homepage (`/`, `/ar`, `/en`) is now the sales pipeline page from the designer's handoff, with a "Book a demo" form saving leads (`/api/demo-request`) and Zoho SMTP email to info@reload.sa. The e-commerce homepage moved to `/ar/commerce` and `/en/commerce`. Site-wide fonts are Inter and IBM Plex Sans Arabic. Zoho CRM OAuth code is included; its functions and secrets are not deployed. Handover: docs/handover-2026-12.md.
 
 Hosted return release — 10 November 2026: owner authorized remote deployment of c2080a3. Migration 202611100001 is applied and recorded; live function definition contains the decision-row lock, anon/authenticated execution is denied and service_role is allowed. return-decide v26 and salla-order-lookup v32 are ACTIVE. Live smoke checks passed (method 405, invalid verification 401, malformed lookup 400). No dummy cases, customer messages or shipments were created. Earlier pending/local deployment notes below are historical. Real end-to-end Salla/WhatsApp reviewer acceptance still remains.
@@ -26,7 +28,7 @@ No self-training loop automatically changes approved answers or policies. Import
 - Owner's latest Business Settings confirmation identified the live-number WABA as `2165590787358223`; earlier setup notes used `2003054410376909`. Confirm via Meta before configuring credentials. Hosted secret values cannot be read back through the secrets-list CLI.
 - Ollama Cloud: code defaults `deepseek-v4.1-flash` for text and `gemma4:31b` for images; environment overrides may differ.
 - Resend: verified sending domain `notify.reload.sa`; sender `Reload <no-reply@notify.reload.sa>`. Auth SMTP and order OTP are separate paths.
-- Website https://www.reload.sa. Origin repository reload-sa/reload; mirror MiirzaBaig/re-load. Never push Reload changes to unrelated company repositories.
+- Website https://www.reload.sa. Main repository `reload-sa/reload` (private). Never push Reload changes to unrelated company repositories.
 
 ## Merchant journey
 

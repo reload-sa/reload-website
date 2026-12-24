@@ -9,7 +9,10 @@ import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
  *   sentences render in Inter, and Arabic letters fall through to Plex.
  * - Inter skips the automatic metric fallback face: that face is a local
  *   Arial, which carries Arabic glyphs on macOS and would catch Arabic
- *   letters before Plex.
+ *   letters before Plex. For the same reason its own list of fallbacks is
+ *   empty: it would stand in the variable, so also before Plex. Empty and not
+ *   left out, or Turbopack makes the Arial face all the same. src/index.css
+ *   ends every stack with system-ui.
  * The previous Manrope/Sora/Thmanyah setup is kept commented out below.
  */
 export const inter = Inter({
@@ -18,7 +21,7 @@ export const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["system-ui", "sans-serif"],
+  fallback: [],
 });
 
 export const plexArabic = IBM_Plex_Sans_Arabic({
@@ -31,9 +34,8 @@ export const plexArabic = IBM_Plex_Sans_Arabic({
 
 export const fontClassNames = `${inter.variable} ${plexArabic.variable}`;
 
-// Brand refresh, 2026-12-10: previous fonts, commented out. The self-hosted
-// Thmanyah and Manrope files stay in public/fonts because the standalone Zid
-// checkout page (src/lib/zid/checkout-style.ts) still loads them directly.
+// Brand refresh, 2026-12-10: previous fonts, commented out. Their files are
+// still in public/fonts; nothing loads them.
 //
 // import localFont from "next/font/local";
 // import { Manrope, Sora } from "next/font/google";

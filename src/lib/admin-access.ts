@@ -1,3 +1,4 @@
+import { isOpen } from "@/lib/areas";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -9,6 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 export const ADMIN_REQUIRE_MFA = false;
 
 export async function getAdminAccess() {
+  // The proxy answers first; this holds also where it did not run.
+  if (!isOpen("team")) return null;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;

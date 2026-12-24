@@ -1,5 +1,5 @@
 /*
- * Store platforms a lead can be on. The event form and the team desk save one
+ * Store platforms a lead can be on. The team desk saves one
  * of these labels; the website's contact form is free text ("salla", "سلة",
  * "Zid store"…), so anything else is read through platformOf().
  * Server-safe (no "use client"): the lead API validates with it too.

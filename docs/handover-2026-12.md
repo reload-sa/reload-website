@@ -1,5 +1,7 @@
 # Reload handover — December 2026
 
+> **Since 24 December 2026** the website is a marketing website for companies: the demo form is its only action, and it has no sign-in, no workspace and no team desk. The e-commerce pages are gone. Read [crm-for-companies-2026-12.md](crm-for-companies-2026-12.md) first; where this page differs, that one holds.
+
 Written by Mirza on 10 December 2026 for whoever continues development. It lists what is built, what is live, what is pending, and where things are. Secret values are not in this repository; ask the owner (Yazeed) for access.
 
 ## 1. Latest work (10 December 2026)
@@ -67,7 +69,7 @@ Saudi Zoho OAuth: database migration (already applied to production), three Edge
 
 | Service | Use | Notes |
 | --- | --- | --- |
-| GitHub `reload-sa/reload` | Source code | Mirror: `MiirzaBaig/re-load` |
+| GitHub `reload-sa/reload` | Source code | Private |
 | Vercel | Website hosting | Push to `main` deploys |
 | Supabase `clwczcvxosudfevjznmk` | Database, auth, Edge Functions, cron, secrets | Secrets are in Supabase, not in the repo |
 | Meta Business "Recit" (portfolio 3456078387895255) | WhatsApp | WABA 2165590787358223, phone number ID 1418354908018050, app ID 4582556568654842 |

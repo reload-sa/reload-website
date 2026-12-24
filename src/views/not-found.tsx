@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DitherEdge } from "@/components/dither-edge";
+import { homePath } from "@/lib/public-site";
 
 /*
  * 404 (redesigned 2026-11-05): calm sand page, a large "404", both languages
  * (this page renders outside the language provider), and green ground with a
- * pixel edge at the bottom. Previous version: a centered logo, title, text and
- * "Back to home" / "Open demo" buttons on a plain background.
+ * pixel edge at the bottom. One button to the homepage in each language.
  */
 export function NotFoundPage() {
   return (
@@ -17,10 +16,10 @@ export function NotFoundPage() {
           404
         </p>
         <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 dir="ltr" lang="en" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Page not found
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p dir="ltr" lang="en" className="mt-2 text-sm text-muted-foreground">
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
           <p dir="rtl" lang="ar" className="mt-4 font-[family-name:var(--font-arabic)] text-base text-foreground">
@@ -32,10 +31,10 @@ export function NotFoundPage() {
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           <Button asChild className="rounded-full">
-            <Link href="/">Back to home · الرئيسية</Link>
+            <a href={homePath("ar")} lang="ar">الصفحة الرئيسية</a>
           </Button>
           <Button asChild variant="outline" className="rounded-full">
-            <Link href="/ar/faq">Help · المساعدة</Link>
+            <a href={homePath("en")}>Home page</a>
           </Button>
         </div>
       </div>

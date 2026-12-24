@@ -1,4 +1,4 @@
-/** Gregorian Arabic locale with Western (Latin) digits — matches Salla/Zid UX. */
+/** Gregorian Arabic locale with Western (Latin) digits. */
 export const AR_FORMAT_LOCALE = "ar-SA-u-nu-latn-ca-gregory";
 export const EN_FORMAT_LOCALE = "en-US";
 

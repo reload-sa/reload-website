@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { ReloadMark } from "@/components/reload-logo";
@@ -16,19 +15,24 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import { LEGAL_DRAFT } from "@/lib/legal";
+import { homePath, inLanguage } from "@/lib/public-site";
 import { supabase } from "@/lib/supabase";
+import { secondsToWait } from "@/lib/sign-in-wait";
+import { isGoogleAuthEnabled } from "@/lib/supabase/env";
 import { useLanguage } from "@/components/language-provider";
 
 interface AuthDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   redirectTo?: string;
+  /** Why the person is asked again, shown until they do something. */
+  notice?: string;
 }
 
-export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDialogProps) {
-  const { t } = useLanguage();
-  const googleAuthEnabled =
-    process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
+export function AuthDialog({ open, onOpenChange, redirectTo = "/app", notice }: AuthDialogProps) {
+  const { t, locale } = useLanguage();
+  const googleAuthEnabled = isGoogleAuthEnabled();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState<"google" | "email" | null>(null);
   const [sent, setSent] = useState(false);
@@ -86,14 +90,20 @@ export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDial
         email: normalizedEmail,
         options: {
           emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`,
-          shouldCreateUser: true,
-          data: { store_name: "My Store" },
+          // Reload's team makes the accounts. Asking for a link makes none.
+          shouldCreateUser: false,
         },
       });
-      if (magicLinkError) {
-        if (magicLinkError.code === "over_email_send_rate_limit") {
+      // An address without an account is answered like any other: the page does
+      // not tell a stranger who has one.
+      if (magicLinkError && magicLinkError.code !== "otp_disabled") {
+        const wait = secondsToWait(magicLinkError);
+        if (wait) {
+          setCooldown(wait);
+          setError(t("You asked for a link for this address less than a minute ago. Ask again when the countdown ends.", "طلبت رابطًا لهذا البريد قبل أقل من دقيقة. اطلب رابطًا جديدًا عندما ينتهي العد."));
+        } else if (magicLinkError.code === "over_email_send_rate_limit") {
           setCooldown(60);
-          setError(t("Sign-in emails have reached our sending limit. If you already received a link, use it. Otherwise, contact Reload so we can help.", "وصلت رسائل تسجيل الدخول إلى حد الإرسال. إذا وصلك رابط، استخدمه. وإلا تواصل مع ريلود لمساعدتك."));
+          setError(t("Sign-in emails have reached our sending limit. If you already received a link, use it. Otherwise, write to info@reload.sa.", "وصلت رسائل تسجيل الدخول إلى حد الإرسال. إذا وصلك رابط، فاستخدمه. وإلا راسلنا على info@reload.sa."));
         } else if (magicLinkError.status === 429) {
           setCooldown(60);
           setError(t("Too many sign-in requests. Please wait before trying again, or use the latest link in your inbox.", "طلبات دخول كثيرة. انتظر قبل المحاولة مجددًا، أو استخدم أحدث رابط في بريدك."));
@@ -119,7 +129,7 @@ export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDial
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="auth-dialog overflow-hidden border-border/80 bg-card p-0 shadow-[0_32px_100px_-24px_rgba(0,0,0,0.42)] sm:max-w-[400px]">
+      <DialogContent className="auth-dialog max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain border-border/80 bg-card p-0 shadow-[0_32px_100px_-24px_rgba(0,0,0,0.42)] sm:max-w-[400px]">
         <div className="px-7 pb-7 pt-9">
           <DialogHeader className="items-center text-center sm:text-center">
             <ReloadMark className="mb-5 size-9 text-primary" />
@@ -131,6 +141,11 @@ export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDial
             </DialogDescription>
           </DialogHeader>
 
+          {notice && !error && !sent && (
+            <Alert className="mt-5">
+              <AlertDescription>{notice}</AlertDescription>
+            </Alert>
+          )}
           {error && (
             <Alert variant="destructive" className="mt-5 animate-in fade-in slide-in-from-top-1">
               <AlertDescription>{error}</AlertDescription>
@@ -147,11 +162,11 @@ export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDial
                   {t("Check your inbox", "تحقق من بريدك الإلكتروني")}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {t("We sent a sign-in link to", "أرسلنا رابط تسجيل الدخول إلى")}{" "}
-                  <span className="font-medium text-foreground">
+                  {t("If Reload's team has set up an account for this address, a sign-in link is on its way to", "إذا كان فريق ريلود قد جهّز حسابًا بهذا البريد، فرابط الدخول في طريقه إلى")}{" "}
+                  <bdi className="font-medium text-foreground">
                     {email.trim()}
-                  </span>
-                  {t(". It expires in 10 minutes.", ". تنتهي صلاحيته خلال 10 دقائق.")}
+                  </bdi>
+                  {t(". Open it in this same browser within 5 minutes. It works once.", ". افتحه في هذا المتصفح نفسه خلال 5 دقائق. يعمل مرة واحدة.")}
                 </p>
               </div>
               <div className="mt-4 flex items-center justify-center gap-4 text-xs">
@@ -230,25 +245,34 @@ export function AuthDialog({ open, onOpenChange, redirectTo = "/app" }: AuthDial
               <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
                 {t("We'll email a one-time sign-in link. No password, no marketing.", "سنرسل رابط دخول صالحًا لمرة واحدة. دون كلمة مرور أو رسائل تسويقية.")}
                 <br />
-                {t("By continuing you agree to our", "بمتابعتك، فإنك توافق على")}{" "}
-                <Link
-                  href="/terms"
-                  onClick={() => onOpenChange(false)}
+                {LEGAL_DRAFT
+                  ? t("Drafts that still need legal review:", "مسودتان تحتاجان إلى مراجعة قانونية:")
+                  : t("By continuing you agree to our", "بمتابعتك، فإنك توافق على")}{" "}
+                <a
+                  href={inLanguage("/terms", locale)}
                   className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
                 >
                   {t("Terms", "الشروط")}
-                </Link>{" "}
-                {t("and", "و")}{" "}
-                <Link
-                  href="/privacy"
-                  onClick={() => onOpenChange(false)}
+                </a>{" "}
+                {/* In Arabic "and" is part of the word after it: outside the link, Safari left the word out. */}
+                {t("and ", "")}
+                <a
+                  href={inLanguage("/privacy", locale)}
                   className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
                 >
-                  {t("Privacy Policy", "سياسة الخصوصية")}
-                </Link>
+                  {t("Privacy policy", "وسياسة الخصوصية")}
+                </a>
                 .
               </p>
 
+              <div className="mt-5 space-y-2 border-t border-border pt-4 text-center text-[13px] leading-6 text-muted-foreground">
+                <p>
+                  {t("No account yet?", "ما عندك حساب؟")}{" "}
+                  <a href={`${homePath(locale)}#book`} className="font-semibold text-foreground underline underline-offset-4">
+                    {t("Request a demo", "اطلب ديمو")}
+                  </a>
+                </p>
+              </div>
             </div>
           )}
         </div>

@@ -1,48 +1,18 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, PUBLIC_PAGES, publicPath } from "@/lib/public-site";
-import { GUIDES } from "@/lib/public-guides";
-import { POLICY_CATEGORIES } from "@/lib/policy-presets";
-import { SOLUTIONS } from "@/lib/public-solutions";
-import { TOOLS } from "@/lib/public-tools";
+import { LEGAL_DRAFT } from "@/lib/legal";
+import { SITE_URL, homePath, inLanguage } from "@/lib/public-site";
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const home = (locale: "ar" | "en") => SITE_URL + homePath(locale);
   // Do not fabricate a fresh lastModified timestamp on every request/build.
   return [
-    ...(["ar", "en"] as const).flatMap((locale) =>
-      PUBLIC_PAGES.map((page) => {
-        // The Arabic homepage is "/" (static page); "/ar" redirects to it.
-        const url = (l: "ar" | "en") =>
-          SITE_URL + (page === "" && l === "ar" ? "/" : publicPath(l, page));
-        return {
-          url: url(locale),
-          alternates: {
-            languages: { ar: url("ar"), en: url("en"), "x-default": url("ar") },
-          },
-        };
-      }),
-    ),
-    // Guides and the free policy tool, in both languages.
-    ...[
-      { path: "guides" },
-      ...SOLUTIONS.map(s => ({ path: `solutions/${s.slug}` })),
-      { path: "return-policy-template" },
-      ...POLICY_CATEGORIES.map((c) => ({ path: `return-policy-template/${c.slug}` })),
-      { path: "tools" },
-      ...TOOLS.map((tool) => ({ path: `tools/${tool.slug}` })),
-      ...GUIDES.map((g) => ({ path: `guides/${g.slug}`, lastModified: g.published })),
-    ].flatMap(({ path, lastModified }: { path: string; lastModified?: string }) =>
-      (["ar", "en"] as const).map((locale) => ({
-        url: `${SITE_URL}/${locale}/${path}`,
-        ...(lastModified ? { lastModified } : {}),
-        alternates: {
-          languages: {
-            ar: `${SITE_URL}/ar/${path}`,
-            en: `${SITE_URL}/en/${path}`,
-            "x-default": `${SITE_URL}/ar/${path}`,
-          },
-        },
-      })),
-    ),
-    { url: `${SITE_URL}/privacy` },
-    { url: `${SITE_URL}/terms` },
+    ...(["ar", "en"] as const).map((locale) => ({
+      url: home(locale),
+      alternates: {
+        languages: { ar: home("ar"), en: home("en"), "x-default": home("ar") },
+      },
+    })),
+    // Not while they are drafts: those are kept out of search.
+    ...(LEGAL_DRAFT ? [] : ["/privacy", "/terms"].flatMap((page) => (["ar", "en"] as const).map((locale) => ({ url: SITE_URL + inLanguage(page, locale) })))),
   ];
 }

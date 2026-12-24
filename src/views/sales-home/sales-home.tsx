@@ -6,7 +6,6 @@
  * classes and GSAP/Lenis motion. Copy lives in ./content.json (CONTENT.md
  * wins where it differs from the live reference). Styles are scoped under
  * .rl-home in ./sales-home.css so nothing leaks into the workspace.
- * The previous e-commerce homepage now lives at /{locale}/commerce.
  */
 
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
@@ -25,7 +24,7 @@ const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", 
 export type SalesLang = "ar" | "en";
 type Copy = (typeof content)["en"];
 
-const WHATSAPP = "https://wa.me/966552362631";
+const EMAIL = "mailto:info@reload.sa";
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
 const TOOLS = [
@@ -162,7 +161,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
       const res = await fetch("/api/demo-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(f.entries()), lang }),
+        body: JSON.stringify({ ...Object.fromEntries(f.entries()), lang, from: new URLSearchParams(window.location.search).get("from") ?? "" }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setSent(true);
@@ -183,7 +182,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
           <nav className="nav" aria-label="Main">
             <a href="#files">{d.nav1}</a>
             <a href="#calc">{d.nav5}</a>
-            <a href="#diagnosis">{d.nav3}</a>
+            <a href="#how">{d.nav3}</a>
             <a href="#faq">{d.nav4}</a>
           </nav>
           <div className="hdr-cta">
@@ -422,7 +421,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
           </div>
         </section>
 
-        <section className="sec dx" id="diagnosis">
+        <section className="sec dx" id="how">
           <div className="wrap">
             <div className="dx-head" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
               <div>
@@ -448,7 +447,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
           <div className="wrap two faq-grid">
             <div>
               <h2 className="h2" data-rv>{d.faqH}</h2>
-              <p className="lead" style={{ fontSize: 17 }}>{d.faqMore} <a href={WHATSAPP}>{d.faqLink}</a></p>
+              <p className="lead" style={{ fontSize: 17 }}>{d.faqMore} <a href={EMAIL}>{d.faqLink}</a></p>
             </div>
             <div>
               <div className="tabs" role="tablist" aria-label={d.faqH} style={{ marginTop: 0, marginBottom: 18 }}>
@@ -475,7 +474,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
             <div>
               <h2 className="h2" data-rv>{d.bookH}</h2>
               <p className="lead">{d.bookLead}</p>
-              <p style={{ margin: "28px 0 0", fontSize: 16 }}>{d.waPrefer} <a href={WHATSAPP}>{d.waLink}</a></p>
+              <p style={{ margin: "28px 0 0", fontSize: 16 }}>{d.waPrefer} <a href={EMAIL}>{d.waLink}</a></p>
             </div>
             {sent ? (
               <div className="form" style={{ display: "block" }}>
@@ -506,7 +505,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
                   <button type="submit" className="btn" style={{ width: "100%" }} disabled={sending} aria-busy={sending}>{d.submit}</button>
                   {failed && (
                     <p role="alert" style={{ margin: 0, fontSize: 14, color: "#9b2c2c", textAlign: "center" }}>
-                      {ar ? "ما قدرنا نرسل الطلب. جرّب مرة ثانية أو راسلنا على واتساب" : "We couldn't send your request. Try again or message us on WhatsApp"}
+                      {ar ? "ما قدرنا نرسل الطلب. جرّب مرة ثانية أو راسلنا بالبريد" : "We couldn't send your request. Try again or write to us"}
                     </p>
                   )}
                   <p style={{ margin: 0, fontSize: 13, color: "#5B6275", textAlign: "center" }}>{d.privacy}</p>
@@ -527,7 +526,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 56 }}>
               <nav aria-label={d.fc1}>
                 <b>{d.fc1}</b>
-                <a href="#diagnosis">{d.fl1}</a>
+                <a href="#how">{d.fl1}</a>
                 <a href="#files">{d.fl2}</a>
                 <a href="#calc">{d.nav5}</a>
               </nav>
@@ -539,8 +538,7 @@ export function SalesHome({ lang }: { lang: SalesLang }) {
               </nav>
               <nav aria-label={d.fc3}>
                 <b>{d.fc3}</b>
-                <a href={`/${lang}/commerce`}>{d.fl6}</a>
-                <a href="/privacy">{d.fl7}</a>
+                <a href={ar ? "/privacy" : "/en/privacy"}>{d.fl7}</a>
                 <a href="mailto:info@reload.sa" className="num">info@reload.sa</a>
               </nav>
             </div>

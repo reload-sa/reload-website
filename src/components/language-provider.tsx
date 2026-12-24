@@ -11,7 +11,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/locale-server";
 import { usePathname, useRouter } from "next/navigation";
-import { publicLocale } from "@/lib/public-site";
+import { inLanguage, publicLocale } from "@/lib/public-site";
 import { persistLocale } from "@/lib/locale-client";
 import { formatNumber, normalizeWesternNumerals } from "@/lib/numerals";
 
@@ -47,11 +47,7 @@ export function LanguageProvider({
       persistLocale(next);
       setLocaleState(next);
       if (fixedLocale && next !== fixedLocale) {
-        const suffix =
-          pathname === "/" ? "" : pathname.replace(/^\/(ar|en)/, "");
-        router.push(
-          `/${next}${suffix}${window.location.search}${window.location.hash}`,
-        );
+        router.push(inLanguage(pathname, next) + window.location.search + window.location.hash);
       }
     },
     [fixedLocale, pathname, router],

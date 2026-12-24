@@ -12,7 +12,7 @@ import { renderEventPoster, renderQrPng, type PosterTheme } from "@/lib/event-po
 
 type Asset = "svg" | "png" | "poster-light" | "poster-dark";
 
-/** Event kit: the branded sign-up code, ready to download for a stand.
+/** Event kit: the branded code of the demo form, ready to download for a stand.
  *  `trigger` swaps the default admin button (the public footer uses its own). */
 export function AdminEventLink({ trigger }: { trigger?: (open: () => void) => React.ReactNode } = {}) {
   const { t } = useLanguage();
@@ -56,7 +56,7 @@ export function AdminEventLink({ trigger }: { trigger?: (open: () => void) => Re
       <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto rounded-2xl bg-card p-0 sm:max-w-3xl">
         <div className="grid md:grid-cols-[1.05fr_1fr]">
           <div className="flex flex-col items-center gap-5 border-b border-border bg-muted/40 p-6 sm:p-8 md:border-b-0 md:border-e">
-            <QrPreview key={theme} qr={qr} theme={theme} label={t("QR code for the Reload event sign-up page", "رمز الاستجابة السريعة لصفحة تسجيل ريلود")} />
+            <QrPreview key={theme} qr={qr} theme={theme} label={t("QR code for the Request a demo form", "رمز الاستجابة السريعة لنموذج اطلب ديمو")} />
             <div role="radiogroup" aria-label={t("Code colour", "لون الرمز")} className="inline-flex rounded-full border border-border bg-background p-1 text-xs font-medium">
               {(["ink", "inverted"] as const).map((option) => <button key={option} type="button" role="radio" aria-checked={theme === option} onClick={() => setTheme(option)} className={cn("rounded-full px-3.5 py-1.5 transition-colors duration-200", theme === option ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{option === "ink" ? t("Ink", "داكن") : t("Inverted", "معكوس")}</button>)}
             </div>
@@ -65,7 +65,7 @@ export function AdminEventLink({ trigger }: { trigger?: (open: () => void) => Re
           <div className="flex flex-col gap-5 p-6 sm:p-8">
             <DialogHeader className="text-start">
               <DialogTitle className="text-xl">{t("Event kit", "حزمة الفعاليات")}</DialogTitle>
-              <DialogDescription className="leading-6">{t("Print the code for your stand. A scan opens the sign-up form, and every entry lands in Leads.", "اطبع الرمز لجناحك. المسح يفتح نموذج التسجيل، وكل تسجيل يصل إلى قائمة العملاء المحتملين.")}</DialogDescription>
+              <DialogDescription className="leading-6">{t("Print the code for your stand. A scan opens the Request a demo form on the homepage, and every request reaches the team's mailbox, marked as one from an event.", "اطبع الرمز لجناحك. المسح يفتح نموذج «اطلب ديمو» في الصفحة الرئيسية، وكل طلب يصل إلى بريد الفريق معلّمًا بأنه من فعالية.")}</DialogDescription>
             </DialogHeader>
             <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2"><span className="min-w-0 flex-1 truncate text-sm font-medium" dir="ltr">{EVENT_QR_URL.replace(/^https:\/\//, "")}</span><button type="button" onClick={() => void copy()} className="rounded-md p-1.5 transition-colors hover:bg-muted" aria-label={t("Copy event link", "نسخ رابط الفعالية")}>{copied ? <Check className="size-4" /> : <Copy className="size-4" />}</button></div>
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
@@ -75,7 +75,7 @@ export function AdminEventLink({ trigger }: { trigger?: (open: () => void) => Re
                 {busy === id ? <Loader2 className="size-4 animate-spin text-muted-foreground" /> : <Download className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-foreground" />}
               </button></li>)}
             </ul>
-            <p className="text-xs leading-5 text-muted-foreground">{t("The code points to reload.sa/qr, which forwards to the form. If the form moves, update the forward. Printed codes keep working.", "يشير الرمز إلى reload.sa/qr الذي يحوّل إلى النموذج. إذا تغيّر النموذج، حدّث التحويل فقط وتبقى الرموز المطبوعة صالحة.")}</p>
+            <p className="text-xs leading-5 text-muted-foreground">{t("The code points to www.reload.sa/qr, which forwards to the form. If the form moves, update the forward. Printed codes keep working.", "يشير الرمز إلى www.reload.sa/qr الذي يحوّل إلى النموذج. إذا تغيّر النموذج، حدّث التحويل فقط وتبقى الرموز المطبوعة صالحة.")}</p>
           </div>
         </div>
       </DialogContent>

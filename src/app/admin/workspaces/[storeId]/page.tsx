@@ -3,6 +3,9 @@ import { redirect, notFound } from "next/navigation";
 import { getAdminAccess } from "@/lib/admin-access";
 import { SUPPORT_UUID, type SupportWorkspace } from "@/lib/support-workspace";
 import { SupportWorkspaceView } from "@/components/admin/support-workspace";
+// The host's settings say whether the desk is open, when the app runs (src/lib/areas.ts).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Reload · Merchant support",
   robots: { index: false, follow: false },

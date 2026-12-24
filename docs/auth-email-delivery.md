@@ -30,4 +30,6 @@ References:
 
 ## Personal staff access
 
+Since 24 December 2026 the desk is closed on the public website (`src/lib/areas.ts`); this describes it where its area is open.
+
 An existing owner adds the teammate's exact email and role in Admin → Team. The teammate opens /admin/login and confirms their personal email; /admin claims the pending invitation. Saving an invitation does not itself send an invitation email. The shared admin password route remains as a legacy fallback. Current staff MFA enforcement is temporarily disabled (`ADMIN_REQUIRE_MFA=false` plus the database policy); do not describe MFA as required today.

@@ -1,11 +1,12 @@
 # Reload · ريلود
 
-Reload helps Saudi sales teams and online stores stop losing revenue. It has two parts:
+Reload is a mobile app for sales reps that works on top of the company's CRM, Zoho first. After a meeting the rep says or types one sentence; Reload fills in the deal's fields, and the rep confirms before anything is saved.
 
-- **Sales pipeline (homepage, from December 2026).** Reload connects to a company's CRM, finds where deals and leads leak, and shows the money being lost. Visitors book a demo from https://www.reload.sa.
-- **E-commerce customer service on WhatsApp.** Merchant-approved answers, product help, verified order tracking, explainable returns and WhatsApp campaigns for Salla and Zid stores. This product now lives at `/ar/commerce` and `/en/commerce`.
+Until 24 December 2026 Reload also had a product for online stores (returns, support on WhatsApp, Zid and Salla). It has ended: see [docs/crm-for-companies-2026-12.md](docs/crm-for-companies-2026-12.md). Its backend still exists, and the tables below still list it.
 
-Production: https://www.reload.sa · Repository: https://github.com/reload-sa/reload · Mirror: https://github.com/MiirzaBaig/re-load
+www.reload.sa is a marketing website: a visitor requests a demo, and Reload's team sets the company up on the product platform, which has a sign-in and an address of its own.
+
+Production: https://www.reload.sa · Main repository: `reload-sa/reload` (private)
 
 > **Handover.** For what is live, what is pending and where every account and setting lives, read [docs/handover-2026-12.md](docs/handover-2026-12.md) first.
 
@@ -14,7 +15,7 @@ Production: https://www.reload.sa · Repository: https://github.com/reload-sa/re
 | Area | Status |
 | --- | --- |
 | New sales homepage (Arabic + English) | Built from the designer's handoff. Released with this push |
-| "Book a demo" form | Saves every request as a lead in the team desk. Sends via Zoho SMTP to info@reload.sa when the CranL SMTP vars are set |
+| "Request a demo" form | Sends every request via Zoho SMTP to info@reload.sa and saves it as a lead. Needs the SMTP settings on CranL |
 | Site-wide brand refresh (Inter + IBM Plex Sans Arabic, softer cards) | Released with this push |
 | Merchant workspace, inbox, knowledge, policies, returns | Live |
 | Production WhatsApp number (+966 55 236 2631) | Live. Meta account approved, Marketing Messages onboarded, 250 new contacts per 24h tier. Business verification pending |
@@ -43,6 +44,7 @@ Production: https://www.reload.sa · Repository: https://github.com/reload-sa/re
 | 9–10 Nov | Salla Easy Mode and workspace switching. Return flow fixes and tests deployed |
 | 20 Nov | WhatsApp campaigns and offline support. Campaigns and workspace pages redesigned |
 | 10 Dec | New sales pipeline homepage, "Book a demo" leads, site-wide brand refresh, sales schema and llms.txt. Commerce homepage moved to `/commerce`. Zoho CRM OAuth groundwork |
+| 24 Dec | CRM for companies: the store product leaves the site and the workspace. The website asks for demo requests only: no accounts, no sign-in, no ad tags. Drafts of the legal pages |
 
 Full history: `git log`. Feature details: [CONTEXT.md](CONTEXT.md) and [docs/](docs/).
 
@@ -50,25 +52,26 @@ Full history: `git log`. Feature details: [CONTEXT.md](CONTEXT.md) and [docs/](d
 
 | URL | Page |
 | --- | --- |
-| `/`, `/ar`, `/en` | Sales pipeline homepage (`/` is Arabic, canonical `/ar`) |
-| `/ar/commerce`, `/en/commerce` | E-commerce WhatsApp homepage (the previous homepage). `/commerce` redirects (308) to `/ar/commerce` |
-| `/{ar,en}/pricing`, `/faq`, `/how-it-works`, guides, tools | E-commerce public pages |
-| `/llms.txt` | Sales summary for AI tools, then the e-commerce details |
-| `/api/demo-request` | "Book a demo" form endpoint |
-| `/app/*` | Merchant workspace (sign-in required) |
-| `/admin/*` | Team desk (staff only) |
+| `/`, `/en` | Homepage: Arabic, English (`/ar` leads to `/`) |
+| `/privacy`, `/terms`, `/en/privacy`, `/en/terms` | Privacy policy and terms (drafts, they still need legal review) |
+| `/auth`, `/signup`, `/app/*` | Lead to the demo form: accounts and sign-in belong to the product platform |
+| Old store addresses | Redirect to the homepage, see [the table](docs/crm-for-companies-2026-12.md) |
+| `/llms.txt` | Summary for AI tools |
+| `/api/demo-request` | "Request a demo" form endpoint |
+| `/admin/*` | Team desk: closed on the website, see [the closed areas](docs/crm-for-companies-2026-12.md#the-two-closed-areas) |
 
 ## Architecture
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind. GSAP + Lenis on the sales homepage, Framer Motion elsewhere. Hosted Supabase (Postgres with RLS, Auth, private credential storage, Edge Functions, queues, cron), Meta WhatsApp Cloud API, Ollama Cloud (DeepSeek text, Gemma images), Resend email, Stream Pay, OTO, Vercel hosting.
+Next.js 16 App Router, React 19, TypeScript, Tailwind. GSAP + Lenis on the sales homepage, Framer Motion elsewhere. Hosted Supabase (Postgres with RLS, Auth, private credential storage, Edge Functions, queues, cron), Meta WhatsApp Cloud API, Ollama Cloud (DeepSeek text, Gemma images), Resend email, Stream Pay, OTO, CranL hosting.
 
 Where the main pieces are:
 
 - `src/views/sales-home/`: the sales homepage (`sales-home.tsx`), its copy (`content.json`, Arabic and English) and styles (`sales-home.css` is the designer's CSS scoped under `.rl-home`; `sales-home-brand.css` holds our hero and stats-card adjustments).
-- `src/app/api/demo-request/route.ts`: demo form (validation, honeypot, lead insert, optional email).
+- `src/app/api/demo-request/route.ts`: demo form (validation, honeypot, lead insert, email to the team).
+- `src/lib/areas.ts`, `src/proxy.ts`: the areas that the website keeps closed (`/app`, `/auth`, `/admin`).
 - `src/components/sales-schema.tsx`: Organization, founders, WebSite, WebPage and FAQPage JSON-LD.
-- `src/lib/public-site.ts`: public routes, SEO copy and metadata helpers.
-- `src/views/`, `src/components/desk/`: merchant workspace and team desk.
+- `src/lib/public-site.ts`: homepage address, SEO copy and metadata.
+- `src/views/`, `src/components/desk/`: company workspace and team desk.
 - `supabase/functions/`: Edge Functions (WhatsApp, returns, Salla, Zid, Zoho, billing, campaigns).
 - `supabase/migrations/`: database schema.
 
@@ -86,13 +89,13 @@ npm run build -- --webpack
 npx --yes deno test --no-lock --allow-env supabase/functions/tests/
 ```
 
-The demo form needs `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) locally; without it, it returns 503. Read [environment configuration](docs/environment-configuration.md) before touching backend secrets. Never commit real keys.
+The demo form needs the `ZOHO_SMTP_*` settings; without them it returns 503. Without `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) the request is sent but not saved as a lead. Read [environment configuration](docs/environment-configuration.md) before touching backend secrets. Never commit real keys.
 
 ## Releasing
 
 Website, Edge Functions and database are released separately:
 
-- **Website:** a push to `main` deploys on Vercel.
+- **Website:** a push to `site/sales-app-homepage` builds and publishes www.reload.sa on CranL.
 - **Edge Functions:** `supabase functions deploy <name>`.
 - **Database:** dry-run, then `supabase db push`. See [supabase/README.md](supabase/README.md).
 

@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
-import { TermsPage } from "@/views/legal";
+import { LegalPage, legalMetadata } from "@/views/legal";
+
+export const metadata = legalMetadata("terms", "ar");
 
 export default function Page() {
-  return <TermsPage />;
+  return <LegalPage page="terms" locale="ar" />;
 }
-
-export const metadata: Metadata = {
-  title: "Reload terms of use",
-  description:
-    "Terms for using Reload and responsibilities for merchants and customers.",
-  alternates: { canonical: "https://www.reload.sa/terms" },
-  robots: { index: true, follow: true },
-};

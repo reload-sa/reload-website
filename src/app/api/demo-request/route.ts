@@ -4,15 +4,16 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 
 /*
- * Homepage "Book a demo" form (sales pipeline homepage, 2026-12-10).
- * Saves the request as a lead (visible in the team desk) and emails it through
- * Zoho Mail SMTP to DEMO_TO_EMAIL (default info@reload.sa). Same-site posts
- * only. The lead is retained if email delivery fails, but the request returns
- * an error so the browser does not claim that the email was delivered.
+ * Homepage "Request a demo" form. Emails the request through Zoho Mail SMTP to
+ * DEMO_TO_EMAIL (default info@reload.sa), where the team answers it, and saves
+ * it as a lead. It makes no account and opens nothing. Same-site posts only.
+ * The lead is retained if email delivery fails, but the request returns an
+ * error so the browser does not claim that the email was delivered.
  */
 
+/** Without the marks that nobody sees: a phone number copied from a chat or a contact often carries them. */
 const text = (value: unknown, max: number) =>
-  typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, max) : "";
+  typeof value === "string" ? value.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "").trim().replace(/\s+/g, " ").slice(0, max) : "";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
   const crm = text(body.crm, 40);
   const estimate = text(body.calc_estimate, 20);
   const lang = body.lang === "en" ? "en" : "ar";
+  const event = body.from === "event";
   const digits = phone.replace(/\D/g, "");
   if (!name || !company || !/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15 ||
       (email && !/^\S+@\S+\.\S+$/.test(email)))
@@ -72,13 +74,14 @@ export async function POST(request: Request) {
   let saved = false;
 
   // source_label is limited to 120 characters; it carries the qualifying answers.
-  const label = ["Demo request", reps && `reps ${reps}`, leads && `leads ${leads}`, role]
+  const label = [event ? "Event signup" : "Demo request", reps && `reps ${reps}`, leads && `leads ${leads}`, role]
     .filter(Boolean)
     .join(" · ")
     .slice(0, 120);
 
   if (secret && url) {
     const db = createAdmin(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+    // With a time limit: the team answers the email, so a slow list must not hold it up.
     const { error } = await db.from("leads").insert({
       store_name: company,
       contact_name: name,
@@ -86,12 +89,12 @@ export async function POST(request: Request) {
       email: email || null,
       store_platform: crm || null,
       preferred_contact: "call",
-      source_type: "website",
+      source_type: event ? "qr" : "website",
       source_label: label,
       contact_consent: true,
       marketing_consent: false,
       partner_sharing_consent: false,
-    });
+    }).abortSignal(AbortSignal.timeout(4_000));
     if (error) {
       // Keep email delivery independent from an optional lead-table permission issue.
       console.error("[/api/demo-request] Supabase lead insert failed:", error.message);
@@ -120,7 +123,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "email_unavailable", saved }, { status: 503 });
   }
 
+  const kind = event ? "Reload demo request (event)" : "Reload demo request";
   const rows: [string, string][] = [
+    ["Came from", event ? "The QR code of an event" : "The website"],
     ["Name", name], ["Job title", role], ["Company", company], ["Mobile", phone], ["Work email", email],
     ["Sales reps", reps], ["Leads per month", leads], ["CRM", crm],
     ["Calculator estimate (SAR / month)", estimate ? `+${estimate}` : ""], ["Page language", lang],
@@ -129,7 +134,7 @@ export async function POST(request: Request) {
     .filter(([, value]) => value)
     .map(([label, value]) => `${label}: ${value}`)
     .join("\n");
-  const html = `<h2>New Reload demo request</h2><table cellpadding="6">${rows
+  const html = `<h2>${kind}</h2><table cellpadding="6">${rows
     .filter(([, value]) => value)
     .map(([label, value]) => `<tr><td><b>${esc(label)}</b></td><td>${esc(value)}</td></tr>`)
     .join("")}</table>`;
@@ -147,9 +152,13 @@ export async function POST(request: Request) {
     const info = await transporter.sendMail({
       from,
       to,
-      subject: `Reload demo request: ${company}`,
+      // "Reply" writes to the person who asked, not to the mailbox that sent this.
+      ...(/^[^\s@,;<>"]+@[^\s@,;<>"]+$/.test(email) && { replyTo: { name, address: email } }),
+      subject: `${kind}: ${company}`,
       text: textBody,
       html,
+      // With the list's four seconds still an answer before the page gives up at 30 (public/assets/form.js).
+      signal: AbortSignal.timeout(24_000),
     });
     if (!Array.isArray(info.accepted) || info.accepted.length === 0) {
       return Response.json({ error: "email_delivery_failed", saved }, { status: 502 });

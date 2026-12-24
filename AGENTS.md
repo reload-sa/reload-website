@@ -10,6 +10,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Reload repository context
 
-Read CONTEXT.md, MEMORY.md, FUTURE.md and DESIGN.md before implementation. Current feature contracts and operational limits live in docs/. The current app is Next.js/Supabase with production WhatsApp, not the September browser-only prototype. Keep merchant approval, tenant isolation and masked support access intact. Never commit private environment values. See docs/environment-configuration.md for the local inventory and provider-specific configuration boundaries.
+Read CONTEXT.md, MEMORY.md, FUTURE.md and DESIGN.md before implementation. Current feature contracts and operational limits live in docs/. The current app is Next.js/Supabase, not the September browser-only prototype. Keep merchant approval, tenant isolation and masked support access intact. Never commit private environment values. See docs/environment-configuration.md for the local inventory and provider-specific configuration boundaries.
 
-SEO/GEO maintenance: public search-facing changes must update root SEO.md and GEO.md with decisions, verified checks and remaining external work. Arabic-first public URLs are approved. Preserve the existing Salla wording until Mirza supplies the Make.com decision.
+SEO/GEO maintenance: public search-facing changes must update root SEO.md and GEO.md with decisions, verified checks and remaining external work. Arabic-first public URLs are approved. Reload is a CRM product for companies since 2026-12-24 (founder): no stores, Zid, Salla or Shopify on the site or in the workspace; see docs/crm-for-companies-2026-12.md.

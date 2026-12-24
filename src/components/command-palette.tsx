@@ -4,13 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CornerDownLeft,
-  ExternalLink,
-  FilePlus2,
-  FileText,
-  Inbox,
   Languages,
   LayoutDashboard,
-  MessageSquareText,
   Moon,
   Plug,
   Search,
@@ -33,9 +28,7 @@ import { useLanguage } from "@/components/language-provider";
 import { useTheme } from "@/components/theme-provider";
 
 /*
- * ⌘K for the workspace: navigation plus language and theme. Deliberately no
- * case actions and no case search yet — search arrives once it queries real
- * case data reliably, and changing a case stays on the case itself.
+ * ⌘K for the workspace: navigation plus language and theme.
  */
 export function CommandPalette() {
   const router = useRouter();
@@ -66,11 +59,8 @@ export function CommandPalette() {
 
   const pages: { label: string; href: string; icon: LucideIcon; keywords: string[] }[] = [
     { label: t("Overview", "نظرة عامة"), href: "/app", icon: LayoutDashboard, keywords: ["home", "dashboard"] },
-    { label: t("Return cases", "طلبات الإرجاع"), href: "/app/cases", icon: Inbox, keywords: ["returns", "orders", "queue"] },
-    { label: t("Policies", "السياسات"), href: "/app/policies", icon: FileText, keywords: ["rules", "policy"] },
-    { label: t("Feedback", "الملاحظات"), href: "/app/reports", icon: MessageSquareText, keywords: ["reports", "issues"] },
-    { label: t("Integrations", "التكاملات"), href: "/app/integrations", icon: Plug, keywords: ["store", "whatsapp", "connect"] },
-    { label: t("Settings", "الإعدادات"), href: "/app/settings", icon: Settings, keywords: ["account", "workspace"] },
+    { label: t("CRM connection", "ربط الـCRM"), href: "/app/integrations", icon: Plug, keywords: ["zoho", "crm", "integrations", "connect"] },
+    { label: t("Settings", "الإعدادات"), href: "/app/settings", icon: Settings, keywords: ["account", "company", "workspace"] },
   ];
 
   const shortcut = isMac ? "⌘K" : "Ctrl K";
@@ -115,27 +105,6 @@ export function CommandPalette() {
                 )}
               </CommandItem>
             ))}
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading={t("Create", "إنشاء")}>
-            <CommandItem
-              value={`${t("New policy", "سياسة جديدة")} create draft`}
-              onSelect={() => run(() => router.push("/app/policies/new"))}
-              className="palette-item"
-            >
-              <FilePlus2 className="size-4" />
-              <span>{t("New policy", "سياسة جديدة")}</span>
-            </CommandItem>
-            <CommandItem
-              value={`${t("Try the customer return flow", "جرّب مسار إرجاع العميل")} test preview`}
-              onSelect={() => run(() => window.open("/return", "_blank", "noopener,noreferrer"))}
-              className="palette-item"
-            >
-              <ExternalLink className="size-4" />
-              <span>{t("Try the customer return flow", "جرّب مسار إرجاع العميل")}</span>
-            </CommandItem>
           </CommandGroup>
 
           <CommandSeparator />

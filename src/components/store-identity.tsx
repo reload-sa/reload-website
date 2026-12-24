@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
-import { Store } from "lucide-react";
+import { Building2 } from "lucide-react";
 
-/** Neutral store icon when a merchant logo is unavailable. */
+/** Neutral company icon. */
 export function StoreMark({
   className,
   size = "md",
@@ -21,12 +21,12 @@ export function StoreMark({
       )}
       aria-hidden="true"
     >
-      <Store className={size === "lg" ? "size-4" : "size-3"} strokeWidth={1.7} />
+      <Building2 className={size === "lg" ? "size-4" : "size-3"} strokeWidth={1.7} />
     </span>
   );
 }
 
-/** Store name with the Saudi-green mark — use anywhere the merchant identity shows. */
+/** Company name with the Saudi-green mark. */
 export function StoreIdentity({
   name,
   className,

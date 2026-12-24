@@ -180,7 +180,7 @@
   "afterP": "إذا ناسبتك النتائج، نشغّل ريلود مع فريقك ضمن برنامج الشركاء الأوائل: رد أول سريع، رسائل فولو أب يعتمدها موظف المبيعات، ومراجعة شهرية للأرقام. نبنيه ونضبطه معكم على طريقة بيعكم",
   "faqH": "أسئلة قبل ما تبدأ",
   "faqMore": "ما لقيت سؤالك؟",
-  "faqLink": "كلمنا على واتساب",
+  "faqLink": "راسلنا",
   "faqTabs": [
    "عن ريلود",
    "أسئلة المبيعات والـCRM"
@@ -271,8 +271,8 @@
   ],
   "bookH": "شوف ريلود على الديلز حقتك",
   "bookLead": "نبدأ من بيانات الـCRM حقك، مع الشركاء الأوائل. اترك معلوماتك ونرجع لك خلال يوم عمل",
-  "waPrefer": "تفضّل واتساب؟",
-  "waLink": "كلمنا مباشرة",
+  "waPrefer": "تفضّل البريد؟",
+  "waLink": "راسلنا مباشرة",
   "bookEb": "احجز ديمو",
   "fName": "الاسم",
   "fRole": "المسمى الوظيفي",
@@ -303,7 +303,7 @@
   "yourNum": "رقمك من الحاسبة:",
   "bandPer": "بالشهر",
   "submit": "احجز الديمو",
-  "privacy": "نستخدم معلوماتك للتواصل معك بخصوص ريلود فقط",
+  "privacy": "نستخدم معلوماتك للتواصل معك بخصوص ريلود",
   "footDesc": "ريلود شركة سعودية تساعد الشركات ترفع مبيعاتها، بالذكاء الاصطناعي وخبرة مبيعات حقيقية",
   "fc1": "الحلول",
   "fl1": "خريطة البايبلاين",
@@ -313,7 +313,6 @@
   "fl4": "سرعة الرد على العميل المحتمل",
   "fl5": "أسباب خسارة الديلز",
   "fc3": "الشركة",
-  "fl6": "ريلود للمتاجر",
   "fl7": "الخصوصية",
   "rights": "جميع الحقوق محفوظة لريلود © 2026",
   "made": "صُنع في السعودية"
@@ -499,7 +498,7 @@
   "afterP": "If the results make sense for you, we run Reload with your team as part of the early partner program: fast first replies, follow-ups your reps approve, and a monthly review of the numbers. We build and tune it with you, around how you sell",
   "faqH": "Questions before you start",
   "faqMore": "Didn't find your question?",
-  "faqLink": "Message us on WhatsApp",
+  "faqLink": "Write to us",
   "faqTabs": [
    "About Reload",
    "Sales & CRM questions"
@@ -590,8 +589,8 @@
   ],
   "bookH": "See Reload on your own deals",
   "bookLead": "We start from your CRM data, with our early partners. Leave your details and we'll get back to you within one business day",
-  "waPrefer": "Prefer WhatsApp?",
-  "waLink": "Message us directly",
+  "waPrefer": "Prefer e-mail?",
+  "waLink": "Write to us directly",
   "bookEb": "Book a demo",
   "fName": "Name",
   "fRole": "Job title",
@@ -622,7 +621,7 @@
   "yourNum": "Your calculator estimate:",
   "bandPer": "per month",
   "submit": "Book the demo",
-  "privacy": "We only use your details to contact you about Reload",
+  "privacy": "We use your details to contact you about Reload",
   "footDesc": "Reload is a Saudi company that helps businesses grow their sales, combining AI with real sales expertise",
   "fc1": "Solutions",
   "fl1": "Pipeline map",
@@ -632,7 +631,6 @@
   "fl4": "Speed to lead",
   "fl5": "Why deals are lost",
   "fc3": "Company",
-  "fl6": "Reload for online stores",
   "fl7": "Privacy",
   "rights": "© 2026 Reload. All rights reserved.",
   "made": "Made in Saudi Arabia"

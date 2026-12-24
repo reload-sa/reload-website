@@ -12,7 +12,7 @@ export function WorkspaceSwitcher({ fallbackName }: { fallbackName: string }) {
   const { t, isArabic } = useLanguage();
   const [switching, setSwitching] = useState(false);
   const [error, setError] = useState("");
-  const name = auth.workspace?.storeName ?? fallbackName;
+  const name = auth.workspace?.storeName || fallbackName;
   const display = <><span className="block text-[10px] font-medium uppercase tracking-wide text-sidebar-foreground/55">{t("Workspace", "مساحة العمل")}</span><span className="mt-1 block text-sm font-medium text-sidebar-foreground"><StoreIdentity name={name} markSize="sm" /></span></>;
   const classes = "w-full rounded-xl border border-sidebar-border/80 bg-sidebar-accent/40 px-3 py-2.5 text-start transition-colors";
   if (auth.workspaces.length < 2) return <div className={classes}>{display}</div>;
@@ -32,7 +32,7 @@ export function WorkspaceSwitcher({ fallbackName }: { fallbackName: string }) {
       <DropdownMenuContent align="start" className="w-64 rounded-xl p-2">
         <DropdownMenuLabel>{t("Your workspaces", "مساحات عملك")}</DropdownMenuLabel>
         {auth.workspaces.map((workspace) => <DropdownMenuItem key={workspace.storeId} disabled={switching || workspace.storeId === auth.workspace?.storeId} onSelect={() => select(workspace.storeId)} className="justify-between gap-2 rounded-lg py-3">
-          <span className="truncate" dir="auto">{workspace.storeName}</span>
+          <span className="truncate" dir="auto">{workspace.storeName || t("Unnamed company", "شركة بلا اسم")}</span>
           {workspace.storeId === auth.workspace?.storeId && <Check className="size-4 shrink-0" />}
         </DropdownMenuItem>)}
         <DropdownMenuSeparator />

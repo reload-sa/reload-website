@@ -6,10 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Reload | ريلود",
     short_name: "Reload",
     description:
-      "الإرجاع وخدمة العملاء عبر واتساب للمتاجر الإلكترونية. Returns and customer support on WhatsApp.",
+      "تطبيق جوال لموظف المبيعات، يشتغل فوق الـCRM حق شركتك. A mobile app for sales reps, on top of your company's CRM.",
     lang: "ar",
     dir: "rtl",
-    start_url: "/ar",
+    start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#5669e0",

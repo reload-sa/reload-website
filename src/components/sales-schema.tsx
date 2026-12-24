@@ -1,4 +1,4 @@
-import { SITE_URL, PUBLIC_COPY, publicPath } from "@/lib/public-site";
+import { SITE_URL, HOME_COPY, publicPath } from "@/lib/public-site";
 import type { Locale } from "@/lib/locale-server";
 import content from "@/views/sales-home/content.json";
 
@@ -27,13 +27,12 @@ export function SalesSchema({ locale }: { locale: Locale }) {
       alternateName: "ريلود",
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/reload-icon-512.png`, width: 512, height: 512 },
-      description: PUBLIC_COPY[""][locale].description,
+      description: HOME_COPY[locale].description,
       email: "info@reload.sa",
       address: { "@type": "PostalAddress", addressCountry: "SA" },
       areaServed: "SA",
       knowsLanguage: ["ar", "en"],
       founder: founders.map((f) => ({ "@id": f["@id"] })),
-      sameAs: ["https://wa.me/966552362631"],
     },
     ...founders,
     {
@@ -48,8 +47,8 @@ export function SalesSchema({ locale }: { locale: Locale }) {
       "@type": "WebPage",
       "@id": `${url}#page`,
       url,
-      name: PUBLIC_COPY[""][locale].title,
-      description: PUBLIC_COPY[""][locale].description,
+      name: HOME_COPY[locale].title,
+      description: HOME_COPY[locale].description,
       inLanguage: locale,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },

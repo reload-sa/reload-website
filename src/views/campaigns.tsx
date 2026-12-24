@@ -565,8 +565,8 @@ function CampaignWorkspace(
       "رصيد التسويق غير كافٍ لهذا الإرسال.",
     ],
     campaign_live_disabled: [
-      "Campaign sending is disabled for this environment.",
-      "إرسال الحملات متوقف في هذه البيئة.",
+      "Campaign sending is off for now.",
+      "إرسال الحملات متوقف حاليًا.",
     ],
     review_changed: [
       "Campaign details changed. Review the latest quote.",
@@ -845,11 +845,11 @@ function CampaignWorkspace(
           helpId="campaigns"
           help={t(
             "Pick an approved WhatsApp message, choose who gets it and when, and Reload sends it within Meta’s daily limit. People who opt out are never messaged again.",
-            "اختر رسالة واتساب معتمدة، وحدد من يستلمها ومتى، وريلود يرسلها ضمن الحد اليومي لميتا. من يلغي اشتراكه لا تصله رسائل بعد ذلك.",
+            "اختر رسالة واتساب معتمدة، وحدد من يستلمها ومتى، وترسلها ريلود ضمن الحد اليومي لميتا. من يلغي اشتراكه لا تصله رسائل بعد ذلك.",
           )}
         >
           {t("Send offers and track their results in one place. ", "أرسل العروض وتابع نتائجها في مكان واحد. ")}
-          <Key>{t("Replies land in your Inbox.", "الردود تصل إلى صندوق المحادثات.")}</Key>
+          <Key>{t("Replies land in your Inbox.", "الردود تصل إلى صفحة المحادثات.")}</Key>
         </PageHeader>
       )}
 
@@ -866,8 +866,8 @@ function CampaignWorkspace(
                   "رقمك قيد المراجعة. يبقى إرسال الحملات متوقفًا حتى تتم الموافقة عليه.",
                 )
                 : t(
-                  "Connect your business number through Meta. Customers see your name, not Reload’s.",
-                  "اربط رقم نشاطك عبر ميتا. يرى العملاء اسمك وليس اسم ريلود.",
+                  "Connect your company’s number through Meta. Customers see your company’s name, not Reload’s.",
+                  "اربط رقم شركتك عبر ميتا. يرى العملاء اسم شركتك وليس اسم ريلود.",
                 )}
             </p>
           </div>
@@ -1566,7 +1566,7 @@ function CampaignWorkspace(
                     <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 p-4 text-sm">
                       <Sparkles className="mt-0.5 size-4 shrink-0 text-brand-accent" />
                       <p className="leading-6">
-                        <span className="font-medium">{t("Replies come to your Inbox.", "الردود تصل إلى صندوق المحادثات.")}</span>{" "}
+                        <span className="font-medium">{t("Replies come to your Inbox.", "الردود تصل إلى صفحة المحادثات.")}</span>{" "}
                         <span className="text-muted-foreground">
                           {t(
                             "Each person who replies gets one short acknowledgement and your team is alerted. Replying “stop” opts them out.",
@@ -2172,7 +2172,7 @@ function CampaignWorkspace(
               </dl>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={t("Where they agreed", "مكان الموافقة")} hint={t("e.g. checkout, sign-up form, in store", "مثل: صفحة الدفع، نموذج التسجيل، في المتجر")}>
+              <Field label={t("Where they agreed", "مكان الموافقة")} hint={t("e.g. sign-up form, event, meeting", "مثل: نموذج التسجيل، فعالية، اجتماع")}>
                 <Input value={source} maxLength={240} onChange={(e) => setSource(e.target.value)} />
               </Field>
               <Field label={t("Date of consent", "تاريخ الموافقة")}>
@@ -2192,8 +2192,8 @@ function CampaignWorkspace(
               <span>
                 <span className="font-medium">
                   {t(
-                    "I confirm these contacts agreed to receive marketing messages from this business.",
-                    "أؤكد أن جهات الاتصال هذه وافقت على تلقي رسائل تسويقية من هذا النشاط.",
+                    "I confirm these contacts agreed to receive marketing messages from this company.",
+                    "أؤكد أن جهات الاتصال هذه وافقت على تلقي رسائل تسويقية من هذه الشركة.",
                   )}
                 </span>
                 <span className="mt-1 block text-xs text-muted-foreground">
@@ -2286,7 +2286,7 @@ function CampaignWorkspace(
               )}
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label={t("Link button text (optional)", "نص زر الرابط (اختياري)")}>
-                  <Input maxLength={25} value={tpl.linkLabel} placeholder={t("Shop now", "تسوق الآن")} onChange={(e) => setTpl({ ...tpl, linkLabel: e.target.value })} />
+                  <Input maxLength={25} value={tpl.linkLabel} placeholder={t("Learn more", "اعرف أكثر")} onChange={(e) => setTpl({ ...tpl, linkLabel: e.target.value })} />
                 </Field>
                 <Field label={t("Link (https)", "الرابط (https)")}>
                   <Input dir="ltr" value={tpl.link} placeholder="https://" onChange={(e) => setTpl({ ...tpl, link: e.target.value })} />

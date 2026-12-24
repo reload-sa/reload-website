@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/public-site";
 
 // Private areas stay out of every crawler. Authentication is the real access
 // boundary; this only keeps them out of search results.
-const PRIVATE = ["/api/", "/app/", "/admin/", "/return/", "/onboarding"];
+const PRIVATE = ["/api/", "/app/", "/admin/", "/onboarding"];
 
 // Decision (2026-10-18, Mirza): Reload should be known to AI assistants, so
 // AI search, user-fetch and training crawlers are explicitly welcome on the

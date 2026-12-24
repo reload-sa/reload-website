@@ -1,28 +1,33 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { areaOf } from "@/lib/areas";
+import { publicLocale } from "@/lib/public-site";
 import {
   getSupabaseAnonKey,
   getSupabaseUrl,
   isSupabaseConfigured,
 } from "@/lib/supabase/env";
 
+/** The request's headers without the two that only this file may set: a caller could send them too. */
+export function ownHeaders(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.delete("x-reload-public-locale");
+  headers.delete("x-reload-area");
+  return headers;
+}
+
 export async function updateSession(request: NextRequest) {
-  const requestHeaders = new Headers(request.headers);
-  // Never trust a caller-supplied locale header. The public path is authoritative.
-  requestHeaders.delete("x-reload-public-locale");
-  const path = request.nextUrl.pathname;
-  const locale =
-    path === "/" || /^\/ar(?:\/|$)/.test(path)
-      ? "ar"
-      : /^\/en(?:\/|$)/.test(path) || ["/privacy", "/terms"].includes(path)
-        ? "en"
-        : null;
+  const requestHeaders = ownHeaders(request);
+  const locale = publicLocale(request.nextUrl.pathname);
   if (locale) requestHeaders.set("x-reload-public-locale", locale);
+  // Only the platform and the team's desk know who somebody is (src/lib/areas.ts).
+  const area = areaOf(request.nextUrl.pathname);
+  if (area) requestHeaders.set("x-reload-area", area);
   const next = () =>
     NextResponse.next({ request: { headers: requestHeaders } });
   let supabaseResponse = next();
 
-  if (locale || !isSupabaseConfigured) {
+  if (!area || !isSupabaseConfigured) {
     return supabaseResponse;
   }
 
@@ -55,7 +60,8 @@ export async function updateSession(request: NextRequest) {
   if (isProtected && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth";
-    url.searchParams.set("returnUrl", pathname);
+    url.search = "";
+    url.searchParams.set("returnUrl", pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
 

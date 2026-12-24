@@ -58,20 +58,20 @@ export async function renderEventPoster(qr: BrandQr, theme: PosterTheme): Promis
   const lineH = 10.6 * u;
   const columnW = 40 * u;
   ctx.textBaseline = "alphabetic";
-  const enSize = fitSize(ctx, ["Returns,", "handled."], (s) => `600 ${s}px ${fonts.display}`, 10 * u, columnW, -0.035);
+  const enSize = fitSize(ctx, ["Your team", "sells more."], (s) => `600 ${s}px ${fonts.display}`, 10 * u, columnW, -0.035);
   ctx.font = `600 ${enSize}px ${fonts.display}`;
   setSpacing(ctx, -0.035 * enSize);
   ctx.textAlign = "left";
   ctx.direction = "ltr";
-  ctx.fillText("Returns,", m, headTop + lineH * 0.8);
-  ctx.fillText("handled.", m, headTop + lineH * 1.8);
+  ctx.fillText("Your team", m, headTop + lineH * 0.8);
+  ctx.fillText("sells more.", m, headTop + lineH * 1.8);
   setSpacing(ctx, 0);
-  const arSize = fitSize(ctx, ["المرتجعات", "علينا."], (s) => `700 ${s}px ${fonts.arabicDisplay}`, 10 * u, columnW, 0);
+  const arSize = fitSize(ctx, ["فريقك", "يبيع أكثر."], (s) => `700 ${s}px ${fonts.arabicDisplay}`, 10 * u, columnW, 0);
   ctx.font = `700 ${arSize}px ${fonts.arabicDisplay}`;
   ctx.textAlign = "right";
   ctx.direction = "rtl";
-  ctx.fillText("المرتجعات", W - m, headTop + lineH * 0.8);
-  ctx.fillText("علينا.", W - m, headTop + lineH * 1.8);
+  ctx.fillText("فريقك", W - m, headTop + lineH * 0.8);
+  ctx.fillText("يبيع أكثر.", W - m, headTop + lineH * 1.8);
 
   // The code, on a card that is always light: printed codes scan best dark
   // on light, so the dark poster frames a light card rather than inverting.
@@ -96,11 +96,11 @@ export async function renderEventPoster(qr: BrandQr, theme: PosterTheme): Promis
   ctx.direction = "ltr";
   ctx.font = `600 ${4.2 * u}px ${fonts.sans}`;
   setSpacing(ctx, -0.01 * 4.2 * u);
-  ctx.fillText("Scan to sign up", W / 2, cardY + card + 8.2 * u);
+  ctx.fillText("Scan to request a demo", W / 2, cardY + card + 8.2 * u);
   setSpacing(ctx, 0);
   ctx.direction = "rtl";
   ctx.font = `600 ${4 * u}px ${fonts.arabic}`;
-  ctx.fillText("امسح الرمز للتسجيل", W / 2, cardY + card + 14.2 * u);
+  ctx.fillText("امسح واطلب ديمو", W / 2, cardY + card + 14.2 * u);
 
   // Footer: the address for anyone who can't scan.
   const ruleY = H - m - 6 * u;
@@ -149,9 +149,9 @@ async function loadFonts() {
   await Promise.all([
     document.fonts.load(`600 100px ${fonts.sans}`, "Reload"),
     document.fonts.load(`500 100px ${fonts.sans}`, "Reload"),
-    document.fonts.load(`600 100px ${fonts.display}`, "Returns"),
+    document.fonts.load(`600 100px ${fonts.display}`, "Your team"),
     document.fonts.load(`600 100px ${fonts.arabic}`, "امسح"),
-    document.fonts.load(`700 100px ${fonts.arabicDisplay}`, "المرتجعات"),
+    document.fonts.load(`700 100px ${fonts.arabicDisplay}`, "فريقك"),
   ]).catch(() => undefined);
   return fonts;
 }

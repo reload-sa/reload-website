@@ -42,11 +42,7 @@ const initial: QuoteInput = {
   destinationCity: "Riyadh",
   ...sampleParcel,
 };
-export function ShippingSandbox({
-  showWalletTest = false,
-}: {
-  showWalletTest?: boolean;
-}) {
+export function ShippingSandbox() {
   const { t, isArabic, toggleLocale } = useLanguage();
   const reduced = useReducedMotion();
   const [input, setInput] = useState<QuoteInput>(initial);
@@ -169,14 +165,6 @@ export function ShippingSandbox({
   return (
     <main className="mx-auto min-w-0 max-w-5xl space-y-6 px-4 py-7 sm:px-8 sm:py-10">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        {showWalletTest && (
-          <Link
-            href="/app/shipping"
-            className="text-sm text-muted-foreground underline underline-offset-4"
-          >
-            {t("Test shipping balance", "اختبار رصيد الشحن")}
-          </Link>
-        )}
         <Link
           href="/admin?view=activity"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"

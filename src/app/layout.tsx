@@ -3,33 +3,35 @@ import { cookies, headers } from "next/headers";
 import Script from "next/script";
 import { Providers } from "./providers";
 import { WELCOME_BOOTSTRAP } from "@/components/admin/welcome-script";
+import { isOpen } from "@/lib/areas";
 import { fontClassNames, inter } from "@/lib/fonts";
-import { LOCALE_COOKIE, resolveRequestLocale } from "@/lib/locale-server";
+import { LOCALE_COOKIE, parseLocale, resolveRequestLocale } from "@/lib/locale-server";
+import { publicSettingsScript } from "@/lib/supabase/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.reload.sa"),
   title: "Reload | ريلود",
   description:
-    "الإرجاع وخدمة العملاء عبر واتساب للمتاجر الإلكترونية. Returns and customer support on WhatsApp.",
+    "تطبيق جوال لموظف المبيعات، يشتغل فوق الـCRM حق شركتك. A mobile app for sales reps, on top of your company's CRM.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "Reload | ريلود",
-    description: "الإرجاع وخدمة العملاء عبر واتساب",
+    description: "تطبيق جوال لموظف المبيعات، يشتغل فوق الـCRM حق شركتك.",
     siteName: "Reload | ريلود",
     type: "website",
     images: [
       {
-        url: "/brand/reload-share-ar.png",
+        url: "/brand/og-ar.png",
         width: 1200,
         height: 630,
-        alt: "ريلود — الإرجاع وخدمة العملاء عبر واتساب",
+        alt: "ريلود: كم ريال متوقف في البايبلاين اليوم؟",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/brand/reload-share-ar.png"],
+    images: ["/brand/og-ar.png"],
   },
   icons: {
     icon: [
@@ -57,28 +59,30 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const headersList = await headers();
-  const pathLocale = headersList.get("x-reload-public-locale");
+  const pathLocale = parseLocale(headersList.get("x-reload-public-locale"));
   const initialLocale =
-    pathLocale === "ar" || pathLocale === "en"
-      ? pathLocale
-      : resolveRequestLocale(
-          cookieStore.get(LOCALE_COOKIE)?.value,
-          headersList.get("accept-language") ?? undefined,
-        );
+    pathLocale ??
+    resolveRequestLocale(
+      cookieStore.get(LOCALE_COOKIE)?.value,
+      headersList.get("accept-language") ?? undefined,
+    );
+
+  // Set by the proxy, but also asked here: it does not run for every address.
+  const signIn = (isOpen("platform") || isOpen("team")) && headersList.has("x-reload-area");
 
   return (
     <html
       lang={initialLocale}
       dir={initialLocale === "ar" ? "rtl" : "ltr"}
+      // The font variables stand here, not on <body>: src/index.css makes its
+      // stacks from them on :root, and there they would be empty.
+      className={fontClassNames}
       suppressHydrationWarning
     >
       <head>
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KTFN869F');`,
-          }}
-        />
+        {/* The address of the sign-in service, only where somebody can sign in:
+            the public pages have no use for it. */}
+        {signIn && <script dangerouslySetInnerHTML={{ __html: publicSettingsScript() }} />}
         {/* Decides whether the brand intro plays, before anything is drawn:
             only on a fresh open of the home page (not on refresh, not on a link with a query or hash,
             deep link, not with Reduce motion). It must be a plain inline
@@ -94,18 +98,9 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: WELCOME_BOOTSTRAP }} />
       </head>
       {/* Brand refresh, 2026-12-10: was ${manrope.className}. */}
-      <body className={`${fontClassNames} ${inter.className} antialiased`}>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KTFN869F"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
+      <body className={`${inter.className} antialiased`}>
         <Script id="locale-bootstrap" strategy="beforeInteractive">
-          {`(function(){try{var k="${LOCALE_COOKIE}";var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));var fromCookie=m&&(m[1]==="ar"||m[1]==="en")?m[1]:null;var s=localStorage.getItem(k);var p=location.pathname;var first=p.split("/")[1];var fixed=p==="/"||first==="ar"?"ar":first==="en"||p==="/privacy"||p==="/terms"?"en":null;var l=fixed||fromCookie||(s==="ar"||s==="en"?s:(navigator.language.toLowerCase().startsWith("ar")?"ar":"en"));document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.documentElement.dataset.locale=l;localStorage.setItem(k,l);document.cookie=k+"="+l+";path=/;max-age=31536000;SameSite=Lax";}catch(e){}})();`}
+          {`(function(){try{var k="${LOCALE_COOKIE}";var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));var fromCookie=m&&(m[1]==="ar"||m[1]==="en")?m[1]:null;var s=localStorage.getItem(k);var p=location.pathname;var first=p.split("/")[1];var fixed=p==="/"||p==="/privacy"||p==="/terms"||first==="ar"?"ar":first==="en"?"en":null;var l=fixed||fromCookie||(s==="ar"||s==="en"?s:(navigator.language.toLowerCase().startsWith("ar")?"ar":"en"));document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.documentElement.dataset.locale=l;localStorage.setItem(k,l);document.cookie=k+"="+l+";path=/;max-age=31536000;SameSite=Lax";}catch(e){}})();`}
         </Script>
         <Script id="theme-bootstrap" strategy="beforeInteractive">
           {`(function(){try{var stored=localStorage.getItem("theme");var dark=stored==="dark"||((!stored||stored==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);document.documentElement.classList.toggle("light",!dark);}catch(e){}})();`}

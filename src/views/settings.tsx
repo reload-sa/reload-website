@@ -41,9 +41,9 @@ export function SettingsPage() {
         .update({ name }).eq("id", auth.workspace.storeId).select("id").single();
       if (error || !data) throw new Error("save_failed");
       await auth.refreshWorkspace();
-      toast.success(t("Store settings saved", "تم حفظ إعدادات المتجر"));
+      toast.success(t("Company name saved", "تم حفظ اسم الشركة"));
     } catch {
-      toast.error(t("Could not save your store name. Please try again.", "تعذّر حفظ اسم المتجر. يرجى المحاولة مرة أخرى."));
+      toast.error(t("Could not save your company's name. Please try again.", "تعذّر حفظ اسم الشركة. يرجى المحاولة مرة أخرى."));
     } finally {
       setSaving(false);
     }
@@ -53,13 +53,6 @@ export function SettingsPage() {
     return <SettingsPageSkeleton />;
   }
 
-  /* Replaced legacy Card + rounded-lg banner layout with campaigns-style admin-card rounded-2xl panels, PageHeader <Key>+help, info banner, and tone pill
-  return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-7 animate-fade-in">
-      ...
-    </div>
-  );
-  */
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-4">
       <PageHeader
@@ -67,32 +60,32 @@ export function SettingsPage() {
         title={t("Settings", "الإعدادات")}
         helpId="settings"
         help={t(
-          "Update your store display name, switch workspace language between Arabic and English, and see your current workspace role.",
-          "عدّل اسم متجرك الظاهر، بدّل لغة مساحة العمل بين العربية والإنجليزية، واطّلع على صلاحيتك الحالية.",
+          "Change your company's name, switch the workspace between Arabic and English, and see your own access.",
+          "عدّل اسم شركتك، وبدّل لغة مساحة العمل بين العربية والإنجليزية، واطّلع على صلاحيتك.",
         )}
       >
-        <Key>{t("Your store name, language", "اسم متجرك واللغة")}</Key>{" "}
+        <Key>{t("Your company's name, language", "اسم شركتك واللغة")}</Key>{" "}
         {t("and who can open this workspace.", "ومن يستطيع فتح مساحة العمل.")}
       </PageHeader>
 
       <ScrollReveal delay={100}>
         <p className="mb-5 flex items-start gap-2 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           <Shield className="mt-0.5 size-4 shrink-0" />
-          <span>{t(`Signed in as ${auth.user?.email}. Store access is scoped by membership.`, `تم تسجيل الدخول باسم ${auth.user?.email}. الوصول مقيد بعضوية المتجر.`)}</span>
+          <span>{t(`Signed in as ${auth.user?.email}. Only members of the company can open this workspace.`, `تم تسجيل الدخول باسم ${auth.user?.email}. لا يفتح مساحة العمل هذه إلا أعضاء الشركة.`)}</span>
         </p>
         <div className="grid gap-4 lg:grid-cols-2">
-          {/* Store profile */}
+          {/* Company */}
           <section className="admin-card flex h-full flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
             <header className="mb-4">
               <div className="flex items-center gap-2.5">
                 <StoreMark size="md" />
-                <h2 className="text-[15px] font-semibold tracking-tight">{t("Store profile", "ملف المتجر")}</h2>
+                <h2 className="text-[15px] font-semibold tracking-tight">{t("Company", "الشركة")}</h2>
               </div>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("The name shown across your workspace.", "الاسم الذي يظهر في مساحة عملك.")}</p>
             </header>
             <form className="flex flex-1 flex-col gap-4" onSubmit={(event) => { event.preventDefault(); void handleSaveStore(); }}>
               <div className="flex flex-col gap-2">
-                <Label htmlFor="store-name">{t("Store name", "اسم المتجر")}</Label>
+                <Label htmlFor="store-name">{t("Company name", "اسم الشركة")}</Label>
                 <Input id="store-name" required maxLength={120} disabled={!canEditStore || saving} aria-describedby="store-name-help" value={storeName} onChange={(e) => setStoreName(e.target.value)} />
               </div>
               <div className="flex flex-col gap-2">
@@ -101,7 +94,7 @@ export function SettingsPage() {
               </div>
               <p id="store-name-help" className="text-xs leading-5 text-muted-foreground">{canEditStore
                 ? t("Use 1–120 characters. Your account email is read-only.", "استخدم من 1 إلى 120 حرفًا. لا يمكن تعديل بريد الحساب هنا.")
-                : t("Only store owners and admins can change the store name.", "يمكن لمالك المتجر والمسؤولين فقط تعديل اسم المتجر.")}</p>
+                : t("Only the workspace's owner and admins can change the name.", "يمكن لمالك مساحة العمل والمسؤولين فقط تعديل الاسم.")}</p>
               <Button type="submit" size="sm" disabled={!canEditStore || !nameValid || !nameChanged || saving} className="mt-auto self-start">
                 {saving && <Spinner />}
                 {saving ? t("Saving…", "جارٍ الحفظ…") : t("Save changes", "حفظ التغييرات")}
@@ -116,7 +109,7 @@ export function SettingsPage() {
                 <Users className="size-4 text-muted-foreground" />
                 <h2 className="text-[15px] font-semibold tracking-tight">{t("Team access", "صلاحيات الفريق")}</h2>
               </div>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("Your current access to this store.", "صلاحياتك الحالية في هذا المتجر.")}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("Your access to this company's workspace.", "صلاحياتك في مساحة عمل هذه الشركة.")}</p>
             </header>
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3.5">
@@ -132,7 +125,7 @@ export function SettingsPage() {
                   {t("Active", "نشط")}
                 </span>
               </div>
-              <p className="text-xs leading-5 text-muted-foreground">{t("Team invitations will be available in a future release.", "ستتوفر دعوات الفريق في إصدار لاحق.")}</p>
+              <p className="text-xs leading-5 text-muted-foreground">{t("Write to info@reload.sa and we add your team. Inviting them from here comes later.", "راسلنا على info@reload.sa ونضيف أعضاء فريقك. دعوتهم من هنا تأتي لاحقًا.")}</p>
             </div>
           </section>
 

@@ -1,5 +1,11 @@
 # Reload engineering memory
 
+## Product decision, 24 December 2026 (founder)
+
+Reload is a CRM product for companies. Say "company" (شركة), never "store" (متجر); no Zid, Salla or Shopify on the site or in the workspace. The rule to leave the Salla wording alone until the Make.com decision is over: that wording is gone. Store code is deleted; do not bring it back from older branches.
+
+The public website is for marketing: a visitor requests a demo, and Reload's team sets the company and its employees up on the product platform. No sign-up, sign-in or free trial on the website, no wording that a request opens an account, and no ad tags. See docs/crm-for-companies-2026-12.md.
+
 Current as of 2026-10-13. Read CONTEXT.md for product scope and FUTURE.md for priorities. Previous chronology is preserved in Git history rather than conflicting current instructions.
 
 ## Durable decisions
@@ -28,7 +34,7 @@ Salla public review/readiness and real OAuth lifecycle; Stream Pay live rollout 
 
 ## Working boundaries
 
-Use `git status` before changing anything. Preserve Claude/user edits. Origin is https://github.com/reload-sa/reload; mirror is https://github.com/MiirzaBaig/re-load. Do not infer deployment completion from a push. Check live endpoints or hosted inventories and report limitations.
+Use `git status` before changing anything. Preserve Claude/user edits. The main repository is `reload-sa/reload` (private). Do not infer deployment completion from a push. Check live endpoints or hosted inventories and report limitations.
 
 Supabase secrets list returns names/digests, not original values. Local `.env` is a private inventory; missing values must not be reconstructed from old chats or replaced with new random encryption/signing keys. Retain existing `.env.local`; do not bulk-upload the inventory to hosted secrets.
 
@@ -38,6 +44,6 @@ Read docs/billing.md before payment work. Sandbox Standard payment and prorated 
 
 Annual billing update: Standard SAR1,430.40/year and Premium SAR2,870.40/year (VAT included), monthly allowance resets, first-month private offers remain monthly-only. See docs/billing.md for sandbox evidence and remaining acceptance. Mirza approved committing and pushing the billing release on 2026-10-17; live charging still requires separate rollout approval.
 
-SEO/GEO maintenance: public search-facing changes must update root SEO.md and GEO.md with decisions, verified checks and remaining external work. Arabic-first public URLs are approved. Preserve the existing Salla wording until Mirza supplies the Make.com decision.
+SEO/GEO maintenance: public search-facing changes must update root SEO.md and GEO.md with decisions, verified checks and remaining external work. Arabic-first public URLs are approved.
 
 Workspace selection (9 November): AuthProvider now loads current membership choices, validates any per-user stored preference, and reloads `/app/integrations` on explicit switch to clear tenant-scoped forms/caches. Never replace these membership checks with an arbitrary stored workspace ID. Owner-authorized Salla Test belongs to admin@reload.sa and is separate from the connected Zid workspace.

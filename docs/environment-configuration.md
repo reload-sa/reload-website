@@ -23,10 +23,11 @@ System values such as SUPABASE_DB_URL, SUPABASE_JWKS, SUPABASE_PUBLISHABLE_KEYS 
 
 | Group | Destination |
 | --- | --- |
-| NEXT_PUBLIC_SUPABASE_* / Google UI flag | Local website and Vercel |
+| NEXT_PUBLIC_SUPABASE_* / Google UI flag | Local website, and the website's host (CranL). Without them no request is saved as a lead |
 | Salla, Meta, Ollama, Resend OTP, app URL and crypto secrets | Supabase Edge Function secrets |
 | Resend SMTP host/user/password/sender | Hosted Supabase Auth SMTP settings, separately |
 | Google OAuth client secret | Hosted Supabase Auth provider settings |
+| `ZOHO_SMTP_*`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`, `SUPABASE_SERVICE_ROLE_KEY`, `RELOAD_OPEN_AREAS` | The website's host (CranL), which gives them to the app when it starts |
 | Zid AI Connector link | Individual merchant connection, encrypted privately |
 | Payment credentials | Configure after the actual gateway implementation defines its variables |
 

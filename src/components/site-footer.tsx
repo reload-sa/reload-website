@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, ClipboardList, Copy, Mail, QrCode } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, QrCode } from "lucide-react";
 import { ReloadMark } from "@/components/reload-logo";
 import { useLanguage } from "@/components/language-provider";
-import { publicPath, commerceHome } from "@/lib/public-site";
+import { homePath, inLanguage } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { DitherEdge } from "@/components/dither-edge";
 import { AdminEventLink } from "@/components/admin-event-link";
@@ -15,61 +13,34 @@ import { AdminEventLink } from "@/components/admin-event-link";
  * The site footer: brand + link columns, a quiet bottom bar, and the name set
  * very large and faint along the bottom edge, fading into the page.
  *
- * It scrolls with the page like any other section. It replaced the "curtain"
- * footer (components/curtain-reveal.tsx, kept for reference), which pinned a
- * full-screen panel behind the page and animated it on every scroll frame;
- * that lagged on slower devices. Nothing here runs on scroll: each entrance
+ * It scrolls with the page like any other section. It replaced a
+ * "curtain" footer, which pinned a full-screen panel behind the page and
+ * animated it on every scroll frame; that lagged on slower devices. Nothing here runs on scroll: each entrance
  * plays once when it comes into view.
  */
 export function SiteFooter() {
   const { t, locale } = useLanguage();
-  const home = commerceHome(locale); // was publicPath(locale) before the 2026-12-10 homepage change
-  // A plain crawlable link to the same page in the other language.
-  const pathname = usePathname();
+  const home = homePath(locale);
   const other = locale === "ar" ? "en" : "ar";
-  const localized = /^\/(ar|en)(\/|$)/.test(pathname);
-  const otherHref = localized
-    ? pathname.replace(/^\/(ar|en)/, `/${other}`)
-    : publicPath(other);
   const wordmark = t("Reload", "ريلود");
   const footerColumns = [
     {
       title: t("Product", "المنتج"),
       links: [
-        { label: t("Overview", "نظرة عامة"), href: `${home}#demo` }, // was #product (outcome phones, hidden 2026-10-20)
-        {
-          label: t("How it works", "كيف يعمل"),
-          href: publicPath(locale, "how-it-works"),
-        },
-        {
-          label: t("Returns financing", "تمويل المرتجعات"),
-          // Was `${home}#returns-financing`; the calculator left the homepage (2026-10-20).
-          href: `/${locale}/tools/returns-cost-calculator`,
-        },
-        { label: t("Pricing", "الأسعار"), href: publicPath(locale, "pricing") },
-        { label: t("FAQ", "الأسئلة الشائعة"), href: publicPath(locale, "faq") },
-        { label: t("Start a return", "بدء طلب إرجاع"), href: "/return" },
+        { label: t("What Reload does", "وش تسوي ريلود"), href: `${home}#what` },
+        { label: t("How it works", "كيف تشتغل"), href: `${home}#how` },
+        { label: t("FAQ", "الأسئلة"), href: `${home}#faq` },
       ],
     },
     {
-      title: t("Company", "الشركة"),
-      links: [
-        { label: t("About", "عن ريلود"), href: `${home}#integrations` }, // was #product (outcome phones, hidden 2026-10-20)
-        { label: t("Contact", "تواصل معنا"), href: `${home}#contact` },
-        { label: t("Merchant sign in", "دخول التجار"), href: "/app" },
-      ],
+      title: t("Contact", "تواصل معنا"),
+      links: [{ label: t("Request a demo", "اطلب ديمو"), href: `${home}#book` }],
     },
     {
-      title: t("Resources", "المصادر"),
+      title: t("Legal", "السياسات"),
       links: [
-        { label: t("Merchant guides", "أدلة التاجر"), href: `/${locale}/guides` },
-        {
-          label: t("Return policy template", "نموذج سياسة الاسترجاع"),
-          href: `/${locale}/return-policy-template`,
-        },
-        { label: t("Free tools", "أدوات مجانية"), href: `/${locale}/tools` },
-        { label: t("Privacy", "الخصوصية"), href: "/privacy" },
-        { label: t("Terms", "الشروط"), href: "/terms" },
+        { label: t("Privacy", "الخصوصية"), href: inLanguage("/privacy", locale) },
+        { label: t("Terms", "الشروط"), href: inLanguage("/terms", locale) },
       ],
     },
   ];
@@ -85,7 +56,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-[1200px] px-5 pt-16 sm:px-8 sm:pt-24">
         <div ref={gridRef} className={cn("footer-grid", gridIn && "is-in")}>
           <div className="footer-brand">
-            <Link
+            <a
               href={home}
               className="footer-logo inline-flex items-center gap-2.5 text-footer-fg"
               aria-label={wordmark}
@@ -96,19 +67,15 @@ export function SiteFooter() {
               <span className="font-display text-xl font-semibold tracking-[-0.02em]">
                 {wordmark}
               </span>
-            </Link>
+            </a>
             <p className="mt-4 max-w-[280px] text-sm leading-6 text-footer-muted">
-              {/* Previous tagline (returns-only), kept for revert:
-                "Return decisions in minutes, from your own policy. Built for online stores in Saudi Arabia."
-                "قرارات الإرجاع في دقائق، من سياستك أنت. صُمم للمتاجر الإلكترونية في السعودية." */}
               {t(
-                "Customer support, product help and returns on WhatsApp. Built for online stores in Saudi Arabia.",
-                "خدمة العملاء والمساعدة في المنتجات والمرتجعات على واتساب. صُمم للمتاجر الإلكترونية في السعودية.",
+                "A mobile app for sales reps, on top of your company's CRM.",
+                "تطبيق جوال لموظف المبيعات، يشتغل فوق الـCRM حق شركتك.",
               )}
             </p>
             <EmailChip t={t} />
-            {/* Event shortcuts: the sign-up QR kit and the form it opens,
-                without signing in to /admin first. */}
+            {/* The event QR kit, without signing in to /admin first. */}
             <div className="footer-quick">
               <AdminEventLink
                 trigger={(open) => (
@@ -118,10 +85,6 @@ export function SiteFooter() {
                   </button>
                 )}
               />
-              <Link href="/interest" className="footer-quick-item">
-                <ClipboardList className="size-4" />
-                {t("Sign-up form", "نموذج التسجيل")}
-              </Link>
             </div>
           </div>
           {footerColumns.map((column, index) => (
@@ -158,7 +121,7 @@ export function SiteFooter() {
           </span>
           <span className="footer-bottom-end">
             <a
-              href={otherHref}
+              href={homePath(other)}
               hrefLang={other}
               lang={other}
               className="footer-lang"
@@ -217,16 +180,10 @@ function FooterLink({
   start?: boolean;
 }) {
   const className = cn("footer-link", start && "footer-link-start");
-  if (href.startsWith("mailto:")) {
-    return (
-      <a href={href} className={className}>
-        {label}
-      </a>
-    );
-  }
 
   return (
-    <Link href={href} className={className}>
+    // Plain, with a full page load: see public-layout.tsx.
+    <a href={href} className={className}>
       <span className="footer-link-text">{label}</span>
       {start && (
         <ArrowUpRight
@@ -234,7 +191,7 @@ function FooterLink({
           className="footer-link-arrow size-3.5"
         />
       )}
-    </Link>
+    </a>
   );
 }
 

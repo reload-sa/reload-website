@@ -1,56 +1,5 @@
 /* Reload site: shared script for the AR and EN pages */
 {
-/* ================= form ================= */
-/* Posts to the site's existing lead endpoint. Success is shown only when the
-   server confirms the request email was accepted.
-   Runs first, so a CDN or WebGL failure further down cannot disable the form.
-   The button ships disabled in the HTML and is enabled only once this is ready,
-   so a missing script never turns into a silent page reload. */
-const f = document.getElementById('f');
-const done = document.getElementById('done');
-const fail = document.getElementById('fail');
-const send = f.querySelector('button[type="submit"]');
-const latinDigits = v => v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) & 0xF));
-let sending = false;
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (sending) return;
-  done.hidden = true; fail.hidden = true;
-  let ok = true;
-  f.querySelectorAll('input[required],select[required]').forEach(i => {
-    const v = i.value.trim();
-    let bad = !v;
-    if (!bad && i.type === 'email') bad = !/^\S+@\S+\.\S+$/.test(v);
-    if (!bad && i.type === 'tel') {
-      const n = latinDigits(v), count = n.replace(/\D/g, '').length;
-      bad = !/^[+\d\s()-]+$/.test(n) || count < 7 || count > 15;
-    }
-    i.setAttribute('aria-invalid', bad);
-    if (bad && ok) { i.focus(); ok = false; }
-  });
-  if (!ok) return;
-  const body = Object.fromEntries(new FormData(f));
-  body.phone = latinDigits(body.phone);
-  body.lang = document.documentElement.lang.startsWith('en') ? 'en' : 'ar';
-  sending = true; send.disabled = true; send.setAttribute('aria-busy', 'true');
-  try {
-    const res = await fetch('/api/demo-request', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok || !data || data.ok !== true) throw new Error(String(res.status));
-    done.hidden = false; f.reset();
-  } catch {
-    fail.hidden = false;
-  } finally {
-    sending = false; send.disabled = false; send.removeAttribute('aria-busy');
-  }
-});
-send.disabled = false;
-
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const rtl = document.documentElement.dir === 'rtl';

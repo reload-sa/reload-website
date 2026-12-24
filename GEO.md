@@ -1,5 +1,16 @@
 # Reload GEO / AI-search tracker
 
+## CRM for companies, 24 December 2026
+
+Founder's decision; it replaces the entity and content decisions below that speak of stores.
+
+- One entity, one product: Reload / ريلود, a mobile app for sales reps on top of the company's CRM, Zoho first. `/llms.txt` has only that, and says in one line that Reload is not a tool for online stores, because assistants have read the old pages.
+- Guides, tools, plans and their schema are gone; their addresses redirect. Nothing was invented in their place.
+- Crawler policy (`src/app/robots.ts`) is unchanged.
+- `/llms.txt` says how a company starts (it requests a demo, and Reload's team sets up its access; nobody makes an account on the site), who turns speech into text, and names both languages of the draft legal pages. It promises nothing about the training of AI models: the privacy policy has what is known.
+- The WhatsApp number is no longer given as a contact on the homepage.
+- **After publishing:** ask ChatGPT, Claude, Gemini and Perplexity "what is Reload (reload.sa)?" in Arabic and English, note the date and what they still say about stores, and again after a month.
+
 Updated: 2026-10-18. Released to main on 2026-10-18. Maintain alongside SEO.md whenever public claims, answer content, schema, language behavior or crawler policy change. This file documents decisions; it does not cause AI engines to index or recommend Reload.
 
 ## Objective and limits

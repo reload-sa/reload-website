@@ -15,7 +15,7 @@ Brand refresh 2026-12-10 (Aziz's handoff): Inter is used for English and all num
 - Arabic stacks (`--font-arabic`, `--font-arabic-display`, rules under `html[dir="rtl"]` in `src/index.css`) list Inter first. Inter has no Arabic glyphs, so digits, English words and brand names inside Arabic text render in Inter and Arabic letters fall through to Plex. Inter skips its automatic Arial metric fallback, because that local Arial carries Arabic glyphs on macOS and would catch Arabic before Plex.
 - Large Arabic titles (H1, H2) use Regular (400); smaller headings use Medium (500). Plex has a true SemiBold, so `font-semibold` keeps 600 in Arabic (the old Thmanyah mapping to 500 is commented out).
 - Headings use line-height 1.45 and balanced wrapping; body uses 1.75 and avoids single-word last lines. Letter-spacing and uppercase are always off in Arabic.
-- The previous Manrope/Sora/Thmanyah setup is commented out in `src/lib/fonts.ts`. The self-hosted Thmanyah and Manrope files stay in `public/fonts` only for the standalone Zid checkout page.
+- The previous Manrope/Sora/Thmanyah setup is commented out in `src/lib/fonts.ts`. Nothing loads the self-hosted Thmanyah and Manrope files in `public/fonts` any more.
 
 ## Layout
 

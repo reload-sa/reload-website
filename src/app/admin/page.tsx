@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/shell";
 import { parseDeskState, type DeskQuery } from "@/components/admin/desk-state";
 import { AdminMfaGate } from "@/components/admin-mfa-gate";
 import { AdminNoAccess } from "@/components/admin/no-access";
 import { createClient } from "@/lib/supabase/server";
 import { ADMIN_REQUIRE_MFA } from "@/lib/admin-access";
+import { isOpen } from "@/lib/areas";
+
+// The host's settings say whether the desk is open, when the app runs (src/lib/areas.ts).
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Reload · Team desk",
@@ -13,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (!isOpen("team")) notFound();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/admin/login");

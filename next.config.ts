@@ -1,5 +1,17 @@
 import type { NextConfig } from "next";
 
+// Reload is a CRM product for companies since 2026-12-24. The pages for online
+// stores are gone for good (308), so search engines drop them. Prices, questions
+// and "how it works" are sections of the homepage now; 307, because browsers
+// keep a 308 for ever and such a page may come back.
+const HOME_SECTIONS = { pricing: "#book", faq: "#faq", "how-it-works": "#how" };
+// The address printed on every event QR code, and the sign-up page it opened
+// before. The form hands "from" on, so the team desk can tell an event's
+// requests from the others. In the language chosen on the site, else the phone's.
+const FORMS = { "/qr": "?from=event#book", "/interest": "#book", "/signup": "#book" };
+const LANGUAGE = "relod-language"; // LOCALE_COOKIE in src/lib/locale-server.ts
+const REMOVED = ["commerce", "guides", "solutions", "tools", "return-policy-template"];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The sales app homepage is static HTML in public/site (2026-12-22). These
@@ -18,14 +30,42 @@ const nextConfig: NextConfig = {
     return [
       // "/ar" served the previous homepage. Not permanent, so a rollback applies at once.
       { source: "/ar", destination: "/", permanent: false },
-      // The address printed on every event QR code. Not permanent (307), so
-      // browsers don't cache it: point it somewhere new and the printed codes
-      // follow.
-      { source: "/qr", destination: "/interest", permanent: false },
-      // Short public links resolve to the Arabic default, like "/".
-      { source: "/pricing", destination: "/ar/pricing", permanent: true },
-      { source: "/faq", destination: "/ar/faq", permanent: true },
-      { source: "/how-it-works", destination: "/ar/how-it-works", permanent: true },
+      // Arabic pages have no language in their address, like the homepage.
+      { source: "/ar/:page(privacy|terms)", destination: "/:page", permanent: false },
+      // Not permanent (307), so browsers don't cache it: point it somewhere new
+      // and the printed codes follow.
+      ...Object.entries(FORMS).flatMap(([source, form]) => [
+        { source, has: [{ type: "cookie" as const, key: LANGUAGE, value: "en" }], destination: `/en${form}`, permanent: false },
+        {
+          source,
+          missing: [
+            { type: "cookie" as const, key: LANGUAGE, value: "ar" },
+            { type: "header" as const, key: "accept-language", value: ".*ar.*" },
+          ],
+          destination: `/en${form}`,
+          permanent: false,
+        },
+        { source, destination: `/${form}`, permanent: false },
+      ]),
+      ...Object.entries(HOME_SECTIONS).flatMap(([page, section]) => [
+        { source: `/${page}`, destination: `/${section}`, permanent: false },
+        { source: `/ar/${page}`, destination: `/${section}`, permanent: false },
+        { source: `/en/${page}`, destination: `/en${section}`, permanent: false },
+      ]),
+      ...REMOVED.flatMap((page) => [
+        { source: `/ar/${page}/:rest*`, destination: "/", permanent: true },
+        { source: `/en/${page}/:rest*`, destination: "/en", permanent: true },
+      ]),
+      { source: "/commerce", destination: "/", permanent: true },
+      { source: "/return/:rest*", destination: "/", permanent: true },
+      // Store screens of the workspace, still linked from old messages. WhatsApp
+      // campaigns, and the inbox that shows their replies, are still there: off
+      // the menu until it is decided what becomes of them.
+      {
+        source: "/app/:page(billing|cases|knowledge|policies|reports|shipping)/:rest*",
+        destination: "/app",
+        permanent: false,
+      },
     ];
   },
 };

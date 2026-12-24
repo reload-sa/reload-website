@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
-import { PrivacyPage } from "@/views/legal";
+import { LegalPage, legalMetadata } from "@/views/legal";
+
+export const metadata = legalMetadata("privacy", "ar");
 
 export default function Page() {
-  return <PrivacyPage />;
+  return <LegalPage page="privacy" locale="ar" />;
 }
-
-export const metadata: Metadata = {
-  title: "Reload privacy policy",
-  description: "How Reload handles store information and customer data.",
-  alternates: { canonical: "https://www.reload.sa/privacy" },
-  robots: { index: true, follow: true },
-};

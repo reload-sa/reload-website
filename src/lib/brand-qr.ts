@@ -13,9 +13,10 @@ import { MARK_PATHS, MARK_VIEWBOX } from "@/components/reload-logo";
  * glow. Contrast is what makes a code scan on a cheap phone in a dim hall.
  */
 
-/** The printed address. It forwards to the sign-up form (see next.config.ts),
- *  so the destination can change later without reprinting a single code. */
-export const EVENT_QR_URL = "https://reload.sa/qr";
+/** The printed address. It forwards to the demo request form (see next.config.ts),
+ *  so the destination can change later without reprinting a single code. With
+ *  www: that is where this site answers. Earlier codes have reload.sa/qr. */
+export const EVENT_QR_URL = "https://www.reload.sa/qr";
 
 export const INK = "#0f0f12";
 export const PAPER = "#ffffff";

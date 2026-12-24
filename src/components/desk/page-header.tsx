@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * you are.
  *
  * The sentence under the title carries one highlighted phrase (<Key>): the
- * part a new merchant should take away if they read nothing else. "New here?"
+ * part a new person should take away if they read nothing else. "New here?"
  * opens a short plain-language note on what the page is for.
  */
 

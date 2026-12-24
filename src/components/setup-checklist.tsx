@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /*
- * Everything a new merchant has to do, in order, on one card. Each step says
+ * Everything a new company has to do, in order, on one card. Each step says
  * what it is for in one line and where it stands; opening it shows why it
  * matters and one button. Finished steps tick green and fold. The same card
- * shrinks to a single "finish setup" bar once the store is live.
+ * shrinks to a single "finish setup" bar once most of it is done.
  */
 
 export type SetupStep = {
@@ -28,10 +28,14 @@ export type SetupStep = {
   cta: string;
   href: string;
   external?: boolean;
-  minutes: number;
+  /** Left out when the step is not the company's alone: nobody can say how long it takes. */
+  minutes?: number;
   /** Why it can't be started yet, if it depends on an earlier step. */
   locked?: string;
 };
+
+/** دقيقة، دقيقتان، 3 دقائق، 11 دقيقة. */
+const arabicMinutes = (n: number) => (n === 1 ? "دقيقة" : n === 2 ? "دقيقتان" : n <= 10 ? `${n} دقائق` : `${n} دقيقة`);
 
 export function SetupChecklist({ steps, compact = false }: { steps: SetupStep[]; compact?: boolean }) {
   const { t } = useLanguage();
@@ -39,7 +43,8 @@ export function SetupChecklist({ steps, compact = false }: { steps: SetupStep[];
   const next = steps.find((step) => !step.done && !step.locked) ?? steps.find((step) => !step.done);
   const [openId, setOpenId] = useState<string | null>(next?.id ?? null);
   const [expanded, setExpanded] = useState(!compact);
-  const minutesLeft = steps.filter((step) => !step.done).reduce((sum, step) => sum + step.minutes, 0);
+  const left = steps.filter((step) => !step.done);
+  const minutesLeft = left.every((step) => step.minutes) ? left.reduce((sum, step) => sum + (step.minutes ?? 0), 0) : 0;
 
   // When a step gets done elsewhere, move on to the next one.
   useEffect(() => { setOpenId(next?.id ?? null); }, [next?.id]);
@@ -56,7 +61,7 @@ export function SetupChecklist({ steps, compact = false }: { steps: SetupStep[];
           </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
             {t(`${doneCount} of ${steps.length} done`, `${doneCount} من ${steps.length} مكتملة`)}
-            {minutesLeft > 0 && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{t(`about ${minutesLeft} min left`, `باقي ${minutesLeft} دقيقة تقريبًا`)}</span></>}
+            {minutesLeft > 0 && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{t(`about ${minutesLeft} min left`, `باقي ${arabicMinutes(minutesLeft)} تقريبًا`)}</span></>}
           </p>
         </div>
         {compact && next && (
@@ -94,7 +99,7 @@ export function SetupChecklist({ steps, compact = false }: { steps: SetupStep[];
                         <span className={cn("block text-[15px] font-semibold tracking-tight transition-colors duration-300", step.done && "text-foreground/75")}>{step.title}</span>
                         <span className={cn("mt-0.5 block text-xs leading-5", step.done ? "text-eligible" : "text-muted-foreground")}>{step.status}</span>
                       </span>
-                      {!step.done && (
+                      {!step.done && (isNext || step.minutes) && (
                         <span className={cn("hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-flex", isNext ? "bg-foreground text-background" : "bg-muted text-muted-foreground")}>
                           {isNext ? t("Next", "التالي") : t(`${step.minutes} min`, `${step.minutes} د`)}
                         </span>
@@ -116,7 +121,7 @@ export function SetupChecklist({ steps, compact = false }: { steps: SetupStep[];
                                   </Link>
                                 </Button>
                               )}
-                              {!step.done && !step.locked && <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Clock className="size-3.5" />{t(`About ${step.minutes} min`, `${step.minutes} دقيقة تقريبًا`)}</span>}
+                              {!step.done && !step.locked && step.minutes && <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Clock className="size-3.5" />{t(`About ${step.minutes} min`, `${arabicMinutes(step.minutes)} تقريبًا`)}</span>}
                             </div>
                           </div>
                         </motion.div>

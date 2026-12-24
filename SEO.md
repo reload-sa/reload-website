@@ -1,5 +1,20 @@
 # Reload SEO tracker
 
+## CRM for companies, 24 December 2026
+
+Founder's decision; it replaces every decision below about stores, prices, guides, tools and the Salla wording.
+
+- **Indexable pages: `/`, `/en`.** The privacy policy and the terms (`/privacy`, `/terms` in Arabic, `/en/privacy`, `/en/terms`) are drafts until their legal review: `noindex`, not in the sitemap (`src/lib/legal.ts`). 46 of the 50 addresses in the sitemap are gone: pricing, FAQ, how it works, commerce, solutions, guides, tools and policy templates, in both languages.
+- The store pages answer 308 to the homepage in their language; prices, FAQ and how it works answer 307 to its sections (`#book`, `#faq`, `#how`). Search engines should drop the old pages; expect the traffic of the guides and tools to go, on purpose: it was store traffic.
+- Title, description, share image (`/brand/og-ar.png`), manifest and `/llms.txt` say what the product is now.
+- `node scripts/check-public-seo.mjs` checks every old address, the sitemap, robots, llms.txt and that the homepage says nothing of stores.
+- **After publishing:** `node scripts/indexnow.mjs`, the new sitemap in Search Console, and a look at "Page with redirect" there after two weeks. IndexNow sends only what is in the sitemap, so the old addresses are found by their redirects.
+- `/privacy` and `/terms` were English only; now they are Arabic, and English moved under `/en`. Where the old address is written down as the English policy (listings of the app at other companies), change it to `/en/privacy`.
+- **A marketing website only.** The one action is "Request a demo" / «اطلب ديمو». `/auth`, `/signup` and `/app` answer 307 to the form, `/admin` answers 404.
+- **No tag manager, analytics or ad tags.** Google Tag Manager is gone with what it loaded. Visits, countries and pages are counted by the host; searches in Search Console. The events in the older notes below no longer exist.
+- The printed event code (`/qr`) and `/interest` lead to the homepage's form in the language chosen on the site, else the phone's, as before.
+- Not done: keyword work for CRM phrases.
+
 Updated: 2026-10-18. Status: released to main on 2026-10-18 (owner-approved). After each deploy run `node scripts/indexnow.mjs`. Update this file whenever search-facing routes, content, metadata, tracking or indexing change. GEO.md tracks AI-search decisions.
 
 ## Approved decisions
