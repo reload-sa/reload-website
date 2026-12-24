@@ -24,6 +24,7 @@ This repository also has an earlier copy of the platform's workspace (`/app`, `/
 - `POST /api/demo-request` sends it to `DEMO_TO_EMAIL` (info@reload.sa), with the subject `Reload demo request: <company>`, or `Reload demo request (event): <company>` when it came by an event's code. The first line says where it came from. Answering that e-mail writes to the person who asked.
 - It is also kept in the list of leads. The list gets four seconds: when it is slow or down, the e-mail goes without it (`saved: false` in the answer).
 - The page says "We got your request. The Reload team will contact you to arrange the demo" only when the mail server took the e-mail. Otherwise it says that the request was not sent, keeps what was written, and gives the address to write to.
+- At most 40 requests a minute and 200 an hour go to the mailbox, from all visitors together (`DEMO_REQUESTS_PER_MINUTE`; an hour has five times that), so that a program cannot fill it. Beyond that a request is kept in the list, and the page says that it was not sent.
 - A request makes no account and opens nothing.
 - **Event codes** have `https://www.reload.sa/qr`, which leads to the form with `?from=event`. Codes made before this change have `https://reload.sa/qr`: they need the address without www to lead to this site.
 
@@ -53,6 +54,7 @@ By Reload's team, by hand, on the product platform: an account for the company's
 | `/commerce`, and `commerce`, `solutions/*`, `guides/*`, `tools/*`, `return-policy-template/*` under `/ar` and `/en` | the homepage in that language, 308 |
 | `/return` and what is under it | the homepage, 308 |
 | `/qr` (printed on event codes), `/interest` | the homepage's form in the language chosen on the site, else the phone's; 307 so that it can move again. `/qr` adds `?from=event`, and the request is marked as one from an event, also after a change of language |
+| `/brand/reload-share-ar.png`, `-en.png` | the site's share pictures of today, 307: pages of the product platform still name the old ones |
 | `/ar/privacy`, `/ar/terms` | `/privacy`, `/terms`: Arabic has the plain address, English is under `/en`, like the homepage |
 | `/app/billing`, `cases`, `knowledge`, `policies`, `reports`, `shipping` | `/app`, 307, and from there to the form while that area is closed |
 

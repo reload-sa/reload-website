@@ -18,7 +18,7 @@ import { join } from "node:path";
 import test, { after, before, beforeEach } from "node:test";
 
 const ROOT = join(import.meta.dirname, "../..");
-const [DATABASE, MAIL, SITE, TEAM] = [56390, 56391, 56402, 56403];
+const [DATABASE, MAIL, SITE, TEAM, BUSY] = [56390, 56391, 56402, 56403, 56404];
 const ORIGIN = `http://localhost:${SITE}`;
 const MAILBOX = { user: "website@mail.example", pass: "made up for this test" };
 /** What the host sets when the app starts. No area is open there (src/lib/areas.ts). */
@@ -126,8 +126,8 @@ const start = async (port, settings) => {
 };
 before(async () => {
   await Promise.all([[database, DATABASE], [mailbox, MAIL]].map(([server, port]) => new Promise((resolve) => server.listen(port, "127.0.0.1", resolve))));
-  // The second one has the team's desk open and no mailbox.
-  await Promise.all([start(SITE, { ...HOST, ...SMTP }), start(TEAM, { ...HOST, RELOAD_OPEN_AREAS: "team" })]);
+  // The second one has the team's desk open and no mailbox, the third a mailbox that is soon full.
+  await Promise.all([start(SITE, { ...HOST, ...SMTP }), start(TEAM, { ...HOST, RELOAD_OPEN_AREAS: "team" }), start(BUSY, { ...HOST, ...SMTP, DEMO_REQUESTS_PER_MINUTE: "2" })]);
 });
 after(() => {
   for (const app of apps) app.kill("SIGKILL");
@@ -301,6 +301,15 @@ test("what is no request is refused, and nothing is sent", async () => {
   assert.deepEqual(await post({ website: "https://spam.example" }), { status: 200, ok: true });
   assert.deepEqual([box, asked], [[], []]);
   for (const [origin, host] of [[ORIGIN, new URL(ORIGIN).host], ["https://www.reload.sa", "www.reload.sa"], ["https://reload.sa", "www.reload.sa"]]) assert.equal((await post({}, { headers: { origin, host } })).status, 200, origin);
+});
+
+test("a program cannot fill the team's mailbox: beyond the ceiling a request is kept, and the page says that it was not sent", async () => {
+  for (const status of [200, 200, 503, 503]) assert.equal((await post({}, { port: BUSY })).status, status);
+  assert.deepEqual(await post({}, { port: BUSY }), { status: 503, error: "email_unavailable", saved: true });
+  assert.equal(box.length, 2);
+  // What is no request does not use it up, and neither does another app.
+  assert.equal((await post({ phone: "12" }, { port: BUSY })).status, 400);
+  assert.equal((await post({})).status, 200);
 });
 
 test("an e-mail that nobody took is not called sent, and the request is kept", async () => {

@@ -75,6 +75,8 @@ for (const page of [
   await leads(`/en/${page}`, 308, "/en");
 }
 await leads("/commerce", 308, "/");
+// Pages of the product platform still name the share pictures that this site had.
+for (const lang of ["ar", "en"]) await leads(`/brand/reload-share-${lang}.png`, 307, `/brand/og-${lang}.png`);
 await leads("/return", 308, "/");
 await leads("/return/details", 308, "/");
 await leads("/return?store=RL-0123456789", 308, "/?store=RL-0123456789");

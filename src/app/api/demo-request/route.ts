@@ -1,5 +1,6 @@
 import { createClient as createAdmin } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
+import { ceiling } from "@/lib/demo-ceiling";
 
 export const runtime = "nodejs";
 
@@ -17,6 +18,14 @@ const text = (value: unknown, max: number) =>
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/**
+ * Keeps a program from filling the team's mailbox. One ceiling for all visitors
+ * together: the guests of an event share one network, and a limit per network
+ * would turn real requests away.
+ */
+const perMinute = Number(process.env.DEMO_REQUESTS_PER_MINUTE);
+const mailboxHasRoom = ceiling(perMinute > 0 ? perMinute : 40);
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -120,6 +129,10 @@ export async function POST(request: Request) {
 
   if (!smtpUser || !smtpPass || !from) {
     console.error("[/api/demo-request] Zoho SMTP is not configured.");
+    return Response.json({ error: "email_unavailable", saved }, { status: 503 });
+  }
+  if (!mailboxHasRoom()) {
+    console.error("[/api/demo-request] Too many requests in a short time: this one was not emailed.");
     return Response.json({ error: "email_unavailable", saved }, { status: 503 });
   }
 

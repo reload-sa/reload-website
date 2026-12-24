@@ -12,6 +12,7 @@ Founder's decision; it replaces every decision below about stores, prices, guide
 - `/privacy` and `/terms` were English only; now they are Arabic, and English moved under `/en`. Where the old address is written down as the English policy (listings of the app at other companies), change it to `/en/privacy`.
 - **A marketing website only.** The one action is "Request a demo" / «اطلب ديمو». `/auth`, `/signup` and `/app` answer 307 to the form, `/admin` answers 404.
 - **No tag manager, analytics or ad tags.** Google Tag Manager is gone with what it loaded. Visits, countries and pages are counted by the host; searches in Search Console. The events in the older notes below no longer exist.
+- The store product's share pictures (`/brand/reload-share-ar.png`, `-en.png`) lead to today's, 307.
 - The printed event code (`/qr`) and `/interest` lead to the homepage's form in the language chosen on the site, else the phone's, as before.
 - Not done: keyword work for CRM phrases.
 

@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
       ]),
       { source: "/commerce", destination: "/", permanent: true },
       { source: "/return/:rest*", destination: "/", permanent: true },
+      // The share pictures of the store product, still named by pages of the product platform.
+      { source: "/brand/reload-share-:locale(ar|en).png", destination: "/brand/og-:locale.png", permanent: false },
       // Store screens of the workspace, still linked from old messages. WhatsApp
       // campaigns, and the inbox that shows their replies, are still there: off
       // the menu until it is decided what becomes of them.
