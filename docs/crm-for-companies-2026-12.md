@@ -24,11 +24,15 @@ This repository also has an earlier copy of the platform's workspace (`/app`, `/
 - `POST /api/demo-request` sends it to `DEMO_TO_EMAIL` (info@reload.sa), with the subject `Reload demo request: <company>`, or `Reload demo request (event): <company>` when it came by an event's code. The first line says where it came from. Answering that e-mail writes to the person who asked.
 - It is also kept in the list of leads. The list gets four seconds: when it is slow or down, the e-mail goes without it (`saved: false` in the answer).
 - The page says "We got your request. The Reload team will contact you to arrange the demo" only when the mail server took the e-mail. Otherwise it says that the request was not sent, keeps what was written, and gives the address to write to.
+- **The visitor gets a confirmation by email** (`src/lib/demo-confirmation.ts`), in the language of the page: the request arrived, the team will be in touch, and a reply reaches the team. It has no link to a demo or an account, because the team arranges both.
+  - It goes out through Resend from `demo@mail.reload.sa`, not through the team's mailbox, so that mail to visitors can never hold up the requests.
+  - It needs `mail.reload.sa` verified at Resend (the DNS records that Resend shows for it) and, on the website's host, `RESEND_API_KEY`: a key of the same account that may only send. Without the key nothing is sent to visitors, and everything else works; the privacy policy speaks of the confirmation, so publish the two together.
+  - Anybody can type anybody's address. So the words are fixed and advertise nothing, an address gets one confirmation in 24 hours (a try that failed counts too; capitals, "+something" and Gmail's dots make no new address), and there are at most 20 a day, counted from the app's last start (`DEMO_CONFIRMATIONS_PER_DAY`; 0 switches them off). Requests themselves are never refused for this.
 - At most 40 requests a minute and 200 an hour go to the mailbox, from all visitors together (`DEMO_REQUESTS_PER_MINUTE`; an hour has five times that), so that a program cannot fill it. Beyond that a request is kept in the list, and the page says that it was not sent.
 - A request makes no account and opens nothing.
 - **Event codes** have `https://www.reload.sa/qr`, which leads to the form with `?from=event`. Codes made before this change have `https://reload.sa/qr`: they need the address without www to lead to this site.
 
-What only the live site can show: that a request really arrives in the mailbox.
+What only the live site can show: that a request really arrives in the mailbox (it did on 24 December 2026), and that a confirmation arrives at the visitor's.
 
 ## The two closed areas
 

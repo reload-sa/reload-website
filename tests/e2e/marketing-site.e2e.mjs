@@ -1,8 +1,9 @@
 // The marketing website end to end: the built app, started with the settings of
-// its host, and driven in WebKit and Chromium. The mailbox's server and the
-// database are stand-ins in this process: a request is really sent, over SMTP,
-// to a server that keeps it here. Nothing reaches a real mailbox, and what the
-// pages ask of other hosts is cut, or, for the homepage's own scripts, only read.
+// its host, and driven in WebKit and Chromium. The mailbox's server, the service
+// that writes to visitors and the database are stand-ins in this process: a
+// request is really sent, over SMTP, to a server that keeps it here. Nothing
+// reaches a real mailbox. What the pages ask of other hosts is cut, or, for the
+// homepage's own scripts, only read.
 //
 //   npx next build --webpack && PLAYWRIGHT=<folder that has playwright installed> node --test tests/e2e/marketing-site.e2e.mjs
 //
@@ -18,7 +19,7 @@ import { join } from "node:path";
 import test, { after, before, beforeEach } from "node:test";
 
 const ROOT = join(import.meta.dirname, "../..");
-const [DATABASE, MAIL, SITE, TEAM, BUSY] = [56390, 56391, 56402, 56403, 56404];
+const [DATABASE, MAIL, RESEND, SITE, TEAM, BUSY] = [56390, 56391, 56392, 56402, 56403, 56404];
 const ORIGIN = `http://localhost:${SITE}`;
 const MAILBOX = { user: "website@mail.example", pass: "made up for this test" };
 /** What the host sets when the app starts. No area is open there (src/lib/areas.ts). */
@@ -111,6 +112,25 @@ const database = createServer(async (request, response) => {
   return request.url.startsWith("/rest/v1/leads") ? answer(201) : answer(401, { message: "no session" });
 });
 
+/* ------------------- the stand-in for the service that writes to visitors */
+
+let written = [];
+let service = "works"; // or "refuses", "silent"
+const resend = createServer(async (request, response) => {
+  let body = "";
+  for await (const chunk of request) body += chunk;
+  written.push({ method: request.method, path: request.url, key: request.headers.authorization, once: request.headers["idempotency-key"], ...JSON.parse(body) });
+  if (service === "silent") return;
+  const [status, answer] = service === "refuses" ? [403, { name: "restricted_api_key" }] : [200, { id: "1" }];
+  response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(answer));
+});
+/** It goes out after the answer to the visitor, so: what was written to this address within a second. */
+const writtenTo = async (address, enough = 1) => {
+  const found = () => written.filter(({ to }) => to.some((one) => one.toLowerCase().startsWith(address)));
+  for (let tries = 0; tries < 20 && found().length < enough; tries += 1) await new Promise((resolve) => setTimeout(resolve, 50));
+  return found();
+};
+
 /* ------------------------------------------------------------------ the app */
 
 const apps = [];
@@ -125,18 +145,20 @@ const start = async (port, settings) => {
   }
 };
 before(async () => {
-  await Promise.all([[database, DATABASE], [mailbox, MAIL]].map(([server, port]) => new Promise((resolve) => server.listen(port, "127.0.0.1", resolve))));
+  await Promise.all([[database, DATABASE], [mailbox, MAIL], [resend, RESEND]].map(([server, port]) => new Promise((resolve) => server.listen(port, "127.0.0.1", resolve))));
   // The second one has the team's desk open and no mailbox, the third a mailbox that is soon full.
-  await Promise.all([start(SITE, { ...HOST, ...SMTP }), start(TEAM, { ...HOST, RELOAD_OPEN_AREAS: "team" }), start(BUSY, { ...HOST, ...SMTP, DEMO_REQUESTS_PER_MINUTE: "2" })]);
+  await Promise.all([start(SITE, { ...HOST, ...SMTP, RESEND_API_KEY: "made up for this test", RESEND_BASE_URL: `http://127.0.0.1:${RESEND}` }), start(TEAM, { ...HOST, RELOAD_OPEN_AREAS: "team" }), start(BUSY, { ...HOST, ...SMTP, DEMO_REQUESTS_PER_MINUTE: "2" })]);
 });
 after(() => {
   for (const app of apps) app.kill("SIGKILL");
   database.closeAllConnections();
   database.close();
   mailbox.close();
+  resend.closeAllConnections();
+  resend.close();
 });
 beforeEach(() => {
-  [box, asked, postman, databaseDown] = [[], [], "works", false];
+  [box, asked, written, postman, databaseDown, service] = [[], [], [], "works", false, "works"];
 });
 
 /** One plain request; a browser's own fetch would follow redirects and forbid some of these headers. */
@@ -329,6 +351,48 @@ test("an e-mail that nobody took is not called sent, and the request is kept", a
     assert.ok(Date.now() - since < 9_000, "the page gives up after 30 seconds");
     assert.equal(box.length, 1);
   }
+});
+
+/* ------------------------------------------------ the visitor's confirmation */
+
+test("the visitor gets a confirmation in the language of the page, and nothing in it is what somebody typed", async () => {
+  for (const [lang, email, from, subject] of [["ar", "noura@example.com", "ريلود <demo@mail.reload.sa>", "وصلنا طلبك للديمو"], ["en", "adam@example.com", "Reload <demo@mail.reload.sa>", "We got your demo request"]]) {
+    assert.equal((await post({ lang, email, name: "https://evil.example", company: "WIN A PRIZE" })).status, 200);
+    const [letter, ...more] = await writtenTo(email);
+    assert.deepEqual(more, []);
+    assert.deepEqual([letter.method, letter.path, letter.key, letter.to, letter.from, letter.reply_to, letter.subject], ["POST", "/emails", "Bearer made up for this test", [email], from, "info@reload.sa", subject]);
+    assert.match(letter.once, /^demo-request\/[0-9a-f]{64}$/);
+    assert.deepEqual(letter.headers, { "Auto-Submitted": "auto-generated" });
+    assert.doesNotMatch(letter.html + letter.text, /evil|PRIZE|0500000000/);
+    assert.doesNotMatch(letter.text, WAY_IN);
+    assert.doesNotMatch(letter.text, STORE_WORDS);
+  }
+  // The team's own e-mail is untouched by it.
+  assert.deepEqual(box.map(({ to }) => to), [["info@reload.sa"], ["info@reload.sa"]]);
+});
+
+test("a mailbox is written to once a day, however its address is spelled, and the team still reads every request", async () => {
+  for (const email of ["omar@example.com", "Omar@Example.com", "omar+2@example.com"]) assert.equal((await post({ email })).status, 200, email);
+  assert.deepEqual((await writtenTo("omar", 2)).map(({ to }) => to), [["omar@example.com"]]);
+  assert.equal(box.length, 3);
+});
+
+test("a confirmation that does not go out changes nothing for the visitor, and a request that failed gets none", async () => {
+  for (const [trouble, email] of [["refuses", "huda@example.com"], ["silent", "badr@example.com"]]) {
+    [service, box] = [trouble, []];
+    const since = Date.now();
+    assert.deepEqual(await post({ email }), { status: 200, ok: true, saved: true }, trouble);
+    assert.ok(Date.now() - since < 3_000, "nobody waits for it");
+    assert.equal((await writtenTo(email)).length, 1);
+    assert.equal(box.length, 1);
+  }
+  [service, postman] = ["works", "refuses"];
+  assert.equal((await post({ email: "lina@example.com" })).status, 502);
+  assert.deepEqual(await writtenTo("lina@example.com"), []);
+  // Two addresses in the field are none that anybody should write to.
+  postman = "works";
+  assert.equal((await post({ email: "lina@example.com,other@example.com" })).status, 200);
+  assert.deepEqual(await writtenTo("lina@example.com"), []);
 });
 
 /* --------------------------------------------------------- in real browsers */

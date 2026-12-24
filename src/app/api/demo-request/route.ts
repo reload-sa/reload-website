@@ -1,13 +1,16 @@
 import { createClient as createAdmin } from "@supabase/supabase-js";
+import { after } from "next/server";
 import nodemailer from "nodemailer";
 import { ceiling } from "@/lib/demo-ceiling";
+import { confirmDemoRequest } from "@/lib/demo-confirmation";
 
 export const runtime = "nodejs";
 
 /*
  * Homepage "Request a demo" form. Emails the request through Zoho Mail SMTP to
  * DEMO_TO_EMAIL (default info@reload.sa), where the team answers it, and saves
- * it as a lead. It makes no account and opens nothing. Same-site posts only.
+ * it as a lead. The visitor gets a confirmation (src/lib/demo-confirmation.ts).
+ * It makes no account and opens nothing. Same-site posts only.
  * The lead is retained if email delivery fails, but the request returns an
  * error so the browser does not claim that the email was delivered.
  */
@@ -136,6 +139,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "email_unavailable", saved }, { status: 503 });
   }
 
+  const onePlainAddress = /^[^\s@,;<>"]+@[^\s@,;<>"]+$/.test(email);
   const kind = event ? "Reload demo request (event)" : "Reload demo request";
   const rows: [string, string][] = [
     ["Came from", event ? "The QR code of an event" : "The website"],
@@ -166,7 +170,7 @@ export async function POST(request: Request) {
       from,
       to,
       // "Reply" writes to the person who asked, not to the mailbox that sent this.
-      ...(/^[^\s@,;<>"]+@[^\s@,;<>"]+$/.test(email) && { replyTo: { name, address: email } }),
+      ...(onePlainAddress && { replyTo: { name, address: email } }),
       subject: `${kind}: ${company}`,
       text: textBody,
       html,
@@ -181,5 +185,7 @@ export async function POST(request: Request) {
     console.error("[/api/demo-request] Zoho SMTP delivery failed:", message);
     return Response.json({ error: "email_delivery_failed", saved }, { status: 502 });
   }
+  // After the answer: the visitor does not wait for it, and it cannot make an error of a request that arrived.
+  if (onePlainAddress) after(() => confirmDemoRequest(email, lang, to));
   return Response.json({ ok: true, saved });
 }

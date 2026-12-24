@@ -67,7 +67,7 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind. GSAP + Lenis on the sales
 Where the main pieces are:
 
 - `src/views/sales-home/`: the sales homepage (`sales-home.tsx`), its copy (`content.json`, Arabic and English) and styles (`sales-home.css` is the designer's CSS scoped under `.rl-home`; `sales-home-brand.css` holds our hero and stats-card adjustments).
-- `src/app/api/demo-request/route.ts`: demo form (validation, honeypot, lead insert, email to the team).
+- `src/app/api/demo-request/route.ts`: demo form (validation, honeypot, lead insert, email to the team). `src/lib/demo-confirmation.ts`: the visitor's confirmation.
 - `src/lib/areas.ts`, `src/proxy.ts`: the areas that the website keeps closed (`/app`, `/auth`, `/admin`).
 - `src/components/sales-schema.tsx`: Organization, founders, WebSite, WebPage and FAQPage JSON-LD.
 - `src/lib/public-site.ts`: homepage address, SEO copy and metadata.

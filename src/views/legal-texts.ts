@@ -35,7 +35,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "الموقع وطلب الديمو",
           body: [[
-            "نموذج «اطلب ديمو»: الاسم، وبريد العمل، والمنصب، واسم الشركة، ورقم الجوال، ونظام الـCRM الذي تستخدمه شركتك، ولغة الصفحة، وهل وصلت من رمز فعالية. نرسلها إلى بريد فريقنا ونحفظ نسخة في قائمة الطلبات، ليتواصل معك الفريق ويحدد موعد الديمو. الاسم والبريد والمنصب والشركة ورقم الجوال مطلوبة، ومن دونها لا يُرسل الطلب.",
+            "نموذج «اطلب ديمو»: الاسم، وبريد العمل، والمنصب، واسم الشركة، ورقم الجوال، ونظام الـCRM الذي تستخدمه شركتك، ولغة الصفحة، وهل وصلت من رمز فعالية. نرسلها إلى بريد فريقنا ونحفظ نسخة في قائمة الطلبات، ليتواصل معك الفريق ويحدد موعد الديمو. وقد نرسل إلى بريدك تأكيدًا بوصول الطلب. الاسم والبريد والمنصب والشركة ورقم الجوال مطلوبة، ومن دونها لا يُرسل الطلب.",
             "الطلب لا ينشئ حسابًا ولا يفعّل المنتج. إذا قررت شركتك استخدام ريلود، يجهّز فريقنا دخولها معها.",
             "السجلات التقنية: تسجّل شركة الاستضافة وقت كل زيارة وصفحتها والدولة، وتعدّ الزوار بعنوان الإنترنت (IP)، لتشغيل الموقع وحمايته.",
           ]],
@@ -88,6 +88,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Supabase: قاعدة بياناتنا، وفيها طلبات الديمو، وحسابات الشركات وموظفيها، وسجل العمليات، وربط Zoho.",
             "CranL: تشغيل الموقع وتطبيق الموظف.",
             "ElevenLabs وOpenAI: تحويل الصوت إلى نص، وفهم الطلب.",
+            "Resend: إرسال تأكيد طلب الديمو إلى بريدك. تقول إنها تحتفظ ببيانات الرسائل 30 يومًا.",
           ]],
         },
         {
@@ -102,7 +103,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "داخل المملكة العربية السعودية: خادم تطبيق الموظف في الرياض. وتبقى سجلات الـCRM نفسها في Zoho الخاص بشركتك، ونربط اليوم بمركز بيانات Zoho السعودي فقط.",
             "خارج المملكة: قاعدة بيانات طلبات الديمو، والحسابات التي أُنشئت من الموقع سابقًا، ورقم واتساب السابق، في سنغافورة. وصندوق بريد فريقنا في مركز بيانات Zoho في الولايات المتحدة (zoho.com). وخادم الموقع في هولندا. وقاعدة بيانات تطبيق الموظف، وهو اليوم في مرحلة تجريبية، في إيرلندا، وفيها سجل العمليات، وقد يظهر فيه اسم الصفقة واسم حساب العميل.",
             "وخارج المملكة أيضًا ElevenLabs وOpenAI: تقول ElevenLabs إنها تخزّن البيانات في الولايات المتحدة، وقد تعالجها فيها أو في الاتحاد الأوروبي أو سنغافورة. وتعالجها OpenAI في الولايات المتحدة ودول أخرى.",
-            "وقد تُعالج خارج المملكة كذلك بيانات رقم واتساب السابق لدى Meta وOllama وResend، وما تجمعه أدوات Google وSnapchat وTikTok في النسخة التجريبية من تطبيق الموظف. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
+            "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد، وبيانات رقم واتساب السابق لدى Meta وOllama وResend، وما تجمعه أدوات Google وSnapchat وTikTok في النسخة التجريبية من تطبيق الموظف. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
           ]],
         },
         {
@@ -161,7 +162,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "The website and demo requests",
           body: [[
-            "The “Request a demo” form: name, work email, job title, company, mobile number, the CRM your company uses, the language of the page, and whether you came by an event's code. We send it to our team's mailbox and keep a copy in our list of requests, so that the team can contact you and arrange the demo. The name, email, job title, company and mobile number are required: without them the request cannot be sent.",
+            "The “Request a demo” form: name, work email, job title, company, mobile number, the CRM your company uses, the language of the page, and whether you came by an event's code. We send it to our team's mailbox and keep a copy in our list of requests, so that the team can contact you and arrange the demo. We may send you an email confirming that the request arrived. The name, email, job title, company and mobile number are required: without them the request cannot be sent.",
             "A request makes no account and activates nothing. If your company decides to use Reload, our team sets up its access together with it.",
             "Technical logs: the hosting company records the time, page and country of each visit, and counts visitors by IP address, to run and protect the site.",
           ]],
@@ -214,6 +215,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Supabase: our database, with the demo requests, the accounts of companies and their employees, the activity log and the Zoho connection.",
             "CranL: runs the site and the rep's app.",
             "ElevenLabs and OpenAI: turn speech into text and understand the request.",
+            "Resend: sends the confirmation of a demo request to your email. It states that it keeps email data for 30 days.",
           ]],
         },
         {
@@ -228,7 +230,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Inside Saudi Arabia: the server of the rep's app, in Riyadh. The CRM records themselves stay in your company's Zoho, and today we connect to Zoho's Saudi data centre only.",
             "Outside Saudi Arabia: the database of demo requests, of the accounts made on the website earlier and of the earlier WhatsApp number, in Singapore; our team's mailbox, in Zoho's data centre in the United States (zoho.com); the site's server, in the Netherlands; and the database of the rep's app, which is in a trial phase today, in Ireland. That one holds the activity log, in which a deal's name and its client account's name can appear.",
             "Also outside Saudi Arabia: ElevenLabs states that it stores data in the United States and may process it there, in the European Union or in Singapore. OpenAI processes data in the United States and in other countries.",
-            "Data of the earlier WhatsApp number may be processed outside Saudi Arabia too, by Meta, Ollama and Resend, and so may what the tools of Google, Snapchat and TikTok collect in the trial version of the rep's app. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
+            "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation. The same goes for the data of the earlier WhatsApp number, with Meta, Ollama and Resend, and for what the tools of Google, Snapchat and TikTok collect in the trial version of the rep's app. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
           ]],
         },
         {

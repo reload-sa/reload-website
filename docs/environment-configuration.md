@@ -27,7 +27,7 @@ System values such as SUPABASE_DB_URL, SUPABASE_JWKS, SUPABASE_PUBLISHABLE_KEYS 
 | Salla, Meta, Ollama, Resend OTP, app URL and crypto secrets | Supabase Edge Function secrets |
 | Resend SMTP host/user/password/sender | Hosted Supabase Auth SMTP settings, separately |
 | Google OAuth client secret | Hosted Supabase Auth provider settings |
-| `ZOHO_SMTP_*`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`, `DEMO_REQUESTS_PER_MINUTE`, `SUPABASE_SERVICE_ROLE_KEY`, `RELOAD_OPEN_AREAS` | The website's host (CranL), which gives them to the app when it starts |
+| `ZOHO_SMTP_*`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL`, `DEMO_REQUESTS_PER_MINUTE`, `RESEND_API_KEY` (its own send-only key), `DEMO_CONFIRMATIONS_PER_DAY`, `SUPABASE_SERVICE_ROLE_KEY`, `RELOAD_OPEN_AREAS` | The website's host (CranL), which gives them to the app when it starts |
 | Zid AI Connector link | Individual merchant connection, encrypted privately |
 | Payment credentials | Configure after the actual gateway implementation defines its variables |
 
