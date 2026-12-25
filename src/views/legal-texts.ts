@@ -16,7 +16,7 @@ interface LegalText {
   sections: { heading: string; body: (string | string[])[] }[];
 }
 
-export const LEGAL_UPDATED: Record<Locale, string> = { ar: "24 ديسمبر 2026", en: "24 December 2026" };
+export const LEGAL_UPDATED: Record<Locale, string> = { ar: "25 ديسمبر 2026", en: "25 December 2026" };
 
 export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
   privacy: {
@@ -52,7 +52,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "بيانات تطبيق موظف المبيعات",
           body: [[
             "ما يقوله الموظف أو يكتبه لريلود، لننفّذ طلبه. قد يحتوي أسماء عملاء ومبالغ ومواعيد.",
-            "ما نقرؤه من Zoho لننفّذ الطلب: الصفقات والمهام، وحسابات العملاء مع مدنها وهواتفها، وإعدادات الحقول، وملاحظات الصفقة نفسها عند حفظ ملاحظة عليها. نقرأ ما تسمح به صلاحية الموظف نفسه في Zoho، وقد يشمل صفقات زملائه، ونعرض له صفقاته هو.",
+            "ما نقرؤه من Zoho لننفّذ الطلب: الصفقات والمهام، وحسابات العملاء مع مدنها وهواتفها، وإعدادات الحقول، وملاحظات الصفقة عندما يفتحها الموظف في المساعد أو يسأل عنها أو يحفظ ملاحظة عليها. نقرأ ما تسمح به صلاحية الموظف نفسه في Zoho، وقد يشمل صفقات زملائه، ونعرض له صفقاته هو، ومعها آخر ملاحظة على الصفقة، وقد يكون كتبها زميل له.",
             "ما نكتبه في Zoho بعد تأكيده: ملاحظة، أو مهمة، أو مرحلة صفقة، أو صفقة جديدة مع حساب العميل.",
             "ربط Zoho: اسم شركتك ورقمها التعريفي في Zoho، ورقم المستخدم التعريفي، والصلاحيات الممنوحة، ومفاتيح الربط (مشفّرة).",
             "سجل العمليات: من جهّز التحديث ومن أكّده ومتى، ونوعه، ورقم السجل في Zoho، وأسماء الحقول، والنتيجة، وبصمة رقمية للمحتوى، وطول الملاحظة دون نصها. قد يظهر فيه اسم الصفقة واسم حساب العميل. نحتاجه لنعرف ما كُتب في Zoho، ولئلا يُكتب مرتين.",
@@ -66,7 +66,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "يعمل الميكروفون عندما يضغط الموظف زر التسجيل، ويتوقف عندما ينهيه أو يخرج من الصفحة. قد يلتقط أصوات من حوله أثناء التسجيل.",
             "في الإملاء المباشر يُلتقط الصوت أثناء الكلام، وينتقل من جوال الموظف مباشرة إلى شركة ElevenLabs في الولايات المتحدة، فتحوّله إلى نص يظهر أمامه. ويصلها معه عنوان الإنترنت (IP) وبيانات المتصفح. لا نرسل لها اسم الموظف ولا بريده ولا قائمة صفقاته، لكن يصلها كل ما يقوله، ومنه أسماء العملاء. قد تحتفظ ElevenLabs بالصوت والنص، ولا نستطيع اليوم أن نذكر مدة محددة. وقد تستخدمهما لتحسين نماذجها، ما لم يُوقَف ذلك في حسابنا لديها.",
             "ولفهم الطلب يُرسل النص من خادمنا إلى شركة OpenAI في الولايات المتحدة، فتستخرج حقوله. وإذا لم يتوفر الإملاء المباشر، يصلها التسجيل أيضًا ليتحول إلى نص. لا نرسل معه اسم الموظف ولا بريده ولا قائمة صفقاته، لكنه يصل كما قاله أو كتبه. تقول OpenAI إنها لا تستخدم ما يصلها بهذه الطريقة لتدريب نماذجها ما لم يسمح صاحب الحساب بذلك، وإنها قد تستخدم محتوى بعض عملائها لتدريب أدوات كشف إساءة الاستخدام، وإنها قد تحتفظ بالنص وجوابه حتى 30 يومًا، أو أكثر إذا تطلّب ذلك النظام أو حماية خدماتها.",
-            "لا نحفظ الصوت ولا نص الكلام ولا نص الملاحظات في قاعدة بياناتنا. ويبقى نص ما جُهّز أو أُكّد، ونسخة مما قُرئ من الصفقات والمهام وحسابات العملاء، في ذاكرة الخادم إلى أن يُعاد تشغيله. وما يؤكده الموظف يُحفظ في Zoho الخاص بشركته.",
+            "لا نحفظ الصوت ولا نص الكلام ولا نص الملاحظات في قاعدة بياناتنا. ويبقى نص ما جُهّز أو أُكّد، ونسخة مما قُرئ من الصفقات والمهام وحسابات العملاء، في ذاكرة الخادم إلى أن يُعاد تشغيله. أما الملاحظة التي تُقرأ لعرضها فتُحذف من ذاكرته خلال دقيقة. وما يؤكده الموظف يُحفظ في Zoho الخاص بشركته.",
             "ريلود نفسها لا تدرّب نماذج ذكاء اصطناعي على هذه البيانات.",
           ],
         },
@@ -179,7 +179,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "Data in the sales rep's app",
           body: [[
             "What the rep says or types to Reload, to do what they ask. It may contain clients' names, amounts and dates.",
-            "What we read from Zoho to do it: deals and tasks, client accounts with their city and phone number, field settings, and the notes of a deal when a note is saved on it. We read what the rep's own Zoho permissions allow, which can include colleagues' deals, and show the rep their own.",
+            "What we read from Zoho to do it: deals and tasks, client accounts with their city and phone number, field settings, and the notes of a deal when the rep opens it in the assistant, asks about it or saves a note on it. We read what the rep's own Zoho permissions allow, which can include colleagues' deals, and show the rep their own, with the latest note on the deal, which a colleague may have written.",
             "What we write to Zoho once the rep confirms: a note, a task, a deal's stage, or a new deal with its client account.",
             "The Zoho connection: your company's name and ID in Zoho, the user's ID, the permissions granted, and the connection keys (encrypted).",
             "The activity log: who prepared an update, who confirmed it and when, its kind, the record's ID in Zoho, the names of the fields, the result, a fingerprint of the content, and the length of a note without its text. A deal's name and its client account's name can appear in it. We need it to know what was written to Zoho and to avoid writing it twice.",
@@ -193,7 +193,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "The microphone is on from the moment the rep taps the record button until they stop or leave the page. While it is on, it can pick up people nearby.",
             "In live dictation the voice is captured while the rep speaks and goes straight from their phone to ElevenLabs, a company in the United States, which turns it into text in front of them. ElevenLabs also receives the phone's IP address and data about the browser. We do not send it the rep's name, email or list of deals, but it receives everything that is said, including clients' names. ElevenLabs may keep the sound and the text, and we cannot give a fixed period for that today. It may also use them to improve its models, unless that is switched off in our account there.",
             "To understand the request, the text goes from our server to OpenAI, a company in the United States, which picks out its fields. When live dictation is not available, the recording goes there too, to be turned into text. We do not send the rep's name, email or list of deals with it, but it arrives as it was said or typed. OpenAI states that it does not use what it receives this way to train its models unless the account holder allows it, that it may use the content of some of its customers to train the tools that detect misuse, and that it may keep the text and its answer for up to 30 days, or longer where the law or the protection of its services requires it.",
-            "We do not keep the sound, the words or the text of notes in our database. The text of what was prepared or confirmed, and a copy of the deals, tasks and client accounts that were read, stay in the server's memory until it restarts. What the rep confirms is saved in their company's Zoho.",
+            "We do not keep the sound, the words or the text of notes in our database. The text of what was prepared or confirmed, and a copy of the deals, tasks and client accounts that were read, stay in the server's memory until it restarts. A note that is read to be shown is dropped from its memory within a minute. What the rep confirms is saved in their company's Zoho.",
             "Reload itself does not train AI models on this data.",
           ],
         },
