@@ -16,7 +16,7 @@ interface LegalText {
   sections: { heading: string; body: (string | string[])[] }[];
 }
 
-export const LEGAL_UPDATED: Record<Locale, string> = { ar: "26 ديسمبر 2026", en: "26 December 2026" };
+export const LEGAL_UPDATED: Record<Locale, string> = { ar: "27 ديسمبر 2026", en: "27 December 2026" };
 
 export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
   privacy: {
@@ -43,8 +43,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "حساب الشركة وموظفيها",
           body: [[
-            "نموذج «سجّل شركتك» في عنوان التطبيق (app.reload.sa): اسم الشركة، وحجم فريق المبيعات، والاسم، ورقم الجوال، وبريد العمل، وكلها مطلوبة، ومعها لغة الصفحة. ويسأل النموذج أيضًا عن نظام الـCRM: لا يُرسل هذا الجواب إلينا، ولا يكتمل التسجيل إلا مع Zoho CRM. نحفظ التسجيل ليراجعه فريقنا ويتواصل معك بشأنه، ومن ذلك على واتساب. إذا قبلناه نجهّز حساب الشركة، ويرسل لك واحد من فريقنا رابط الدخول على واتساب. يبقى ما كتبته في تبويب متصفحك إلى أن تغلقه، ونستخدم عنوان الإنترنت (IP) لنحدّ من كثرة الإرسال، ولا نحفظه مع التسجيل.",
-            "لا تُنشأ الحسابات من الموقع، والتسجيل وحده لا ينشئ حسابًا. يجهّز فريق ريلود حساب الشركة ومسؤولها، وترسل الشركة أو فريقنا رابط الدخول لكل موظف تختاره.",
+            "نموذج «سجّل شركتك» في عنوان التطبيق (app.reload.sa): اسم الشركة، وحجم فريق المبيعات، والاسم، ورقم الجوال، وبريد العمل، وكلها مطلوبة، ومعها لغة الصفحة. ويسأل النموذج أيضًا عن نظام الـCRM: لا يُرسل هذا الجواب إلينا، ولا يكتمل التسجيل إلا مع Zoho CRM. نحفظ التسجيل ونرسل إلى بريدك رابطًا تؤكد به أنه لك. إذا فتحته واخترت كلمة مرور أُنشئ حساب الشركة وحسابك. ويرى فريقنا التسجيل وقد يتواصل معك بشأنه، ومن ذلك على واتساب، أو يرسل لك رابط الدخول عليه إذا لم تصلك الرسالة. وإذا لم تؤكد بريدك حُذف التسجيل بعد نحو أسبوع، عند وصول تسجيل جديد. يبقى ما كتبته في تبويب متصفحك إلى أن تغلقه، ونستخدم عنوان الإنترنت (IP) لنحدّ من كثرة الإرسال، ولا نحفظه مع التسجيل.",
+            "لا تُنشأ الحسابات من الموقع، والتسجيل وحده لا ينشئ حسابًا. يُنشأ حساب الشركة ومسؤولها عندما يؤكد بريده من الرابط، أو يجهّزه فريق ريلود، وترسل الشركة أو فريقنا رابط الدخول لكل موظف تختاره.",
             "الحساب: بريدك الإلكتروني، واسم شركتك، واسمك إذا كان لدينا، وكلمة المرور، ودورك في مساحة العمل: مالك أو مسؤول أو عضو. نستخدمها لتسجيل دخولك وعرض مساحة عمل شركتك.",
             "تسجّل خدمة الدخول كل عملية دخول، ومعها عنوان الإنترنت (IP) ونوع المتصفح.",
           ]],
@@ -90,8 +90,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Supabase: قاعدة بياناتنا، وفيها طلبات الديمو، وتسجيلات الشركات، وحسابات الشركات وموظفيها، وسجل العمليات، وربط Zoho.",
             "CranL: تشغيل الموقع وتطبيق الموظف.",
             "ElevenLabs وOpenAI: تحويل الصوت إلى نص، وفهم الطلب.",
-            "Resend: إرسال تأكيد طلب الديمو إلى بريدك. تقول إنها تحتفظ ببيانات الرسائل 30 يومًا.",
-            "واتساب (Meta): منه نرسل رابط الدخول إلى رقم الجوال المكتوب في التسجيل، ومعه اسمك واسم شركتك وبريدك.",
+            "Resend: إرسال تأكيد طلب الديمو ورابط تأكيد التسجيل إلى بريدك. تقول إنها تحتفظ ببيانات الرسائل 30 يومًا.",
+            "واتساب (Meta): قد نرسل منه رابط الدخول إلى رقم الجوال المكتوب في التسجيل، ومعه اسمك واسم شركتك وبريدك.",
           ]],
         },
         {
@@ -106,7 +106,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "داخل المملكة العربية السعودية: خادم تطبيق الموظف في الرياض. وتبقى سجلات الـCRM نفسها في Zoho الخاص بشركتك، ونربط اليوم بمركز بيانات Zoho السعودي فقط.",
             "خارج المملكة: قاعدة بيانات طلبات الديمو، والحسابات التي أُنشئت من الموقع سابقًا، ورقم واتساب السابق، في سنغافورة. وصندوق بريد فريقنا في مركز بيانات Zoho في الولايات المتحدة (zoho.com). وخادم الموقع في هولندا. وقاعدة بيانات تطبيق الموظف، وهو اليوم في مرحلة تجريبية، في إيرلندا، وفيها تسجيلات الشركات وحساباتها وسجل العمليات، وقد يظهر فيه اسم الصفقة واسم حساب العميل.",
             "وخارج المملكة أيضًا ElevenLabs وOpenAI: تقول ElevenLabs إنها تخزّن البيانات في الولايات المتحدة، وقد تعالجها فيها أو في الاتحاد الأوروبي أو سنغافورة. وتعالجها OpenAI في الولايات المتحدة ودول أخرى.",
-            "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد، ورسالة رابط الدخول على واتساب لدى Meta، وبيانات رقم واتساب السابق لدى Meta وOllama وResend. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
+            "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد أو رابط الدخول، ورسالة رابط الدخول على واتساب لدى Meta، وبيانات رقم واتساب السابق لدى Meta وOllama وResend. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
           ]],
         },
         {
@@ -173,8 +173,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "The accounts of a company and its employees",
           body: [[
-            "The “Register your company” form at the app's address (app.reload.sa): the company's name, the size of its sales team, your name, mobile number and work email, all of them required, and the language of the page. It also asks which CRM you use: that answer is not sent to us, and only a company with Zoho CRM can register. We keep the registration so that our team can review it and contact you about it, also on WhatsApp. If we accept it, we set up the company's account, and somebody in our team sends you the sign-in link on WhatsApp. What you typed stays in your browser's tab until you close it, and we use your IP address to limit repeated sending, without storing it with the registration.",
-            "Nobody makes an account on the website, and a registration alone makes none. Reload's team sets up the account of a company and of the person in charge there, and the company or our team sends a sign-in link to each employee it chooses.",
+            "The “Register your company” form at the app's address (app.reload.sa): the company's name, the size of its sales team, your name, mobile number and work email, all of them required, and the language of the page. It also asks which CRM you use: that answer is not sent to us, and only a company with Zoho CRM can register. We keep the registration and send your email address a link that confirms it is yours. Once you open it and choose a password, the company's account and yours are made. Our team sees the registration and may contact you about it, also on WhatsApp, or send you the sign-in link there if the email does not reach you. If you do not confirm your address, the registration is deleted after about a week, when a new registration comes in. What you typed stays in your browser's tab until you close it, and we use your IP address to limit repeated sending, without storing it with the registration.",
+            "Nobody makes an account on the website, and a registration alone makes none. The account of a company and of the person in charge there is made when they confirm their email with the link, or Reload's team sets it up, and the company or our team sends a sign-in link to each employee it chooses.",
             "The account: your email, your company's name, your own name if we have it, your password, and your role in the workspace: owner, admin or member. We use it to sign you in and to show your company's workspace.",
             "The sign-in service records each sign-in, with the IP address and the browser.",
           ]],
@@ -220,8 +220,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Supabase: our database, with the demo requests, the registrations of companies, the accounts of companies and their employees, the activity log and the Zoho connection.",
             "CranL: runs the site and the rep's app.",
             "ElevenLabs and OpenAI: turn speech into text and understand the request.",
-            "Resend: sends the confirmation of a demo request to your email. It states that it keeps email data for 30 days.",
-            "WhatsApp (Meta): we use it to send the sign-in link to the mobile number written in the registration, with your name, your company's name and your email.",
+            "Resend: sends the confirmation of a demo request, and the link that confirms a registration, to your email. It states that it keeps email data for 30 days.",
+            "WhatsApp (Meta): we may use it to send the sign-in link to the mobile number written in the registration, with your name, your company's name and your email.",
           ]],
         },
         {
@@ -236,7 +236,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "Inside Saudi Arabia: the server of the rep's app, in Riyadh. The CRM records themselves stay in your company's Zoho, and today we connect to Zoho's Saudi data centre only.",
             "Outside Saudi Arabia: the database of demo requests, of the accounts made on the website earlier and of the earlier WhatsApp number, in Singapore; our team's mailbox, in Zoho's data centre in the United States (zoho.com); the site's server, in the Netherlands; and the database of the rep's app, which is in a trial phase today, in Ireland. That one holds the registrations and the accounts of companies, and the activity log, in which a deal's name and its client account's name can appear.",
             "Also outside Saudi Arabia: ElevenLabs states that it stores data in the United States and may process it there, in the European Union or in Singapore. OpenAI processes data in the United States and in other countries.",
-            "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation. The same goes for the WhatsApp message with your sign-in link, with Meta, and for the data of the earlier WhatsApp number, with Meta, Ollama and Resend. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
+            "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation or the sign-in link. The same goes for the WhatsApp message with your sign-in link, with Meta, and for the data of the earlier WhatsApp number, with Meta, Ollama and Resend. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
           ]],
         },
         {
@@ -299,7 +299,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "دخول الشركة وموظفيها",
           body: [
-            "لا تُنشأ الحسابات من الموقع، وتسجيل الشركة في عنوان التطبيق طلب نراجعه وليس حسابًا. بعد الاتفاق مع الشركة، يجهّز فريق ريلود حسابها وحساب مسؤولها، وتُجهَّز حسابات موظفيها بطلب منها.",
+            "لا تُنشأ الحسابات من الموقع، وتسجيل الشركة في عنوان التطبيق ليس حسابًا إلى أن يؤكد مسؤولها بريده من الرابط الذي نرسله، فيُنشأ عندها حساب الشركة وحسابه. وقد يجهّزهما فريق ريلود بنفسه. وتُجهَّز حسابات الموظفين بطلب من الشركة.",
             "تحدد الشركة من يكون مالك حسابها، وتؤكد أنها فوّضته بذلك.",
             "رابط الدخول الذي يصلك وكلمة المرور لك وحدك. لا تشاركهما مع أحد، وأبلغنا إذا دخل غيرك إلى حسابك.",
           ],
@@ -380,7 +380,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "Access for a company and its employees",
           body: [
-            "Nobody makes an account on the website, and registering a company at the app's address is a request that we review, not an account. Once a company has agreed with us, Reload's team sets up its account and that of the person in charge there, and its employees' accounts are set up when it asks.",
+            "Nobody makes an account on the website, and registering a company at the app's address is no account until the person in charge confirms their email with the link that we send: the company's account and theirs are made then. Reload's team may also set them up itself. Employees' accounts are set up when the company asks.",
             "The company says who the owner of its account is, and confirms that it has authorised them.",
             "The sign-in link that you receive and your password are for you alone. Do not share them, and tell us if somebody else gets into your account.",
           ],
