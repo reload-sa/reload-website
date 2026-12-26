@@ -16,7 +16,7 @@ interface LegalText {
   sections: { heading: string; body: (string | string[])[] }[];
 }
 
-export const LEGAL_UPDATED: Record<Locale, string> = { ar: "25 ديسمبر 2026", en: "25 December 2026" };
+export const LEGAL_UPDATED: Record<Locale, string> = { ar: "26 ديسمبر 2026", en: "26 December 2026" };
 
 export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
   privacy: {
@@ -27,7 +27,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "من المسؤول عن بياناتك",
           body: [
-            "إذا زرت موقعنا أو طلبت ديمو، فريلود هي التي تقرر كيف تُستخدم بياناتك، وتجد ذلك في هذه الصفحة.",
+            "إذا زرت موقعنا أو طلبت ديمو أو سجّلت شركتك، فريلود هي التي تقرر كيف تُستخدم بياناتك، وتجد ذلك في هذه الصفحة.",
             "إذا كنت موظف مبيعات، فشركتك هي التي تطلب إضافتك إلى ريلود. نعالج ما تقوله وتكتبه وسجل عملياتك لنقدّم لها الخدمة. ابدأ بها في أي طلب عن بياناتك، ونحن نساعدها في الرد عليك.",
             "أما بيانات عملاء شركتك في الـCRM، مثل الصفقات (الديلز) وحسابات العملاء، فهي لشركتك. نعالجها نيابة عنها، لننفّذ ما يطلبه موظف المبيعات.",
           ],
@@ -43,8 +43,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "حساب الشركة وموظفيها",
           body: [[
-            "لا تُنشأ الحسابات من الموقع. يجهّز فريق ريلود حساب الشركة وحسابات موظفيها بطلب منها.",
-            "الحساب: بريدك الإلكتروني، واسم شركتك، واسمك إذا كان لدينا، وكلمة مرور إذا أعطيناك حسابًا بها، ودورك في مساحة العمل: مالك أو مسؤول أو عضو. نستخدمها لتسجيل دخولك وعرض مساحة عمل شركتك.",
+            "نموذج «سجّل شركتك» في عنوان التطبيق (app.reload.sa): اسم الشركة، وحجم فريق المبيعات، والاسم، ورقم الجوال، وبريد العمل، وكلها مطلوبة، ومعها لغة الصفحة. ويسأل النموذج أيضًا عن نظام الـCRM: لا يُرسل هذا الجواب إلينا، ولا يكتمل التسجيل إلا مع Zoho CRM. نحفظ التسجيل ليراجعه فريقنا ويتواصل معك بشأنه، ومن ذلك على واتساب. إذا قبلناه نجهّز حساب الشركة، ويرسل لك واحد من فريقنا رابط الدخول على واتساب. يبقى ما كتبته في تبويب متصفحك إلى أن تغلقه، ونستخدم عنوان الإنترنت (IP) لنحدّ من كثرة الإرسال، ولا نحفظه مع التسجيل.",
+            "لا تُنشأ الحسابات من الموقع، والتسجيل وحده لا ينشئ حسابًا. يجهّز فريق ريلود حساب الشركة ومسؤولها، وترسل الشركة أو فريقنا رابط الدخول لكل موظف تختاره.",
+            "الحساب: بريدك الإلكتروني، واسم شركتك، واسمك إذا كان لدينا، وكلمة المرور، ودورك في مساحة العمل: مالك أو مسؤول أو عضو. نستخدمها لتسجيل دخولك وعرض مساحة عمل شركتك.",
             "تسجّل خدمة الدخول كل عملية دخول، ومعها عنوان الإنترنت (IP) ونوع المتصفح.",
           ]],
         },
@@ -54,7 +55,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "ما يقوله الموظف أو يكتبه لريلود، لننفّذ طلبه. قد يحتوي أسماء عملاء ومبالغ ومواعيد.",
             "ما نقرؤه من Zoho لننفّذ الطلب: الصفقات والمهام، وحسابات العملاء مع مدنها وهواتفها، وإعدادات الحقول، وملاحظات الصفقة عندما يفتحها الموظف في المساعد أو يسأل عنها أو يحفظ ملاحظة عليها. نقرأ ما تسمح به صلاحية الموظف نفسه في Zoho، وقد يشمل صفقات زملائه، ونعرض له صفقاته هو، ومعها آخر ملاحظة على الصفقة، وقد يكون كتبها زميل له.",
             "ما نكتبه في Zoho بعد تأكيده: ملاحظة، أو مهمة، أو مرحلة صفقة، أو صفقة جديدة مع حساب العميل.",
-            "ربط Zoho: اسم شركتك ورقمها التعريفي في Zoho، ورقم المستخدم التعريفي، والصلاحيات الممنوحة، ومفاتيح الربط (مشفّرة).",
+            "ربط Zoho: اسم شركتك ورقمها التعريفي في Zoho، ورقم المستخدم التعريفي، واسم صاحب حساب Zoho الذي رُبط وبريده فيه لنتأكد لمن الحساب، والصلاحيات الممنوحة، ومفاتيح الربط (مشفّرة).",
+            "ما يراه مسؤول الشركة عند ربطها: عملتها ومراحل البيع فيها، وأسماء مستخدميها في Zoho وبريدهم ليختار فريقه منهم، وتظهر له هذه الأسماء كلما فتح صفحة فريقه. نقرؤها وقتها من Zoho ولا نحفظ القائمة، ونحفظ اسم من اختاره وبريده لنجهّز رابط دخوله.",
             "سجل العمليات: من جهّز التحديث ومن أكّده ومتى، ونوعه، ورقم السجل في Zoho، وأسماء الحقول، والنتيجة، وبصمة رقمية للمحتوى، وطول الملاحظة دون نصها. قد يظهر فيه اسم الصفقة واسم حساب العميل. نحتاجه لنعرف ما كُتب في Zoho، ولئلا يُكتب مرتين.",
             "استخدام الذكاء الاصطناعي: عدد الطلبات ومدتها وتكلفتها لكل موظف، دون محتواها، لضبط حد الاستخدام.",
             "السجلات التقنية: تسجّل شركة الاستضافة طلبات التطبيق كما في الموقع: الوقت، والصفحة، وقد يكون في عنوانها رقم شركتك التعريفي، والدولة.",
@@ -85,10 +87,11 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "من يعالج البيانات معنا",
           body: [[
             "Zoho: نظام الـCRM الخاص بشركتك. ولدى Zoho Mail صندوق بريد فريقنا، وتصله طلبات الديمو وما ترسله إلى info@reload.sa.",
-            "Supabase: قاعدة بياناتنا، وفيها طلبات الديمو، وحسابات الشركات وموظفيها، وسجل العمليات، وربط Zoho.",
+            "Supabase: قاعدة بياناتنا، وفيها طلبات الديمو، وتسجيلات الشركات، وحسابات الشركات وموظفيها، وسجل العمليات، وربط Zoho.",
             "CranL: تشغيل الموقع وتطبيق الموظف.",
             "ElevenLabs وOpenAI: تحويل الصوت إلى نص، وفهم الطلب.",
             "Resend: إرسال تأكيد طلب الديمو إلى بريدك. تقول إنها تحتفظ ببيانات الرسائل 30 يومًا.",
+            "واتساب (Meta): منه نرسل رابط الدخول إلى رقم الجوال المكتوب في التسجيل، ومعه اسمك واسم شركتك وبريدك.",
           ]],
         },
         {
@@ -101,9 +104,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "أين تُعالج البيانات",
           body: [[
             "داخل المملكة العربية السعودية: خادم تطبيق الموظف في الرياض. وتبقى سجلات الـCRM نفسها في Zoho الخاص بشركتك، ونربط اليوم بمركز بيانات Zoho السعودي فقط.",
-            "خارج المملكة: قاعدة بيانات طلبات الديمو، والحسابات التي أُنشئت من الموقع سابقًا، ورقم واتساب السابق، في سنغافورة. وصندوق بريد فريقنا في مركز بيانات Zoho في الولايات المتحدة (zoho.com). وخادم الموقع في هولندا. وقاعدة بيانات تطبيق الموظف، وهو اليوم في مرحلة تجريبية، في إيرلندا، وفيها سجل العمليات، وقد يظهر فيه اسم الصفقة واسم حساب العميل.",
+            "خارج المملكة: قاعدة بيانات طلبات الديمو، والحسابات التي أُنشئت من الموقع سابقًا، ورقم واتساب السابق، في سنغافورة. وصندوق بريد فريقنا في مركز بيانات Zoho في الولايات المتحدة (zoho.com). وخادم الموقع في هولندا. وقاعدة بيانات تطبيق الموظف، وهو اليوم في مرحلة تجريبية، في إيرلندا، وفيها تسجيلات الشركات وحساباتها وسجل العمليات، وقد يظهر فيه اسم الصفقة واسم حساب العميل.",
             "وخارج المملكة أيضًا ElevenLabs وOpenAI: تقول ElevenLabs إنها تخزّن البيانات في الولايات المتحدة، وقد تعالجها فيها أو في الاتحاد الأوروبي أو سنغافورة. وتعالجها OpenAI في الولايات المتحدة ودول أخرى.",
-            "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد، وبيانات رقم واتساب السابق لدى Meta وOllama وResend، وما تجمعه أدوات Google وSnapchat وTikTok في النسخة التجريبية من تطبيق الموظف. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
+            "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد، ورسالة رابط الدخول على واتساب لدى Meta، وبيانات رقم واتساب السابق لدى Meta وOllama وResend، وما تجمعه أدوات Google وSnapchat وTikTok في صفحتي الخصوصية والشروط على app.reload.sa. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
           ]],
         },
         {
@@ -113,7 +116,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
               "لا توجد في www.reload.sa أدوات إعلان ولا أدوات قياس من شركات أخرى. نعرف أعداد الزيارات من سجلات الاستضافة المذكورة أعلاه. ويحفظ الموقع في متصفحك لغته لمدة سنة، وتفضيلات العرض.",
               "تحمّل الصفحة الرئيسية خطوطًا وملفات برمجية من Google وCloudflare وunpkg، فيصلها عنوان الإنترنت (IP) الخاص بك.",
               "مساحة العمل وتطبيق الموظف: جلسة الدخول، لمدة تصل إلى 400 يوم أو إلى أن تسجّل خروجك، والشركة التي اختارها الموظف لمدة 30 يومًا.",
-              "ما زالت النسخة التجريبية من تطبيق الموظف تحمّل Google Analytics وSnapchat وTikTok عبر Google Tag Manager، في صفحة الدخول وصفحات مساحة العمل، ومنها صفحة ربط الـCRM. وتسمح إعدادات Snapchat وTikTok بقراءة البريد المكتوب فيها، وإرساله بعد تحويله إلى رمز (hash) تتعرّف به هذه الشركات على صاحبه.",
+              "في عنوان التطبيق (app.reload.sa) تُحمَّل Google Analytics وSnapchat وTikTok عبر Google Tag Manager في صفحتي الخصوصية والشروط هناك، ولا تُحمَّل في صفحة الدخول ولا في نموذج التسجيل ولا في مساحة العمل.",
             ],
             "تستطيع حذف ملفات الارتباط أو منعها من إعدادات متصفحك. منع جلسة الدخول يوقف تسجيل الدخول.",
           ],
@@ -121,7 +124,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "مدة الحفظ",
           body: [
-            "نحتفظ بطلبات الديمو وبيانات الحسابات وسجل العمليات وسجل استخدام الذكاء الاصطناعي لتشغيل الخدمة والرجوع إلى ما تم. لم نعتمد بعد مددًا محددة لكل نوع، وسنكتبها هنا في النسخة النهائية.",
+            "نحتفظ بطلبات الديمو وتسجيلات الشركات وبيانات الحسابات وسجل العمليات وسجل استخدام الذكاء الاصطناعي لتشغيل الخدمة والرجوع إلى ما تم. لم نعتمد بعد مددًا محددة لكل نوع، وسنكتبها هنا في النسخة النهائية.",
             "عند فصل الربط مع Zoho نحذف مفاتيحه. ويبقى لدينا اسم شركتك ورقمها التعريفي في Zoho، ورقم المستخدم التعريفي، والصلاحيات، وتواريخ الربط.",
           ],
         },
@@ -129,7 +132,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "الحماية",
           body: [
             "بيانات كل شركة معزولة عن غيرها في قاعدة البيانات، ومفاتيح ربط Zoho مشفّرة، والاتصال مشفّر، وكل كتابة في Zoho تحتاج تأكيد الموظف نفسه.",
-            "يرى فريق ريلود طلبات الديمو، واسم الشركة وأعضاءها ليخدمها، ولا تعرض شاشاته صفقاتها ولا ملاحظاتها. أما من يشغّل الخدمة تقنيًا فيستطيع الوصول إلى الخوادم وقاعدة البيانات وربط Zoho.",
+            "يرى فريق ريلود طلبات الديمو وتسجيلات الشركات، واسم الشركة وأعضاءها ليخدمها، ولا تعرض شاشاته صفقاتها ولا ملاحظاتها. أما من يشغّل الخدمة تقنيًا فيستطيع الوصول إلى الخوادم وقاعدة البيانات وربط Zoho.",
             "لا توجد خدمة آمنة تمامًا. إذا وقع ما يمس بياناتك، نبلغك ونبلغ الجهة المختصة كما يوجب نظام حماية البيانات الشخصية.",
           ],
         },
@@ -154,7 +157,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "Who is responsible for your data",
           body: [
-            "When you visit our site or request a demo, Reload decides how your data is used, and this page says how.",
+            "When you visit our site, request a demo or register your company, Reload decides how your data is used, and this page says how.",
             "If you are a sales rep, your company asks for you to be added to Reload. We process what you say and type, and the log of your updates, to provide the service to it. Start with your company for any request about your data, and we help it answer you.",
             "The data about your company's clients in the CRM, such as deals and client accounts, belongs to your company. We process it on the company's behalf, to do what the sales rep asks.",
           ],
@@ -170,8 +173,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "The accounts of a company and its employees",
           body: [[
-            "Nobody makes an account on the website. Reload's team sets up a company's account and its employees' accounts when the company asks.",
-            "The account: your email, your company's name, your own name if we have it, a password if we gave you an account with one, and your role in the workspace: owner, admin or member. We use it to sign you in and to show your company's workspace.",
+            "The “Register your company” form at the app's address (app.reload.sa): the company's name, the size of its sales team, your name, mobile number and work email, all of them required, and the language of the page. It also asks which CRM you use: that answer is not sent to us, and only a company with Zoho CRM can register. We keep the registration so that our team can review it and contact you about it, also on WhatsApp. If we accept it, we set up the company's account, and somebody in our team sends you the sign-in link on WhatsApp. What you typed stays in your browser's tab until you close it, and we use your IP address to limit repeated sending, without storing it with the registration.",
+            "Nobody makes an account on the website, and a registration alone makes none. Reload's team sets up the account of a company and of the person in charge there, and the company or our team sends a sign-in link to each employee it chooses.",
+            "The account: your email, your company's name, your own name if we have it, your password, and your role in the workspace: owner, admin or member. We use it to sign you in and to show your company's workspace.",
             "The sign-in service records each sign-in, with the IP address and the browser.",
           ]],
         },
@@ -181,7 +185,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
             "What the rep says or types to Reload, to do what they ask. It may contain clients' names, amounts and dates.",
             "What we read from Zoho to do it: deals and tasks, client accounts with their city and phone number, field settings, and the notes of a deal when the rep opens it in the assistant, asks about it or saves a note on it. We read what the rep's own Zoho permissions allow, which can include colleagues' deals, and show the rep their own, with the latest note on the deal, which a colleague may have written.",
             "What we write to Zoho once the rep confirms: a note, a task, a deal's stage, or a new deal with its client account.",
-            "The Zoho connection: your company's name and ID in Zoho, the user's ID, the permissions granted, and the connection keys (encrypted).",
+            "The Zoho connection: your company's name and ID in Zoho, the user's ID, the name and email in Zoho of the login that was used, to make sure whose it is, the permissions granted, and the connection keys (encrypted).",
+            "What the person in charge sees when they connect the company: its currency and sales stages, and the names and emails of its users in Zoho, to choose the team from them. Those also show whenever they open the team page. We read them from Zoho at that moment and do not keep the list. We keep the name and email of whoever is chosen, to prepare their sign-in link.",
             "The activity log: who prepared an update, who confirmed it and when, its kind, the record's ID in Zoho, the names of the fields, the result, a fingerprint of the content, and the length of a note without its text. A deal's name and its client account's name can appear in it. We need it to know what was written to Zoho and to avoid writing it twice.",
             "Use of AI: the number, length and cost of each rep's requests, without their content, to keep use within a limit.",
             "Technical logs: the hosting company records the app's requests as it does the site's: the time, the page, whose address can contain your company's ID, and the country.",
@@ -212,10 +217,11 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "Who processes data with us",
           body: [[
             "Zoho: your company's CRM. Our team's mailbox, which receives demo requests and what you write to info@reload.sa, is at Zoho Mail.",
-            "Supabase: our database, with the demo requests, the accounts of companies and their employees, the activity log and the Zoho connection.",
+            "Supabase: our database, with the demo requests, the registrations of companies, the accounts of companies and their employees, the activity log and the Zoho connection.",
             "CranL: runs the site and the rep's app.",
             "ElevenLabs and OpenAI: turn speech into text and understand the request.",
             "Resend: sends the confirmation of a demo request to your email. It states that it keeps email data for 30 days.",
+            "WhatsApp (Meta): we use it to send the sign-in link to the mobile number written in the registration, with your name, your company's name and your email.",
           ]],
         },
         {
@@ -228,9 +234,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "Where data is processed",
           body: [[
             "Inside Saudi Arabia: the server of the rep's app, in Riyadh. The CRM records themselves stay in your company's Zoho, and today we connect to Zoho's Saudi data centre only.",
-            "Outside Saudi Arabia: the database of demo requests, of the accounts made on the website earlier and of the earlier WhatsApp number, in Singapore; our team's mailbox, in Zoho's data centre in the United States (zoho.com); the site's server, in the Netherlands; and the database of the rep's app, which is in a trial phase today, in Ireland. That one holds the activity log, in which a deal's name and its client account's name can appear.",
+            "Outside Saudi Arabia: the database of demo requests, of the accounts made on the website earlier and of the earlier WhatsApp number, in Singapore; our team's mailbox, in Zoho's data centre in the United States (zoho.com); the site's server, in the Netherlands; and the database of the rep's app, which is in a trial phase today, in Ireland. That one holds the registrations and the accounts of companies, and the activity log, in which a deal's name and its client account's name can appear.",
             "Also outside Saudi Arabia: ElevenLabs states that it stores data in the United States and may process it there, in the European Union or in Singapore. OpenAI processes data in the United States and in other countries.",
-            "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation. The same goes for the data of the earlier WhatsApp number, with Meta, Ollama and Resend, and for what the tools of Google, Snapchat and TikTok collect in the trial version of the rep's app. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
+            "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation. The same goes for the WhatsApp message with your sign-in link, with Meta, for the data of the earlier WhatsApp number, with Meta, Ollama and Resend, and for what the tools of Google, Snapchat and TikTok collect on the privacy and terms pages of app.reload.sa. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
           ]],
         },
         {
@@ -240,7 +246,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
               "There are no advertising tools and no measurement tools of other companies on www.reload.sa. We know the number of visits from the hosting company's logs, described above. The site keeps its language in your browser for one year, and your display preferences.",
               "The homepage loads fonts and page scripts from Google, Cloudflare and unpkg, which receive your IP address.",
               "The workspace and the rep's app: the sign-in session, for up to 400 days or until you sign out, and the company the rep chose, for 30 days.",
-              "The trial version of the rep's app still loads Google Analytics, Snapchat and TikTok, through Google Tag Manager, on its sign-in page and on the workspace's pages, among them the CRM connection page. The settings of Snapchat and TikTok allow them to read the email typed there and to send it in hashed form, by which these companies recognise the person.",
+              "At the app's address (app.reload.sa), Google Analytics, Snapchat and TikTok are loaded, through Google Tag Manager, on its privacy and terms pages, and not on the sign-in page, in the registration form or in the workspace.",
             ],
             "You can delete or block cookies in your browser's settings. Blocking the sign-in session stops sign-in.",
           ],
@@ -248,7 +254,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "How long we keep data",
           body: [
-            "We keep demo requests, account data, the activity log and the log of AI use in order to run the service and look back at what was done. We have not set a period for each kind yet, and will write it here in the final version.",
+            "We keep demo requests, registrations, account data, the activity log and the log of AI use in order to run the service and look back at what was done. We have not set a period for each kind yet, and will write it here in the final version.",
             "When Zoho is disconnected we delete the connection keys. Your company's name and ID in Zoho, the user's ID, the permissions and the dates of the connection stay with us.",
           ],
         },
@@ -256,7 +262,7 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "Security",
           body: [
             "Each company's data is separated from the others in the database, the Zoho connection keys are encrypted, connections are encrypted, and every write to Zoho needs the rep's own confirmation.",
-            "Reload's team can see demo requests, and a company's name and members in order to serve it. Its screens do not show the company's deals or notes. Those who run the service technically can reach the servers, the database and the Zoho connection.",
+            "Reload's team can see demo requests and registrations, and a company's name and members in order to serve it. Its screens do not show the company's deals or notes. Those who run the service technically can reach the servers, the database and the Zoho connection.",
             "No service is completely safe. If something happens that affects your data, we tell you and the competent authority as the Personal Data Protection Law requires.",
           ],
         },
@@ -293,9 +299,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "دخول الشركة وموظفيها",
           body: [
-            "لا تُنشأ الحسابات من الموقع. بعد الاتفاق مع الشركة، يجهّز فريق ريلود حسابها وحسابات موظفيها بطلب منها.",
+            "لا تُنشأ الحسابات من الموقع، وتسجيل الشركة في عنوان التطبيق طلب نراجعه وليس حسابًا. بعد الاتفاق مع الشركة، يجهّز فريق ريلود حسابها وحساب مسؤولها، وتُجهَّز حسابات موظفيها بطلب منها.",
             "تحدد الشركة من يكون مالك حسابها، وتؤكد أنها فوّضته بذلك.",
-            "كلمة المرور التي نعطيك إياها لك وحدك. لا تشاركها مع أحد، وأبلغنا إذا دخل غيرك إلى حسابك.",
+            "رابط الدخول الذي يصلك وكلمة المرور لك وحدك. لا تشاركهما مع أحد، وأبلغنا إذا دخل غيرك إلى حسابك.",
           ],
         },
         {
@@ -374,9 +380,9 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "Access for a company and its employees",
           body: [
-            "Nobody makes an account on the website. Once a company has agreed with us, Reload's team sets up its account and its employees' accounts when it asks.",
+            "Nobody makes an account on the website, and registering a company at the app's address is a request that we review, not an account. Once a company has agreed with us, Reload's team sets up its account and that of the person in charge there, and its employees' accounts are set up when it asks.",
             "The company says who the owner of its account is, and confirms that it has authorised them.",
-            "The password that we give you is for you alone. Do not share it, and tell us if somebody else gets into your account.",
+            "The sign-in link that you receive and your password are for you alone. Do not share them, and tell us if somebody else gets into your account.",
           ],
         },
         {
