@@ -16,7 +16,7 @@ interface LegalText {
   sections: { heading: string; body: (string | string[])[] }[];
 }
 
-export const LEGAL_UPDATED: Record<Locale, string> = { ar: "27 ديسمبر 2026", en: "27 December 2026" };
+export const LEGAL_UPDATED: Record<Locale, string> = { ar: "28 ديسمبر 2026", en: "28 December 2026" };
 
 export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
   privacy: {
@@ -53,8 +53,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "بيانات تطبيق موظف المبيعات",
           body: [[
             "ما يقوله الموظف أو يكتبه لريلود، لننفّذ طلبه. قد يحتوي أسماء عملاء ومبالغ ومواعيد.",
-            "ما نقرؤه من Zoho لننفّذ الطلب: الصفقات والمهام، وحسابات العملاء مع مدنها وهواتفها، وإعدادات الحقول، وملاحظات الصفقة عندما يفتحها الموظف في المساعد أو يسأل عنها أو يحفظ ملاحظة عليها. نقرأ ما تسمح به صلاحية الموظف نفسه في Zoho، وقد يشمل صفقات زملائه، ونعرض له صفقاته هو، ومعها آخر ملاحظة على الصفقة، وقد يكون كتبها زميل له.",
-            "ما نكتبه في Zoho بعد تأكيده: ملاحظة، أو مهمة، أو مرحلة صفقة، أو صفقة جديدة مع حساب العميل.",
+            "ما نقرؤه من Zoho لننفّذ الطلب: الصفقات والمهام، وعملة الشركة، وحسابات العملاء مع مدنها وهواتفها، وإعدادات الحقول، وتفاصيل المهمة عندما يفتحها الموظف، وملاحظات الصفقة عندما يفتحها في المساعد أو يسأل عنها أو يحفظ ملاحظة عليها. نقرأ ما تسمح به صلاحية الموظف نفسه في Zoho، وقد يشمل صفقات زملائه، ونعرض له صفقاته هو، ومعها آخر ملاحظة على الصفقة، وقد يكون كتبها زميل له.",
+            "ما نكتبه في Zoho بعد تأكيده: ملاحظة، أو مهمة، أو إكمال مهمة من مهامه، أو مرحلة صفقة، أو صفقة جديدة مع حساب العميل.",
             "ربط Zoho: اسم شركتك ورقمها التعريفي في Zoho، ورقم المستخدم التعريفي، واسم صاحب حساب Zoho الذي رُبط وبريده فيه لنتأكد لمن الحساب، والصلاحيات الممنوحة، ومفاتيح الربط (مشفّرة).",
             "ما يراه مسؤول الشركة عند ربطها: عملتها ومراحل البيع فيها، وأسماء مستخدميها في Zoho وبريدهم ليختار فريقه منهم، وتظهر له هذه الأسماء كلما فتح صفحة فريقه. نقرؤها وقتها من Zoho ولا نحفظ القائمة، ونحفظ اسم من اختاره وبريده لنجهّز رابط دخوله.",
             "سجل العمليات: من جهّز التحديث ومن أكّده ومتى، ونوعه، ورقم السجل في Zoho، وأسماء الحقول، والنتيجة، وبصمة رقمية للمحتوى، وطول الملاحظة دون نصها. قد يظهر فيه اسم الصفقة واسم حساب العميل. نحتاجه لنعرف ما كُتب في Zoho، ولئلا يُكتب مرتين.",
@@ -183,8 +183,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
           heading: "Data in the sales rep's app",
           body: [[
             "What the rep says or types to Reload, to do what they ask. It may contain clients' names, amounts and dates.",
-            "What we read from Zoho to do it: deals and tasks, client accounts with their city and phone number, field settings, and the notes of a deal when the rep opens it in the assistant, asks about it or saves a note on it. We read what the rep's own Zoho permissions allow, which can include colleagues' deals, and show the rep their own, with the latest note on the deal, which a colleague may have written.",
-            "What we write to Zoho once the rep confirms: a note, a task, a deal's stage, or a new deal with its client account.",
+            "What we read from Zoho to do it: deals and tasks, the company's currency, client accounts with their city and phone number, field settings, the details of a task when the rep opens it, and the notes of a deal when the rep opens it in the assistant, asks about it or saves a note on it. We read what the rep's own Zoho permissions allow, which can include colleagues' deals, and show the rep their own, with the latest note on the deal, which a colleague may have written.",
+            "What we write to Zoho once the rep confirms: a note, a task, that one of their tasks is completed, a deal's stage, or a new deal with its client account.",
             "The Zoho connection: your company's name and ID in Zoho, the user's ID, the name and email in Zoho of the login that was used, to make sure whose it is, the permissions granted, and the connection keys (encrypted).",
             "What the person in charge sees when they connect the company: its currency and sales stages, and the names and emails of its users in Zoho, to choose the team from them. Those also show whenever they open the team page. We read them from Zoho at that moment and do not keep the list. We keep the name and email of whoever is chosen, to prepare their sign-in link.",
             "The activity log: who prepared an update, who confirmed it and when, its kind, the record's ID in Zoho, the names of the fields, the result, a fingerprint of the content, and the length of a note without its text. A deal's name and its client account's name can appear in it. We need it to know what was written to Zoho and to avoid writing it twice.",
