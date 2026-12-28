@@ -42,7 +42,8 @@ export async function POST(request: Request) {
       const knownPublicSite =
         originUrl.hostname === "reload.sa" ||
         originUrl.hostname === "www.reload.sa" ||
-        originUrl.hostname === "reload-marketing-preview-ydd73v.cranl.net";
+        originUrl.hostname === "reload-marketing-preview-ydd73v.cranl.net" ||
+        originUrl.hostname === "reload-marketing-site-dxzpu8.cranl.net";
       if (!sameHost && !knownPublicSite)
         return Response.json({ error: "forbidden" }, { status: 403 });
     }
