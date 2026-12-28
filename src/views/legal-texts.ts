@@ -16,7 +16,7 @@ interface LegalText {
   sections: { heading: string; body: (string | string[])[] }[];
 }
 
-export const LEGAL_UPDATED: Record<Locale, string> = { ar: "28 ديسمبر 2026", en: "28 December 2026" };
+export const LEGAL_UPDATED: Record<Locale, string> = { ar: "29 ديسمبر 2026", en: "29 December 2026" };
 
 export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
   privacy: {
@@ -103,7 +103,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "أين تُعالج البيانات",
           body: [[
-            "داخل المملكة العربية السعودية: خادم الموقع وخادم تطبيق الموظف في الرياض. وتبقى سجلات الـCRM نفسها في Zoho الخاص بشركتك، ونربط اليوم بمركز بيانات Zoho السعودي فقط.",
+            "سجلات الـCRM نفسها تبقى في Zoho الخاص بشركتك، في مركز البيانات الذي يحفظ فيه Zoho حساب شركتك، داخل المملكة العربية السعودية أو خارجها.",
+            "داخل المملكة: خادم الموقع وخادم تطبيق الموظف في الرياض.",
             "خارج المملكة: قاعدة بيانات طلبات الديمو، والحسابات التي أُنشئت من الموقع سابقًا، ورقم واتساب السابق، في سنغافورة. وصندوق بريد فريقنا في مركز بيانات Zoho في الولايات المتحدة (zoho.com). وقاعدة بيانات تطبيق الموظف، وهو اليوم في مرحلة تجريبية، في إيرلندا، وفيها تسجيلات الشركات وحساباتها وسجل العمليات، وقد يظهر فيه اسم الصفقة واسم حساب العميل.",
             "وخارج المملكة أيضًا ElevenLabs وOpenAI: تقول ElevenLabs إنها تخزّن البيانات في الولايات المتحدة، وقد تعالجها فيها أو في الاتحاد الأوروبي أو سنغافورة. وتعالجها OpenAI في الولايات المتحدة ودول أخرى.",
             "وقد يُعالج خارج المملكة كذلك عنوان بريدك لدى Resend عند إرسال التأكيد أو رابط الدخول، ورسالة رابط الدخول على واتساب لدى Meta، وبيانات رقم واتساب السابق لدى Meta وOllama وResend. تقول Resend إنها تخزّن بيانات حساباتها في الولايات المتحدة، وتقول Ollama إنها قد تنقل البيانات إليها.",
@@ -233,7 +234,8 @@ export const LEGAL_TEXTS: Record<LegalPageName, Record<Locale, LegalText>> = {
         {
           heading: "Where data is processed",
           body: [[
-            "Inside Saudi Arabia: the site's server and the server of the rep's app, in Riyadh. The CRM records themselves stay in your company's Zoho, and today we connect to Zoho's Saudi data centre only.",
+            "The CRM records themselves stay in your company's Zoho, in the data centre where Zoho keeps your company's account, inside or outside Saudi Arabia.",
+            "Inside Saudi Arabia: the site's server and the server of the rep's app, in Riyadh.",
             "Outside Saudi Arabia: the database of demo requests, of the accounts made on the website earlier and of the earlier WhatsApp number, in Singapore; our team's mailbox, in Zoho's data centre in the United States (zoho.com); and the database of the rep's app, which is in a trial phase today, in Ireland. That one holds the registrations and the accounts of companies, and the activity log, in which a deal's name and its client account's name can appear.",
             "Also outside Saudi Arabia: ElevenLabs states that it stores data in the United States and may process it there, in the European Union or in Singapore. OpenAI processes data in the United States and in other countries.",
             "Your email address may also be processed outside Saudi Arabia, by Resend, when it sends the confirmation or the sign-in link. The same goes for the WhatsApp message with your sign-in link, with Meta, and for the data of the earlier WhatsApp number, with Meta, Ollama and Resend. Resend states that it stores its accounts' data in the United States, and Ollama that it may transfer data there.",
