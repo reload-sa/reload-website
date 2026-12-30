@@ -2,11 +2,14 @@ import { paidStoreAllowed } from "../_shared/billing.ts";
 import { json } from "../_shared/http.ts";
 import { assessReturnPhoto } from "../_shared/return-photo.ts";
 import { adminClient } from "../_shared/supabase.ts";
+import { guardInternalRequest } from "./internal-auth.ts";
 
 // Queued by pg_net after evidence is stored. A photo can suggest what is
 // visible; it never changes the policy decision or approves a refund.
 Deno.serve(async (request) => {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const authError = await guardInternalRequest(request, { functionName: "whatsapp-photo-analysis" });
+  if (authError) return authError;
   try {
     const body = await request.json();
     const evidenceId = typeof body?.evidenceId === "string" ? body.evidenceId : "";
