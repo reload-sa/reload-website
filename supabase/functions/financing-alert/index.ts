@@ -2,6 +2,7 @@ import { sha256 } from "../_shared/crypto.ts";
 import { json } from "../_shared/http.ts";
 import { adminClient } from "../_shared/supabase.ts";
 import { sendWhatsAppText, sentMessageId } from "../_shared/whatsapp.ts";
+import { guardInternalRequest } from "./internal-auth.ts";
 
 function money(value: unknown) {
   const amount = Number(value);
@@ -15,6 +16,8 @@ const INTEREST_LABEL: Record<string, string> = { returns: "Returns management", 
 
 Deno.serve(async (request) => {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const authError = await guardInternalRequest(request, { functionName: "financing-alert" });
+  if (authError) return authError;
   let eventId: string | null = null;
   try {
     const body = await request.json();
